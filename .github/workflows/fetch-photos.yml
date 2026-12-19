@@ -1,0 +1,30 @@
+name: Fetch CIFAR-10 photos
+on:
+  push:
+    paths:
+      - .github/workflows/fetch-photos.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download 372 CIFAR-10 cat and dog photos
+        run: |
+          mkdir -p img
+          B=https://raw.githubusercontent.com/YoongiKim/CIFAR-10-images/master
+          for c in cat dog; do
+            for i in $(seq 0 129); do n=$(printf %04d $i); curl -sfL $B/train/$c/$n.jpg -o img/$c-tr-$n.jpg; done
+            for i in $(seq 0 49); do n=$(printf %04d $i); curl -sfL $B/test/$c/$n.jpg -o img/$c-te-$n.jpg; done
+            for i in $(seq 100 105); do n=$(printf %04d $i); curl -sfL $B/test/$c/$n.jpg -o img/$c-ch-$n.jpg; done
+          done
+          ls img | wc -l
+      - name: Commit photos
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add img
+          git commit -m "Add CIFAR-10 cat and dog photos" || echo "nothing to commit"
+          git push
