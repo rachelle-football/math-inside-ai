@@ -327,7 +327,7 @@ function m3(){const z=+$('#sgZ').value,P=sig(z),X=v=>40+(v+6)/12*500,Y=s=>240-s*
   [[0,'0'],[.5,'0.5'],[1,'1']].forEach(([v,t])=>s+=`<text x="${X(0)-8}" y="${Y(v)+4}" fill="#55555c" font-size="12" text-anchor="end" font-family="JetBrains Mono">${t}</text>`);
   s+=`<polyline points="${Array.from({length:121},(_,i)=>{const v=-6+i/10;return X(v).toFixed(1)+','+Y(sig(v)).toFixed(1)}).join(' ')}" fill="none" stroke="#8c7cf0" stroke-width="3"/>`;
   s+=`<line x1="${X(z)}" y1="240" x2="${X(z)}" y2="${Y(P)}" stroke="#f5a33c" stroke-dasharray="3 4"/><line x1="${X(0)}" y1="${Y(P)}" x2="${X(z)}" y2="${Y(P)}" stroke="#f5a33c" stroke-dasharray="3 4"/><circle cx="${X(z)}" cy="${Y(P)}" r="8" fill="#f5a33c"/>`;
-  $('#sgSvg').innerHTML=s;$('#sgOut').innerHTML=`P = 1 / (1 + e<sup>${z>=0?'−':''}${f(Math.abs(z))}</sup>) = <span class="y">${(P*100).toFixed(1)}%</span> → <span class="${P>=.5?'c':'d'}">${P>=.5?'cat':'dog'}</span>`}
+  $('#sgSvg').innerHTML=s;$('#sgOut').innerHTML=`P(cat) = 1 / (1 + e<sup>${z>=0?'−':''}${f(Math.abs(z))}</sup>) = <span class="y">${(P*100).toFixed(1)}%</span> → <span class="${P>=.5?'c':'d'}">${P>=.5?'cat':`dog · P(dog) = ${((1-P)*100).toFixed(1)}%`}</span>`}
 $('#sgZ').addEventListener('input',m3);
 
 /* 4 · gradient descent on E(w) = (w − 4)² */
@@ -501,10 +501,10 @@ const G4=(()=>{const s=$('#v4');s.innerHTML=GLOW;const a=.5,N=20;let w=W2.slice(
   const node=(p,r,col,txt,sz,cap)=>{mkS(s,'circle',{cx:p.x,cy:p.y,r,fill:'#05060c',stroke:col,'stroke-width':2});mkS(s,'text',{x:p.x,y:p.y+sz*.36,class:'t','font-size':sz,fill:'#f2f0ea','text-anchor':'middle'},txt);if(cap)mkS(s,'text',{x:p.x,y:p.y+r+17,class:'mono','font-size':12,fill:'#8d8d93','text-anchor':'middle'},cap)};
   I.forEach((p,i)=>node(p,ri,'#7fd88a',X2[i].toFixed(2),18,i?'muzzle':'ears'));
   Hh.forEach((p,j)=>node(p,rh,'#6f8cff',F.h[j].toFixed(2),18,null));
-  node(O,ro,'#3ddc84',(F.p*100).toFixed(1)+'%',17,null);
+  node(O,ro,F.p>=.5?'#3ddc84':'#ff5a5a',((F.p>=.5?F.p:1-F.p)*100).toFixed(1)+'%',17,null);
   mkS(s,'text',{x:O.x,y:O.y+ro+24,class:'capf','font-size':22,fill:F.p>=.5?'#3ddc84':'#ff5a5a','text-anchor':'middle'},F.p>=.5?'CAT':'DOG');
   [['INPUT',60],['HIDDEN',285],['OUTPUT',480]].forEach(([t,x])=>mkS(s,'text',{x,y:318,class:'mono','font-size':12,fill:'#55555c','text-anchor':'middle','letter-spacing':'2'},t));
-  $('#e5').textContent=`${(F.p*100).toFixed(1)}% ${F.p>=.5?'cat':'dog'}`})();
+  $('#e5').textContent=`${((F.p>=.5?F.p:1-F.p)*100).toFixed(1)}% ${F.p>=.5?'cat':'dog'}`})();
 
 /* animate steps 3 and 4 when they scroll into view */
 (()=>{const run=(G,ms)=>{if(RM){G.draw(1);return}const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);G.draw(1-(1-k)**3);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
