@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mathematics behind AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--line:#222226;--ink:#f2f0ea;--mute:#8d8d93;--dim:#55555c;--yel:#f2c21a;--in:#7fd88a;--w:#f2705f;--prod:#f5a33c;--blue:#6f8cff;--cat:#3ddc84;--dog:#ff5a5a;--sig:#8c7cf0;
+  --cap:'Anton',Impact,sans-serif;--math:'STIX Two Text',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html,body{background:#000;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;line-height:1.5}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(2.5vw,16px);position:sticky;top:0;z-index:5;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid #111}
+.brand{font:700 13px var(--sans);letter-spacing:.16em;white-space:nowrap}.brand i{color:var(--yel);font-style:normal}
+.jump{display:flex;gap:4px;font:500 11px var(--mono)}.jump a{text-decoration:none;color:var(--mute);padding:6px 8px;border-radius:6px}.jump a:hover{color:var(--ink);background:#111}
+.pages{display:flex;gap:6px;font:500 11.5px var(--mono);letter-spacing:.06em;white-space:nowrap}
+.pages a{text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.pages a.on{color:#000;background:var(--yel);border-color:var(--yel)}
+.pages a:hover:not(.on){color:var(--ink);border-color:#4a4a52}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(2.5vw,16px)}
+.hero{padding:clamp(40px,8vh,90px) 0 clamp(24px,4vh,40px)}
+.kick{font:500 11px var(--mono);letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+h1{font:400 clamp(44px,7vw,104px)/.95 var(--cap);text-transform:uppercase;margin-top:12px}
+h1 span{color:var(--yel)}
+.lead{font:italic 400 clamp(19px,2vw,26px)/1.4 var(--math);color:var(--mute);margin-top:18px;max-width:40em}
+.lead b{color:var(--ink);font-weight:400}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;font:500 12px var(--mono)}
+.flow a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--mute)}
+.flow a b{color:var(--yel);font-weight:700;margin-right:6px}
+.flow a:hover{color:var(--ink);border-color:#4a4a52}
+section.c{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);padding:clamp(40px,7vh,76px) 0;border-top:1px solid #141416;align-items:center}
+.num{font:500 12px var(--mono);color:var(--yel);letter-spacing:.14em}
+h2{font:400 clamp(36px,4.4vw,64px)/1 var(--cap);text-transform:uppercase;margin-top:8px}
+.one{font-size:clamp(17px,1.4vw,20px);color:var(--ink);margin-top:14px;max-width:30em}
+.eqb{font:italic 400 clamp(24px,2.6vw,38px)/1.3 var(--math);margin-top:22px;color:var(--ink)}
+.eqb .y{color:var(--yel)}.eqb .i{color:var(--in)}.eqb .w{color:var(--w)}.eqb .z{color:#9fb2ff}
+.vis{border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,22px);background:#050506;min-width:0}
+.vis .lbl{font:500 11px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.m{font:italic 400 18px/1.55 var(--math)}
+.m .y{color:var(--yel)}.m .i{color:var(--in)}.m .w{color:var(--w)}.m .p{color:var(--prod)}.m .z{color:#9fb2ff}.m .c{color:var(--cat)}.m .d{color:var(--dog)}.m .g{color:var(--mute)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sl{display:grid;grid-template-columns:8em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font:500 12px var(--mono);color:var(--mute);margin-top:6px}
+.sl output{color:var(--ink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--yel);height:26px}
+button{font:600 12px var(--mono);letter-spacing:.04em;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#000;color:var(--ink);cursor:pointer;min-height:36px}
+button:hover{border-color:#4a4a52}button[aria-pressed=true]{background:var(--yel);color:#000;border-color:var(--yel)}
+button:disabled{opacity:.4;cursor:default}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font:500 12px var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase;list-style:none}
+summary::before{content:'+ ';color:var(--yel)}details[open] summary::before{content:'− '}
+summary::-webkit-details-marker{display:none}
+details .in{margin-top:12px;color:var(--mute);font-size:15px}
+details .in p{margin-top:8px}
+canvas{image-rendering:pixelated;display:block}
+table{border-collapse:collapse;width:100%;font:400 13px var(--mono)}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:var(--dim);font-weight:500;font-size:11px;letter-spacing:.06em}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#050506}
+.tile b{display:block;font:400 clamp(30px,3vw,46px)/1 var(--cap);color:var(--ink)}
+.tile b.y{color:var(--yel)}.tile b.c{color:var(--cat)}.tile b.d{color:var(--dog)}
+.tile span{display:block;font:400 12px/1.4 var(--mono);color:var(--mute);margin-top:8px}
+.ex{padding:clamp(40px,7vh,76px) 0;border-top:1px solid #141416}
+.ex .q{font:italic 400 clamp(22px,2.3vw,32px)/1.3 var(--math);margin-top:12px;max-width:34em}
+.bar{height:3px;background:#151518;border-radius:3px;margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--yel)}
+.note{font:400 12px/1.5 var(--mono);color:var(--dim);margin-top:8px}
+.concl{font-size:clamp(16px,1.3vw,19px);margin-top:18px;max-width:52em;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font:500 12px var(--mono);max-width:360px}
+.cm div{padding:10px;border-radius:8px;text-align:center}.cm .h{color:var(--dim)}
+.cm .ok{background:rgba(61,220,132,.12);color:var(--cat)}.cm .no{background:rgba(255,90,90,.1);color:var(--dog)}
+.cm b{display:block;font:400 26px var(--cap)}
+.thumbs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:12px}
+.thumbs div{position:relative;border-radius:4px;overflow:hidden;border:2px solid}
+.thumbs img{width:100%;display:block;image-rendering:pixelated}
+.thumbs span{position:absolute;right:2px;top:-2px;font:700 13px var(--mono)}
+.end{padding:clamp(60px,12vh,120px) 0;border-top:1px solid #141416;text-align:center}
+.end p{font:400 clamp(40px,6vw,92px)/1 var(--cap);text-transform:uppercase}
+.end p span{color:var(--yel)}
+.end .lim{font:400 14px/1.6 var(--mono);color:var(--mute);max-width:56em;margin:28px auto 0;text-transform:none}
+.end a{display:inline-block;margin-top:28px;font:600 12px var(--mono);letter-spacing:.08em;color:#000;background:var(--yel);padding:12px 18px;border-radius:999px;text-decoration:none}
+@media (max-width:900px){section.c{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.jump{display:none}}
+@media (max-width:520px){.pages a span{display:none}.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">MATH INSIDE AI<i>.</i></div>
+  <nav class="jump"><a href="#m1">Matrices</a><a href="#m2">Equations</a><a href="#m3">Sigmoid</a><a href="#m4">Gradient descent</a><a href="#m5">Networks</a><a href="#exp">Experiment</a></nav>
+  <nav class="pages"><a href="index.html">01 <span>Mathematics in action</span></a><a class="on" href="math.html">02 <span>Mathematics behind AI</span></a></nav>
+</header>
+
+<div class="wrap">
+<header class="hero">
+  <div class="kick">AUB Science Fair · Mathematics · Grade 7</div>
+  <h1>The mathematics<br><span>behind AI</span></h1>
+  <p class="lead">Can mathematics create intelligence? Five ideas, each one fits in one line. <b>Together they let a computer decide: cat or dog.</b></p>
+  <nav class="flow"><a href="#m1"><b>1</b>Matrices</a><a href="#m2"><b>2</b>Weighted equations</a><a href="#m3"><b>3</b>Probability</a><a href="#m4"><b>4</b>Gradient descent</a><a href="#m5"><b>5</b>Neural networks</a><a href="#exp"><b>✓</b>Experiment &amp; results</a></nav>
+</header>
+
+<!-- 1 MATRICES -->
+<section class="c" id="m1">
+  <div>
+    <div class="num">01</div><h2>Matrices</h2>
+    <p class="one">A computer never sees a cat. It sees a table of numbers.</p>
+    <div class="eqb">Gray = <span class="w">0.299</span>R + <span class="i">0.587</span>G + <span class="z">0.114</span>B</div>
+    <details><summary>Advanced: convolution finds edges</summary><div class="in">
+      <p>A 2 × 2 filter slides over the matrix. In each window: multiply matching numbers, then add. A large result means an edge.</p>
+      <div class="row" style="margin-top:12px;align-items:flex-start"><canvas id="cvEdge" width="248" height="248" style="width:160px;border-radius:6px"></canvas>
+      <div class="m" id="cvCalc" style="font-size:16px"></div></div>
+    </div></details>
+  </div>
+  <div class="vis">
+    <div class="row" style="justify-content:space-between"><span class="lbl">A real 32 × 32 photo → 1,024 numbers</span><button id="phNext">Other photo</button></div>
+    <div class="row" style="margin-top:12px;align-items:center;flex-wrap:nowrap">
+      <canvas id="cvRGB" width="32" height="32" style="width:30%;border-radius:6px"></canvas>
+      <span style="font:400 28px var(--math);color:var(--dim)">→</span>
+      <canvas id="cvGray" width="256" height="256" style="width:30%;border-radius:6px;cursor:crosshair"></canvas>
+      <span style="font:400 28px var(--math);color:var(--dim)">→</span>
+      <div id="cvNums" style="font:500 clamp(9px,1vw,12px)/1.55 var(--mono);color:var(--mute);white-space:pre"></div>
+    </div>
+    <div class="m" id="cvPix" style="margin-top:12px;font-size:16px"></div>
+    <p class="note">Tap the gray photo to read any pixel.</p>
+  </div>
+</section>
+
+<!-- 2 WEIGHTED EQUATIONS -->
+<section class="c" id="m2">
+  <div>
+    <div class="num">02</div><h2>Weighted equations</h2>
+    <p class="one">Each input is multiplied by how important it is, then everything is added.</p>
+    <div class="eqb">z = <span class="w">w₁</span><span class="i">x₁</span> + <span class="w">w₂</span><span class="i">x₂</span> + <span class="z">b</span></div>
+    <details><summary>Advanced: be the AI yourself</summary><div class="in">
+      <p id="beQ" class="m" style="color:var(--ink)"></p>
+      <div class="row" style="margin-top:8px"><input id="beA" inputmode="decimal" placeholder="your z" style="font:500 15px var(--mono);background:#000;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:9em"><button id="beCheck">Check</button><button id="beNew">New question</button></div>
+      <p id="beR" class="m" style="margin-top:8px"></p>
+    </div></details>
+  </div>
+  <div class="vis">
+    <span class="lbl">Weights w₁ = 0.6 · w₂ = 0.4 · bias b = −0.5</span>
+    <div class="sl" style="margin-top:14px"><span>x₁ pointed ears</span><input type="range" id="wx1" min="0" max="1" step="0.01" value="0.9"><output id="owx1"></output></div>
+    <div class="sl"><span>x₂ short muzzle</span><input type="range" id="wx2" min="0" max="1" step="0.01" value="0.8"><output id="owx2"></output></div>
+    <div class="m" id="wOut" style="font-size:clamp(19px,1.9vw,26px);margin-top:16px"></div>
+    <svg id="wBar" viewBox="0 0 520 54" style="width:100%;margin-top:10px"></svg>
+  </div>
+</section>
+
+<!-- 3 SIGMOID -->
+<section class="c" id="m3">
+  <div>
+    <div class="num">03</div><h2>Probability &amp; sigmoid</h2>
+    <p class="one">The sigmoid turns any score into a probability between 0 and 1.</p>
+    <div class="eqb">P = <span class="y">σ</span>(z) = 1 / (1 + e<sup>−z</sup>)</div>
+    <details><summary>Advanced: why always between 0 and 1?</summary><div class="in">
+      <p>e<sup>−z</sup> is always positive, so 1 + e<sup>−z</sup> &gt; 1 and P is always between 0 and 1. σ(0) = 0.5 exactly; our rule everywhere: P ≥ 0.5 means cat.</p>
+      <p>σ(2) = 88.08% · σ(−2) = 11.92%. A score is not a guarantee: these probabilities are not calibrated.</p>
+    </div></details>
+  </div>
+  <div class="vis">
+    <svg id="sgSvg" viewBox="0 0 560 280" style="width:100%"></svg>
+    <div class="sl"><span>score z</span><input type="range" id="sgZ" min="-6" max="6" step="0.01" value="0.36"><output id="osgZ"></output></div>
+    <div class="m" id="sgOut" style="font-size:clamp(19px,1.9vw,26px);margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- 4 GRADIENT DESCENT -->
+<section class="c" id="m4">
+  <div>
+    <div class="num">04</div><h2>Gradient descent</h2>
+    <p class="one">Learning means taking small steps downhill on the error.</p>
+    <div class="eqb">w ← w − <span class="y">α</span> · dE/dw</div>
+    <details><summary>Advanced: one real learning step &amp; exact proof</summary><div class="in">
+      <p class="m" style="color:var(--ink)">E = ½(wx − y)², &nbsp;w = 0.4, x = 1, y = 1, α = 0.5</p>
+      <p class="m" style="color:var(--ink)">dE/dw = (0.4 − 1) × 1 = −0.6 → w = 0.4 − 0.5 × (−0.6) = <span class="y">0.7</span></p>
+      <p class="m" style="color:var(--ink)">error ½(0.4 − 1)² = 0.18 → ½(0.7 − 1)² = 0.045 → <span class="c">75% less</span></p>
+      <p style="margin-top:14px">For E(w) = (w − 4)² starting at w = 0: each step multiplies the distance to 4 by (1 − 2α), so</p>
+      <p class="m" style="color:var(--ink)">w<sub>t</sub> − 4 = −4(1 − 2α)<sup>t</sup> &nbsp;and&nbsp; E<sub>t</sub> = 16(1 − 2α)<sup>2t</sup></p>
+      <p>It converges only if |1 − 2α| &lt; 1, that is 0 &lt; α &lt; 1. This proof applies only to this quadratic; neural networks are checked by experiment (below).</p>
+      <p class="m" id="gdCheck" style="color:var(--ink)"></p>
+    </div></details>
+  </div>
+  <div class="vis">
+    <div class="row"><span class="lbl" style="margin-right:6px">Learning rate α</span><span id="gdBtns" class="row" style="gap:6px"></span></div>
+    <svg id="gdSvg" viewBox="0 0 560 300" style="width:100%;margin-top:10px"></svg>
+    <div class="m" id="gdOut" style="font-size:17px"></div>
+  </div>
+</section>
+
+<!-- 5 NEURAL NETWORKS -->
+<section class="c" id="m5">
+  <div>
+    <div class="num">05</div><h2>Neural networks</h2>
+    <p class="one">Small equations connected in layers learn a decision that one equation alone cannot.</p>
+    <div class="eqb">P = <span class="y">σ</span>( v · <span class="y">σ</span>(W<span class="i">x</span> + b₁) + b₂ )</div>
+    <p style="margin-top:18px"><a href="index.html" style="font:600 12px var(--mono);color:var(--yel);text-decoration:none">See every number computed live →</a></p>
+    <details><summary>Advanced: backpropagation with the real numbers</summary><div class="in" id="bp"></div></details>
+  </div>
+  <div class="vis">
+    <span class="lbl">What the trained network decided for every possible animal</span>
+    <canvas id="map" width="240" height="240" style="width:100%;max-width:420px;margin:12px auto 0;image-rendering:auto;border-radius:8px"></canvas>
+    <p class="note" id="mapNote" style="text-align:center"></p>
+  </div>
+</section>
+
+<!-- EXPERIMENT -->
+<section class="ex" id="exp">
+  <div class="num">EXPERIMENT</div><h2>How does the learning rate change learning?</h2>
+  <p class="q">The same network was trained 90 times: 9 learning rates × 10 different random starts.</p>
+  <p class="note">Independent variable: learning rate α. Controlled: network 2-3-1, 46 training animals, 500 epochs, same seeds. Measured: final error, epochs to reach error &lt; 0.30, accuracy on validation and test animals. Unstable = error ended higher than it started.</p>
+  <div class="bar"><i id="xBar"></i></div><p class="note" id="xProg">Starting…</p>
+  <div class="grid2">
+    <div class="vis"><span class="lbl">Mean final error (log scale) ± standard deviation</span><svg id="xChart" viewBox="0 0 560 300" style="width:100%;margin-top:8px"></svg></div>
+    <div><div class="tiles" id="xTiles" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0"></div><p class="concl" id="xConcl"></p></div>
+  </div>
+  <details><summary>Full results, standard deviation &amp; data</summary><div class="in">
+    <p>Mean = average of the 10 runs. Standard deviation (SD) = how far the runs are from the mean on average: small SD means the result hardly depends on the random start.</p>
+    <div class="scroll" style="margin-top:10px"><table><thead><tr><th>α</th><th>mean error</th><th>SD</th><th>train acc.</th><th>validation acc.</th><th>test acc.</th><th>mean epochs to target</th><th>reached</th><th>unstable</th></tr></thead><tbody id="xTab"></tbody></table></div>
+    <div class="row" style="margin-top:12px"><button id="xRun">Run all 90 again</button><button id="xCsv" disabled>Show data as CSV</button></div>
+    <textarea id="csvBox" hidden readonly style="width:100%;height:160px;margin-top:10px;background:#000;color:var(--mute);border:1px solid var(--line);border-radius:8px;font:12px var(--mono)"></textarea>
+  </div></details>
+</section>
+
+<!-- REAL PHOTOS -->
+<section class="ex" id="photos">
+  <div class="num">REAL-WORLD TEST</div><h2>Does it work on real photographs?</h2>
+  <p class="q">360 real photos: matrix → edges → 8 numbers → one neuron. Nothing typed by hand.</p>
+  <div class="tiles" id="phTiles"><div class="tile"><b>…</b><span id="phLoad">loading photographs…</span></div></div>
+  <p class="concl" id="phConcl"></p>
+  <details><summary>Confusion matrix &amp; every test photo</summary><div class="in">
+    <div class="grid2" style="margin-top:4px"><div class="cm" id="phCM"></div><p id="phHow">Photos from the CIFAR-10 research dataset (32 × 32 pixels). 200 for training, 60 for validation, 100 for the test. Each photo: grayscale matrix → vertical and horizontal edge filters → average edge strength in 4 quarters = 8 features → standardised → one neuron (logistic regression, α = 0.3, 1,000 epochs).</p></div>
+    <div class="thumbs" id="phThumbs"></div>
+  </div></details>
+</section>
+</div>
+
+<section class="end">
+  <div class="wrap">
+    <p>AI is not magic.<br><span>It is mathematics in action.</span></p>
+    <div class="lim" id="lim">Limitations: the neural network experiment uses synthetic animal measurements; real photos reach only a little above chance with 8 simple features; probabilities are scores, not calibrated chances.</div>
+    <a href="index.html">← Back to the live network</a>
+  </div>
+</section>
+
+<script src="core.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const f=(v,d=2)=>fmt(v,d),fp=(v,d=2)=>fmp(v,d);
+const g4=v=>{const n=+v.toFixed(4);return(n<0?'−':'')+Math.abs(n)};
+const sp=v=>{const n=+v.toPrecision(4);return(n<0?'−':'')+Math.abs(n)};const s1=v=>fmt(v,1);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- photos ---------- */
+const p4=i=>String(i).padStart(4,'0');
+const PH=[];['cat','dog'].forEach(c=>{const y=c=='cat'?1:0;for(let i=0;i<130;i++)PH.push({f:`img/${c}-tr-${p4(i)}.jpg`,y,set:i<100?'train':'val'});for(let i=0;i<50;i++)PH.push({f:`img/${c}-te-${p4(i)}.jpg`,y,set:'test'})});
+const FV=[[1,-1],[1,-1]],FH=[[1,1],[-1,-1]];
+function edge(gr,F){const m=new Int16Array(961);for(let r=0;r<31;r++)for(let c=0;c<31;c++)m[r*31+c]=F[0][0]*gr[r*32+c]+F[0][1]*gr[r*32+c+1]+F[1][0]*gr[(r+1)*32+c]+F[1][1]*gr[(r+1)*32+c+1];return m}
+function feats(p){const o=[];for(const M of[p.V,p.H])for(const[r0,c0]of[[0,0],[0,15],[15,0],[15,15]]){let s=0;for(let r=r0;r<r0+15;r++)for(let c=c0;c<c0+15;c++)s+=Math.abs(M[r*31+c]);o.push(s/225/255)}return o}
+function loadPhotos(){let done=0;return Promise.all(PH.map(p=>new Promise(res=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,32,32).data;
+  p.rgb=new Uint8Array(3072);p.g=new Uint8Array(1024);for(let i=0;i<1024;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2];p.rgb[i*3]=R;p.rgb[i*3+1]=G;p.rgb[i*3+2]=B;p.g[i]=Math.round(.299*R+.587*G+.114*B)}
+  p.V=edge(p.g,FV);p.H=edge(p.g,FH);p.F=feats(p);p.ok=true;done++;$('#phLoad').textContent=`loading photographs… ${done} / ${PH.length}`;res()};im.onerror=()=>{p.ok=false;res()};im.src=p.f})))}
+
+/* 1 · matrices */
+let pIdx=0,pix={r:12,c:12};const DEMO=PH.filter(p=>p.set=='test').filter((_,i)=>i%9==0);
+function m1(){const p=DEMO[pIdx%DEMO.length];if(!p.ok)return;
+  const a=$('#cvRGB').getContext('2d'),id=a.createImageData(32,32);for(let k=0;k<1024;k++){id.data[k*4]=p.rgb[k*3];id.data[k*4+1]=p.rgb[k*3+1];id.data[k*4+2]=p.rgb[k*3+2];id.data[k*4+3]=255}a.putImageData(id,0,0);
+  const b=$('#cvGray').getContext('2d');b.imageSmoothingEnabled=false;for(let k=0;k<1024;k++){const v=p.g[k];b.fillStyle=`rgb(${v},${v},${v})`;b.fillRect(k%32*8,(k/32|0)*8,8,8)}
+  b.strokeStyle='#f2c21a';b.lineWidth=2;b.strokeRect(pix.c*8+1,pix.r*8+1,5*8-2,5*8-2);
+  let s='';for(let r=pix.r;r<pix.r+5;r++){s+=Array.from({length:5},(_,c)=>String(p.g[r*32+pix.c+c]).padStart(3,' ')).join(' ')+'\n'}$('#cvNums').textContent=s;
+  const k=pix.r*32+pix.c,R=p.rgb[k*3],G=p.rgb[k*3+1],B=p.rgb[k*3+2];
+  $('#cvPix').innerHTML=`pixel (row ${pix.r+1}, column ${pix.c+1}): <span class="w">0.299</span>×${R} + <span class="i">0.587</span>×${G} + <span class="z">0.114</span>×${B} = ${(.299*R+.587*G+.114*B).toFixed(2)} → <span class="y">${p.g[k]}</span>`;
+  // convolution (advanced)
+  const e=$('#cvEdge').getContext('2d');for(let r=0;r<31;r++)for(let c=0;c<31;c++){const v=p.V[r*31+c],t=Math.min(1,Math.abs(v)/160);e.fillStyle=v>=0?`rgb(${242*t|0},${194*t|0},${26*t|0})`:`rgb(${111*t|0},${140*t|0},${255*t|0})`;e.fillRect(c*8,r*8,8,8)}
+  const r0=pix.r,c0=pix.c,w=[p.g[r0*32+c0],p.g[r0*32+c0+1],p.g[(r0+1)*32+c0],p.g[(r0+1)*32+c0+1]],sv=w[0]-w[1]+w[2]-w[3];
+  e.strokeStyle='#fff';e.lineWidth=2;e.strokeRect(c0*8,r0*8,8,8);
+  $('#cvCalc').innerHTML=`window [${w[0]} ${w[1]}; ${w[2]} ${w[3]}]<br>filter [1 −1; 1 −1] (vertical edges)<br>${w[0]}×1 + ${w[1]}×(−1) + ${w[2]}×1 + ${w[3]}×(−1) = <span class="y">${f(sv,0)}</span>`}
+$('#cvGray').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();pix={r:Math.min(27,Math.floor((e.clientY-r.top)/r.height*32)),c:Math.min(27,Math.floor((e.clientX-r.left)/r.width*32))};m1()});
+$('#phNext').onclick=()=>{pIdx++;m1()};
+
+/* 2 · weighted equation */
+function m2(){const x1=+$('#wx1').value,x2=+$('#wx2').value,z=.6*x1+.4*x2-.5;$('#owx1').textContent=x1.toFixed(2);$('#owx2').textContent=x2.toFixed(2);
+  $('#wOut').innerHTML=`z = <span class="w">0.6</span> × <span class="i">${x1.toFixed(2)}</span> + <span class="w">0.4</span> × <span class="i">${x2.toFixed(2)}</span> + <span class="z">(−0.5)</span><br>z = <span class="p">${f(.6*x1)}</span> + <span class="p">${f(.4*x2)}</span> − 0.5 = <span class="y">${f(z)}</span> → <span class="${z>=0?'c':'d'}">${z>=0?'cat (z ≥ 0)':'dog (z < 0)'}</span>`;
+  const X=v=>260+v*220;$('#wBar').innerHTML=`<line x1="40" y1="30" x2="480" y2="30" stroke="#222226"/><line x1="260" y1="16" x2="260" y2="44" stroke="#55555c"/><text x="260" y="12" fill="#8d8d93" font-size="11" text-anchor="middle" font-family="JetBrains Mono">0</text><text x="44" y="50" fill="#ff5a5a" font-size="11" font-family="JetBrains Mono">dog</text><text x="476" y="50" fill="#3ddc84" font-size="11" text-anchor="end" font-family="JetBrains Mono">cat</text><line x1="260" y1="30" x2="${X(z)}" y2="30" stroke="${z>=0?'#3ddc84':'#ff5a5a'}" stroke-width="8" stroke-linecap="round"/><circle cx="${X(z)}" cy="30" r="7" fill="#f2c21a"/>`}
+['wx1','wx2'].forEach(i=>$('#'+i).addEventListener('input',m2));
+let BE=null;const r2=v=>Math.round(v*10)/10;
+function beNew(){const r=Math.random;const nz=v=>Math.abs(v)<.05?.3:v;BE={x1:nz(r2(r())),x2:nz(r2(r())),w1:nz(r2(r()*2-.5)),w2:nz(r2(r()*2-.5)),b:nz(r2(-r()))};BE.z=BE.w1*BE.x1+BE.w2*BE.x2+BE.b;
+  $('#beQ').innerHTML=`x₁ = ${s1(BE.x1)}, x₂ = ${s1(BE.x2)}, w₁ = ${s1(BE.w1)}, w₂ = ${s1(BE.w2)}, b = ${s1(BE.b)}. &nbsp;Calculate z.`;$('#beA').value='';$('#beR').textContent=''}
+$('#beNew').onclick=beNew;$('#beCheck').onclick=()=>{const a=parseFloat($('#beA').value.replace('−','-').replace(',','.'));if(isNaN(a)){$('#beR').textContent='Type a number first.';return}
+  const ok=Math.abs(a-BE.z)<.006;$('#beR').innerHTML=(ok?'<span class="c">Correct.</span> ':'<span class="d">Not yet.</span> ')+`z = ${s1(BE.w1)}×${s1(BE.x1)} + ${fp(BE.w2,1)}×${s1(BE.x2)} + ${fp(BE.b,1)} = ${f(BE.w1*BE.x1)} + ${f(BE.w2*BE.x2)} + ${fp(BE.b,1)} = <span class="y">${f(BE.z)}</span>`+(ok?'. You just did what one artificial neuron does.':'')};
+beNew();
+
+/* 3 · sigmoid */
+function m3(){const z=+$('#sgZ').value,P=sig(z),X=v=>40+(v+6)/12*500,Y=s=>240-s*210;$('#osgZ').textContent=f(z);
+  let s=`<line x1="40" y1="240" x2="540" y2="240" stroke="#222226"/><line x1="${X(0)}" y1="246" x2="${X(0)}" y2="24" stroke="#222226"/><line x1="40" y1="${Y(.5)}" x2="540" y2="${Y(.5)}" stroke="#222226" stroke-dasharray="3 5"/>`;
+  [-6,-4,-2,0,2,4,6].forEach(v=>s+=`<text x="${X(v)}" y="262" fill="#55555c" font-size="12" text-anchor="middle" font-family="JetBrains Mono">${v<0?'−'+(-v):v}</text>`);
+  [[0,'0'],[.5,'0.5'],[1,'1']].forEach(([v,t])=>s+=`<text x="${X(0)-8}" y="${Y(v)+4}" fill="#55555c" font-size="12" text-anchor="end" font-family="JetBrains Mono">${t}</text>`);
+  s+=`<polyline points="${Array.from({length:121},(_,i)=>{const v=-6+i/10;return X(v).toFixed(1)+','+Y(sig(v)).toFixed(1)}).join(' ')}" fill="none" stroke="#8c7cf0" stroke-width="3"/>`;
+  s+=`<line x1="${X(z)}" y1="240" x2="${X(z)}" y2="${Y(P)}" stroke="#f5a33c" stroke-dasharray="3 4"/><line x1="${X(0)}" y1="${Y(P)}" x2="${X(z)}" y2="${Y(P)}" stroke="#f5a33c" stroke-dasharray="3 4"/><circle cx="${X(z)}" cy="${Y(P)}" r="8" fill="#f5a33c"/>`;
+  $('#sgSvg').innerHTML=s;$('#sgOut').innerHTML=`P = 1 / (1 + e<sup>${z>=0?'−':''}${f(Math.abs(z))}</sup>) = <span class="y">${(P*100).toFixed(1)}%</span> → <span class="${P>=.5?'c':'d'}">${P>=.5?'cat':'dog'}</span>`}
+$('#sgZ').addEventListener('input',m3);
+
+/* 4 · gradient descent on E(w) = (w − 4)² */
+const ALPHAS=[.05,.25,.5,.9,1,1.1];let gdA=.25,gdK=0,gdT=null;
+$('#gdBtns').innerHTML=ALPHAS.map(a=>`<button data-a="${a}" aria-pressed="${a==gdA}">${a}</button>`).join('');
+$$('#gdBtns button').forEach(b=>b.onclick=()=>{gdA=+b.dataset.a;$$('#gdBtns button').forEach(q=>q.setAttribute('aria-pressed',q==b));gdK=0;gdPlay()});
+function gdW(a,n){const ws=[0];for(let i=0;i<n;i++){const w=ws[i];ws.push(w-a*2*(w-4))}return ws}
+function gdDraw(){const ws=gdW(gdA,10).slice(0,gdK+1),X=w=>40+(w+1)/10*500,Y=e=>270-Math.min(e,30)/30*240;
+  let s=`<line x1="40" y1="270" x2="540" y2="270" stroke="#222226"/>`;[0,2,4,6,8].forEach(v=>s+=`<text x="${X(v)}" y="290" fill="#55555c" font-size="12" text-anchor="middle" font-family="JetBrains Mono">w = ${v}</text>`);
+  s+=`<polyline points="${Array.from({length:101},(_,i)=>{const w=-1+i/10;return X(w).toFixed(1)+','+Y((w-4)**2).toFixed(1)}).join(' ')}" fill="none" stroke="#8c7cf0" stroke-width="3"/>`;
+  s+=`<polyline points="${ws.map(w=>X(Math.max(-1,Math.min(9,w))).toFixed(1)+','+Y((w-4)**2).toFixed(1)).join(' ')}" fill="none" stroke="#f5a33c" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  ws.forEach((w,i)=>s+=`<circle cx="${X(Math.max(-1,Math.min(9,w)))}" cy="${Y((w-4)**2)}" r="${i==ws.length-1?8:4}" fill="${i==ws.length-1?'#f2c21a':'#f5a33c'}"/>`);
+  $('#gdSvg').innerHTML=s;const w=ws[ws.length-1],E=(w-4)**2,all=gdW(gdA,10),E10=(all[10]-4)**2;
+  const beh=E10>16.0001?'<span class="d">diverges: the error grows</span>':Math.abs(E10-16)<1e-9?'<span class="d">bounces forever: never improves</span>':gdA==.5?'<span class="c">reaches the minimum in one step</span>':gdA>.5?'<span class="c">converges while overshooting</span>':'<span class="c">converges smoothly</span>'+(E10>1?' (slowly)':'');
+  $('#gdOut').innerHTML=`step ${gdK}: w = ${g4(w)}, &nbsp;E = (w − 4)² = <span class="y">${+E.toPrecision(3)}</span> &nbsp;· &nbsp;α = ${gdA}: ${beh}`;
+  const m=1-2*gdA;$('#gdCheck').innerHTML=`Check with α = ${gdA}, t = 5: &nbsp;16 × (${f(m)})<sup>10</sup> = ${+(16*m**10).toPrecision(6)} &nbsp;· &nbsp;step by step: ${+((gdW(gdA,5)[5]-4)**2).toPrecision(6)}`}
+function gdPlay(){clearInterval(gdT);gdDraw();if(RM){gdK=10;gdDraw();return}gdT=setInterval(()=>{if(gdK>=10){clearInterval(gdT);return}gdK++;gdDraw()},500)}
+
+/* 5 · network map + backprop */
+const NET=trainedNet();
+function m5(){const cv=$('#map'),x=cv.getContext('2d'),N=cv.width;const id=x.createImageData(N,N);
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const p=fwd(NET,[c/(N-1),1-r/(N-1)]).p,k=(r*N+c)*4,t=Math.abs(p-.5)*2;
+    const col=p>=.5?[61,220,132]:[255,90,90];id.data[k]=col[0]*t*.45;id.data[k+1]=col[1]*t*.45;id.data[k+2]=col[2]*t*.45;id.data[k+3]=255}
+  x.putImageData(id,0,0);
+  DS.tr.forEach(s=>{const cx=s.x[0]*(N-1),cy=(1-s.x[1])*(N-1);x.beginPath();x.arc(cx,cy,4,0,7);x.fillStyle=s.y?'#3ddc84':'#ff5a5a';x.fill();x.strokeStyle='#000';x.lineWidth=1.5;x.stroke()});
+  x.fillStyle='#8d8d93';x.font='10px JetBrains Mono';x.fillText('x₁ pointed ears →',6,N-6);x.save();x.translate(12,N-110);x.rotate(-Math.PI/2);x.fillText('x₂ short muzzle →',0,0);x.restore();
+  $('#mapNote').textContent=`green = cat area, red = dog area · dots = the ${DS.tr.length} training animals · test accuracy ${pct(acc(NET,DS.te),1)} on ${DS.te.length} unseen animals`;
+  // backprop for the example cat (0.9, 0.8)
+  const s={x:[.9,.8],y:1},o=fwd(NET,s.x),d=o.p-s.y,j=1,dh=d*NET.W2[j],dz=dh*o.h[j]*(1-o.h[j]),gw=dz*s.x[0],a=TRAIN.lr;
+  $('#bp').innerHTML=`<p>Example cat x = (0.9, 0.8), y = 1. The trained network gives P = ${o.p.toFixed(4)}.</p>
+  <p class="m" style="color:var(--ink)">Output error: dL/dz = P − y = ${o.p.toFixed(4)} − 1 = <span class="y">${g4(d)}</span></p>
+  <p class="m" style="color:var(--ink)">Chain rule to h₂: dL/dh₂ = (P − y) × v₂ = ${g4(d)} × ${f(NET.W2[j],4)} = ${g4(dh)}</p>
+  <p class="m" style="color:var(--ink)">Through σ: dL/dz₂ = dL/dh₂ × h₂(1 − h₂) = ${g4(dh)} × ${o.h[j].toFixed(4)} × ${(1-o.h[j]).toFixed(4)} = ${sp(dz)}</p>
+  <p class="m" style="color:var(--ink)">Weight x₁ → h₂: dL/dw = dL/dz₂ × x₁ = ${sp(dz)} × 0.9 = <span class="y">${sp(gw)}</span></p>
+  <p class="m" style="color:var(--ink)">Update: w ← ${f(NET.W1[j][0],4)} − ${a} × (${sp(gw)}) = ${f(NET.W1[j][0]-a*gw,4)}</p>
+  <p>The error is already tiny here, so the change is tiny. Training averages these slopes over all ${DS.tr.length} training animals (full-batch gradient descent).</p>`}
+
+/* ---------- 90 experiments ---------- */
+const RATES=[.05,.1,.5,1,2,5,10,20,50],SEEDS=[1,2,3,4,5,6,7,8,9,10],EPOCHS=500,TARGET=.3;
+let XR=[],XS=null,xRunning=false;
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length,sdv=a=>{const m=mean(a);return Math.sqrt(mean(a.map(v=>(v-m)**2)))};
+function oneRun(r,seed){const n=nInit(seed),L0=lossOf(n,DS.tr),curve=[L0];let first=null,L=L0;
+  for(let e=1;e<=EPOCHS;e++){L=epoch(n,DS.tr,r);if(e%5==0)curve.push(L);if(first==null&&L<TARGET)first=e}
+  return{r,seed,L0,L,first,ok:first!=null,unstable:!Number.isFinite(L)||L>=L0,tr:acc(n,DS.tr),va:acc(n,DS.va),vaL:lossOf(n,DS.va),te:acc(n,DS.te),curve}}
+function xRun(){if(xRunning)return;xRunning=true;XR=[];$('#xRun').disabled=true;$('#xCsv').disabled=true;const jobs=[];SEEDS.forEach(s=>RATES.forEach(r=>jobs.push([r,s])));let i=0;
+  const tick=()=>{const t0=performance.now();while(i<jobs.length&&performance.now()-t0<40){XR.push(oneRun(...jobs[i]));i++}
+    $('#xBar').style.width=(i/jobs.length*100)+'%';$('#xProg').textContent=`${i} / 90 training runs completed in your browser`;
+    if(i<jobs.length)setTimeout(tick,0);else{xRunning=false;$('#xRun').disabled=false;$('#xCsv').disabled=false;xSum()}};tick()}
+function xSum(){const S=RATES.map(r=>{const R=XR.filter(o=>o.r==r),ok=R.filter(o=>o.ok),Ls=R.map(o=>o.L);
+    return{r,mL:mean(Ls),sL:sdv(Ls),mtr:mean(R.map(o=>o.tr)),mva:mean(R.map(o=>o.va)),mvaL:mean(R.map(o=>o.vaL)),mte:mean(R.map(o=>o.te)),mEp:ok.length?mean(ok.map(o=>o.first)):null,nOk:ok.length,pOk:ok.length/R.length,pUn:R.filter(o=>o.unstable).length/R.length}});
+  const by=(a,fn,b)=>a.reduce((p,q)=>b(fn(q),fn(p))?q:p);
+  const fC=S.filter(s=>s.pOk>=.8),fast=fC.length?by(fC,s=>s.mEp,(a,b)=>a<b):null,sC=S.filter(s=>s.pOk==1),stab=sC.length?by(sC,s=>s.sL,(a,b)=>a<b):null;
+  const low=by(S,s=>s.mL,(a,b)=>a<b),sel=S.reduce((a,b)=>b.mva>a.mva||(b.mva==a.mva&&b.mvaL<a.mvaL)?b:a),unst=S.filter(s=>s.pUn>0),slow=S.filter(s=>s.pOk<.5&&s.r<sel.r);
+  XS={S,fast,stab,low,sel};
+  $('#xTab').innerHTML=S.map(s=>`<tr><td>${s.r}</td><td>${s.mL.toFixed(4)}</td><td>${s.sL.toFixed(4)}</td><td>${pct(s.mtr)}</td><td>${pct(s.mva)}</td><td>${pct(s.mte)}</td><td>${s.mEp==null?'none':s.mEp.toFixed(1)+' (n = '+s.nOk+')'}</td><td>${pct(s.pOk,0)}</td><td>${pct(s.pUn,0)}</td></tr>`).join('');
+  const t=(b,cls,lab)=>`<div class="tile"><b class="${cls}">${b}</b><span>${lab}</span></div>`;
+  $('#xTiles').innerHTML=t(fast?fast.r:'—','y',fast?`fastest learning rate: ${fast.mEp.toFixed(1)} epochs on average`:'no rate was fast enough')+t(stab?stab.r:'—','',stab?`most stable: SD of final error ${stab.sL.toFixed(4)}`:'')+
+    t(sel.r,'c',`chosen with the validation set → ${pct(sel.mte)} on unseen test animals`)+t(unst.length?unst.map(s=>s.r).join(' & '):'none','d',unst.length?`unstable: ${unst.map(s=>`${s.r} in ${pct(s.pUn,0)} of runs`).join(', ')}`:'no unstable runs');
+  $('#xConcl').innerHTML=`<b>Conclusion:</b> ${slow.length?`too small (${slow.map(s=>s.r).join(', ')}) is too slow; `:''}${unst.length?`too large (${unst.map(s=>s.r).join(', ')}) becomes unstable; `:''}the best learning rates are in between. The lowest mean error came from α = ${low.r}. The test set was never used to choose α, so ${pct(sel.mte)} is an honest result.`;
+  // chart
+  const lx=r=>Math.log10(r),X=r=>60+(lx(r)-lx(.05))/(lx(50)-lx(.05))*470,all=S.flatMap(s=>[s.mL+s.sL,Math.max(1e-4,s.mL-s.sL)]).filter(v=>v>0&&isFinite(v));
+  const ymin=10**Math.floor(Math.log10(Math.min(...all))),ymax=10**Math.ceil(Math.log10(Math.max(...all)));const Y=v=>250-(Math.log10(Math.max(ymin,Math.min(ymax,v)))-Math.log10(ymin))/(Math.log10(ymax)-Math.log10(ymin))*220;
+  let s=`<line x1="60" y1="250" x2="540" y2="250" stroke="#222226"/>`;
+  for(let e=Math.log10(ymin);e<=Math.log10(ymax);e++)s+=`<line x1="60" y1="${Y(10**e)}" x2="540" y2="${Y(10**e)}" stroke="#151518"/><text x="54" y="${Y(10**e)+4}" fill="#55555c" font-size="11" text-anchor="end" font-family="JetBrains Mono">${10**e>=1?10**e:(10**e).toFixed(-e)}</text>`;
+  s+=`<line x1="60" y1="${Y(TARGET)}" x2="540" y2="${Y(TARGET)}" stroke="#f2c21a" stroke-dasharray="4 5" opacity=".6"/><text x="540" y="${Y(TARGET)-5}" fill="#f2c21a" font-size="10" text-anchor="end" font-family="JetBrains Mono">target 0.30</text>`;
+  S.forEach(o=>{s+=`<text x="${X(o.r)}" y="270" fill="#55555c" font-size="11" text-anchor="middle" font-family="JetBrains Mono">${o.r}</text><line x1="${X(o.r)}" y1="${Y(o.mL+o.sL)}" x2="${X(o.r)}" y2="${Y(Math.max(ymin,o.mL-o.sL))}" stroke="#8d8d93" stroke-width="1.5"/>`});
+  s+=`<polyline points="${S.map(o=>X(o.r)+','+Y(o.mL)).join(' ')}" fill="none" stroke="#f2c21a" stroke-width="2.5"/>`+S.map(o=>`<circle cx="${X(o.r)}" cy="${Y(o.mL)}" r="6" fill="${o.pUn>0?'#ff5a5a':o.pOk==1?'#3ddc84':'#f2c21a'}"/>`).join('');
+  s+=`<text x="300" y="292" fill="#8d8d93" font-size="11" text-anchor="middle" font-family="JetBrains Mono">learning rate α (log scale) · green = all 10 reached target · red = some unstable</text>`;
+  $('#xChart').innerHTML=s;finalLim()}
+$('#xRun').onclick=xRun;
+$('#xCsv').onclick=()=>{let c='learning_rate,seed,start_loss,final_loss,epochs_to_0.30,reached,unstable,train_acc,val_acc,test_acc\n'+XR.map(o=>[o.r,o.seed,o.L0.toFixed(6),o.L.toFixed(6),o.first??'',o.ok,o.unstable,o.tr.toFixed(4),o.va.toFixed(4),o.te.toFixed(4)].join(',')).join('\n');const b=$('#csvBox');b.value=c;b.hidden=false;b.select()};
+
+/* ---------- real-photo classifier ---------- */
+let PM=null;
+function phTrain(){const tr=PH.filter(p=>p.ok&&p.set=='train'),m=Array(8).fill(0),sd=Array(8).fill(0);
+  tr.forEach(p=>p.F.forEach((v,i)=>m[i]+=v/tr.length));tr.forEach(p=>p.F.forEach((v,i)=>sd[i]+=(v-m[i])**2/tr.length));for(let i=0;i<8;i++)sd[i]=Math.sqrt(sd[i])||1;
+  PH.forEach(p=>{if(p.ok)p.s=p.F.map((v,i)=>(v-m[i])/sd[i])});const w=Array(8).fill(0);let b=0;const A=.3;
+  for(let e=0;e<1000;e++){const gw=Array(8).fill(0);let gb=0;for(const p of tr){const d=sig(p.s.reduce((z,v,i)=>z+w[i]*v,b))-p.y;for(let i=0;i<8;i++)gw[i]+=d*p.s[i];gb+=d}for(let i=0;i<8;i++)w[i]-=A*gw[i]/tr.length;b-=A*gb/tr.length}
+  PH.forEach(p=>{if(p.ok){p.P=sig(p.s.reduce((z,v,i)=>z+w[i]*v,b));p.pred=p.P>=.5?1:0}});
+  const ac=set=>{const L=PH.filter(p=>p.ok&&p.set==set);return{n:L.length,c:L.filter(p=>p.pred==p.y).length}};PM={train:ac('train'),val:ac('val'),test:ac('test')};
+  const te=PH.filter(p=>p.ok&&p.set=='test');let TP=0,FN=0,FP=0,TN=0;te.forEach(p=>{if(p.y&&p.pred)TP++;else if(p.y)FN++;else if(p.pred)FP++;else TN++});
+  const T=PM.test,t=(b,cls,lab)=>`<div class="tile"><b class="${cls}">${b}</b><span>${lab}</span></div>`;
+  $('#phTiles').innerHTML=t(pct(T.c/T.n,0),'y',`right on ${T.c} of ${T.n} unseen test photos`)+t('50%','',"guessing at random")+t(pct(PM.train.c/PM.train.n,0),'',`on the ${PM.train.n} training photos`)+t(PH.filter(p=>p.ok).length,'','real photos turned into matrices in your browser');
+  $('#phConcl').innerHTML=`<b>Honest result:</b> the mathematics works on real photos, but 8 simple edge numbers from a tiny 32 × 32 photo keep very little information, so it is only a little better than guessing. Modern AI learns thousands of filters from millions of photos: the same mathematics, much bigger.`;
+  $('#phCM').innerHTML=`<div class="h"></div><div class="h">said cat</div><div class="h">said dog</div><div class="h">real cat</div><div class="ok"><b>${TP}</b>correct</div><div class="no"><b>${FN}</b>wrong</div><div class="h">real dog</div><div class="no"><b>${FP}</b>wrong</div><div class="ok"><b>${TN}</b>correct</div>`;
+  $('#phThumbs').innerHTML=te.map(p=>`<div style="border-color:${p.pred==p.y?'#1f6b42':'#7a2626'}"><img src="${p.f}" alt="${p.y?'cat':'dog'} test photo, model said ${p.pred?'cat':'dog'}" loading="lazy"><span style="color:${p.pred==p.y?'#3ddc84':'#ff5a5a'}">${p.pred==p.y?'✓':'✗'}</span></div>`).join('');finalLim()}
+function finalLim(){if(!PM||!XS)return;$('#lim').textContent=`Results measured live: real photos ${pct(PM.test.c/PM.test.n,0)} on unseen test photos (chance 50%); neural network with α = ${XS.sel.r}: ${pct(XS.sel.mte)} on unseen test animals. Limitations: the network experiment uses synthetic animal measurements, the photo classifier uses only 8 simple features, and probabilities are scores, not calibrated chances.`}
+
+/* ---------- start ---------- */
+m2();m3();gdPlay();m5();
+loadPhotos().then(()=>{const n=PH.filter(p=>p.ok).length;if(!n){$('#phLoad').textContent='photos could not be loaded';return}m1();phTrain()});
+setTimeout(xRun,400);
+</script>
+</body>
+</html>
