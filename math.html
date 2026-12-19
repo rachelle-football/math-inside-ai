@@ -102,6 +102,15 @@ th:first-child,td:first-child{text-align:left}
 .thumbs div{position:relative;border-radius:4px;overflow:hidden;border:2px solid}
 .thumbs img{width:100%;display:block;image-rendering:pixelated}
 .thumbs span{position:absolute;right:2px;top:-2px;font:700 13px var(--mono)}
+.you{padding:22px 0 26px;border-top:1px solid #151518;margin-top:10px}
+#yform{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+#yform input{font:400 24px var(--math);width:9em;max-width:60vw;padding:8px 14px;border-radius:12px;border:1.5px solid #3a3a40;background:#08080a;color:var(--ink)}
+#yform input:focus{outline:none;border-color:var(--yel)}
+#yform button{font:700 13px var(--mono);letter-spacing:.1em;padding:0 20px;min-height:46px;border-radius:999px;border:0;background:var(--yel);color:#000;cursor:pointer}
+.ysteps{font:italic 400 clamp(20px,1.9vw,28px)/1.45 var(--math);margin-top:12px;min-height:0}
+.ysteps div{opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease}.ysteps div.on{opacity:1;transform:none}
+.ysteps .i{color:var(--in)}.ysteps .w{color:var(--w)}.ysteps .p{color:var(--prod)}.ysteps .y{color:var(--yel)}
+.ymsg{font:500 15px var(--mono);margin-top:10px;color:var(--mute)}.ymsg b{color:var(--yel)}.ymsg .ok{color:var(--cat)}.ymsg .no{color:var(--dog)}
 .end{padding:clamp(24px,5vh,50px) 0 clamp(24px,4vh,40px);text-align:center}
 .end p{font:400 clamp(32px,3.9vw,56px)/1 var(--cap);text-transform:uppercase}
 .end p span{color:var(--yel)}
@@ -278,6 +287,15 @@ th:first-child,td:first-child{text-align:left}
 </ul>
 </div>
 </details>
+
+<section class="you" id="you">
+  <div class="tag">OPTIONAL CHALLENGE — <b>YOU ARE THE AI</b></div>
+  <div class="say">Can you calculate like an artificial neuron?</div>
+  <div class="eq">(<span class="i">0.8</span> × <span class="w">0.6</span>) + (<span class="i">0.9</span> × <span class="w">0.4</span>) = <span class="y">?</span></div>
+  <form id="yform" autocomplete="off"><input id="yin" inputmode="decimal" placeholder="your answer" aria-label="your answer"><button type="submit">CHECK</button></form>
+  <div class="ysteps" id="ysteps" aria-live="polite"></div>
+  <p class="ymsg" id="ymsg"></p>
+</section>
 </div>
 
 <section class="end"><div class="wrap">
@@ -515,6 +533,18 @@ const G4=(()=>{const s=$('#v4');s.innerHTML=GLOW;const a=.5,N=20;let w=W2.slice(
 /* concise experimental conclusion (main view), from the real runs */
 function finalLim(){if(!XS)return;const S=XS.S,slow=S.find(s=>s.pOk<.5),un=S.filter(s=>s.pUn>0),worst=un.length?un[un.length-1]:null;
   $('#concise').innerHTML=`training experiments proved it: a learning rate that is too small${slow?` (${slow.r})`:''} learns too slowly, one that is too big${worst?` (${worst.r})`:''} becomes unstable. The rate chosen with validation data, <b>α = ${XS.sel.r}</b>, recognised <b>${pct(XS.sel.mte)}</b> of unseen animals.`+(PM?` On real photographs: <b>${pct(PM.test.c/PM.test.n,0)}</b> (guessing = 50%).`:'')}
+/* optional challenge: YOU ARE THE AI */
+(()=>{const P=[[.8,.6],[.9,.4]],pr=P.map(([x,w])=>x*w),ans=pr[0]+pr[1];let tm=[];
+  $('#yform').addEventListener('submit',e=>{e.preventDefault();tm.forEach(clearTimeout);tm=[];
+    const raw=$('#yin').value.trim().replace(',','.'),v=parseFloat(raw);if(raw===''||isNaN(v)){$('#ymsg').innerHTML='Type a number first, for example 0.5';$('#ysteps').innerHTML='';return}
+    const ok=Math.abs(v-ans)<.005;
+    $('#ymsg').innerHTML=ok?'<span class="ok">✓ Correct!</span> Watch the steps:':`<span class="no">Not quite</span> (you wrote ${raw}). Watch the steps:`;
+    $('#ysteps').innerHTML=[
+      `<div>1 · <span class="i">0.8</span> × <span class="w">0.6</span> = <span class="p">${pr[0].toFixed(2)}</span></div>`,
+      `<div>2 · <span class="i">0.9</span> × <span class="w">0.4</span> = <span class="p">${pr[1].toFixed(2)}</span></div>`,
+      `<div>3 · <span class="p">${pr[0].toFixed(2)}</span> + <span class="p">${pr[1].toFixed(2)}</span> = <span class="y">${ans.toFixed(2)}</span></div>`].join('');
+    const d=$$('#ysteps div'),dl=RM?0:900;d.forEach((el,i)=>tm.push(setTimeout(()=>el.classList.add('on'),dl*i+60)));
+    tm.push(setTimeout(()=>{$('#ymsg').innerHTML=(ok?'<span class="ok">✓ Correct!</span> ':`The answer is <b>${ans.toFixed(2)}</b>. `)+'<b>You just calculated the weighted sum of an artificial neuron.</b>'},dl*3+200))})})();
 </script>
 </body>
 </html>
