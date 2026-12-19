@@ -136,8 +136,8 @@ th:first-child,td:first-child{text-align:left}
     </div>
     <div class="vis">
       <div class="see">
-        <div class="stack"><canvas id="c0" width="320" height="320"></canvas><canvas id="c1" width="320" height="320" style="opacity:0"></canvas><canvas id="c2" width="320" height="320" style="opacity:0"></canvas></div>
-        <div><div class="mat" id="mat" style="opacity:0"></div><div class="seeLbl" id="seeLbl">a real 32 × 32 photo</div></div>
+        <div class="stack"><canvas id="c0" width="640" height="640"></canvas><canvas id="c1" width="320" height="320" style="opacity:0"></canvas><canvas id="c2" width="320" height="320" style="opacity:0"></canvas></div>
+        <div><div class="mat" id="mat" style="opacity:0"></div><div class="seeLbl" id="seeLbl">high-resolution photo (illustration, not in the dataset)</div></div>
       </div>
     </div>
   </article>
@@ -429,17 +429,16 @@ const X2=[.8,.9],W2=[.6,.4],Z2=X2[0]*W2[0]+X2[1]*W2[1],P2=sig(Z2);   // the cat 
 
 /* step 1 · photo → pixels → numbers */
 (()=>{const im=new Image();im.onload=()=>{const c=[0,1,2].map(i=>$('#c'+i)),x=c.map(v=>v.getContext('2d'));
-  c[0].style.imageRendering='auto';x[0].imageSmoothingEnabled=true;x[0].imageSmoothingQuality='high';x[0].drawImage(im,0,0,320,320);
-  x[1].imageSmoothingEnabled=false;x[1].drawImage(im,0,0,320,320);
-  const t=document.createElement('canvas');t.width=t.height=32;const tx=t.getContext('2d');tx.drawImage(im,0,0);const d=tx.getImageData(0,0,32,32).data,g=[];
+  c[0].style.imageRendering='auto';x[0].imageSmoothingEnabled=true;x[0].imageSmoothingQuality='high';x[0].drawImage(im,0,0,640,640);
+    const t=document.createElement('canvas');t.width=t.height=32;const tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(im,0,0,32,32);x[1].imageSmoothingEnabled=false;x[1].drawImage(t,0,0,320,320);const d=tx.getImageData(0,0,32,32).data,g=[];
   for(let i=0;i<1024;i++)g.push(Math.round(.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2]));
   for(let i=0;i<1024;i++){x[2].fillStyle=`rgb(${g[i]},${g[i]},${g[i]})`;x[2].fillRect(i%32*10,(i/32|0)*10,10,10)}
   x[2].strokeStyle='rgba(0,0,0,.35)';x[2].lineWidth=1;for(let k=1;k<32;k++){x[2].beginPath();x[2].moveTo(k*10,0);x[2].lineTo(k*10,320);x[2].moveTo(0,k*10);x[2].lineTo(320,k*10);x[2].stroke()}
   const R=12,C=13;x[2].strokeStyle='#f2c21a';x[2].lineWidth=3;x[2].strokeRect(C*10,R*10,60,60);
   $('#mat').innerHTML=Array.from({length:36},(_,k)=>`<span>${g[(R+(k/6|0))*32+C+k%6]}</span>`).join('');
-  const L=['a real 32 × 32 photo','1,024 coloured pixels','1,024 numbers · 0 = black, 255 = white'];let ph=0;
+  const L=['high-resolution photo (illustration, not in the dataset)','32 × 32 = 1,024 coloured pixels','1,024 numbers · 0 = black, 255 = white'];let ph=0;
   const show=()=>{c.forEach((v,i)=>v.style.opacity=i==ph||(ph==2&&i==2)?1:0);$('#mat').style.opacity=ph==2?1:0;$('#seeLbl').textContent=L[ph]};
-  show();if(RM){ph=2;show();return}setInterval(()=>{ph=(ph+1)%3;show()},2800)};im.src='img/cat-tr-0031.jpg'})();
+  show();if(RM){ph=2;show();return}setInterval(()=>{ph=(ph+1)%3;show()},2800)};im.src='img/cat-hd.webp'})();
 
 /* step 2 · weighted equation */
 (()=>{const s=$('#v2');s.innerHTML=GLOW;const I=[{x:80,y:70,n:'pointed ears'},{x:80,y:230,n:'short muzzle'}],N={x:360,y:150},ri=40,rn=66;
