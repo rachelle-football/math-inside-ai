@@ -133,16 +133,16 @@ a{color:var(--dog)}
 </head>
 <body>
 <nav class="top"><div class="in">
-  <a href="#question">Question</a><a href="#lab1">1 Equations</a><a href="#lab2">2 Matrices</a><a href="#lab3">3 Probability</a><a href="#lab4">4 Gradient descent</a><a href="#lab5">5 Neural network</a><a href="#journey">Journey</a><a href="#experiment">Experiment</a><a href="#conclusion">Conclusion</a>
+  <a href="#question">Question</a><a href="#lab1">1 Equations</a><a href="#beai">Be the AI</a><a href="#lab2">2 Matrices</a><a href="#lab3">3 Probability</a><a href="#lab4">4 Learning</a><a href="#lab5">5 Network</a><a href="#lab6">6 Real photos</a><a href="#experiment">90 experiments</a><a href="#human">Human vs AI</a><a href="#conclusion">Conclusion</a>
   <button class="pri" id="juryBtn">Jury mode</button>
 </div></nav>
 
 <header class="band"><div class="wrap hero">
   <div>
     <h1>Math Inside AI</h1>
-    <p class="serif" style="font-size:clamp(22px,3vw,30px);font-weight:400;margin-top:10px">From Numbers to Intelligence</p>
+    <p class="serif" style="font-size:clamp(24px,3.4vw,34px);font-weight:400;margin-top:10px">Can mathematics create intelligence?</p>
     <p class="motto">“Artificial Intelligence is not magic.<br>It is mathematics in action.”</p>
-    <p class="lead" style="margin-top:16px">Five mathematical laboratories follow one question all the way through: <b>how can a computer decide whether it is looking at a cat or a dog, using only numbers?</b></p>
+    <p class="lead" style="margin-top:16px">Six mathematical laboratories follow one question all the way through, from hand calculations to real photographs: <b>how can a computer decide whether it is looking at a cat or a dog, using only numbers?</b></p>
   </div>
   <div class="pipe" aria-label="The journey from image to prediction">
     <div class="card"><small>Image</small><div class="mini" id="heroImg"></div></div>
@@ -179,7 +179,7 @@ a{color:var(--dog)}
         <div>z = 0.6 × 0.2 + 0.4 × 0.3 + (−0.5)</div>
         <div>z = 0.12 + 0.12 − 0.5 = <b class="dog">−0.26</b> → negative → dog</div>
       </div>
-      <p class="note">Rule used here: z &gt; 0 → cat, z &lt; 0 → dog. The line where z = 0 is the <b>decision boundary</b>.</p>
+      <p class="note">Rule used everywhere in this project: z ≥ 0 → cat, z &lt; 0 → dog (the same as P ≥ 0.5 in Laboratory 3). The line where z = 0 is the <b>decision boundary</b>.</p>
     </div>
     <div class="card">
       <h4>Interactive laboratory</h4>
@@ -203,6 +203,30 @@ a{color:var(--dog)}
       <div class="ai"><b>Connection to AI:</b> every artificial neuron computes exactly this weighted sum. Large AI models compute billions of them.</div>
     </div>
   </div>
+</div></section>
+
+<!-- BE THE AI -->
+<section class="band alt" id="beai"><div class="wrap">
+  <div class="lab"><span class="n">Challenge</span><h2>Be the AI yourself</h2></div>
+  <p class="lead">Do exactly what one artificial neuron does. Calculate first, then check, then compare with the computer.</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>Your neuron</h4>
+      <table style="font-size:18px"><tr><th>x₁</th><th>x₂</th><th>w₁</th><th>w₂</th><th>b</th></tr><tr><td>0.9</td><td>0.8</td><td>0.6</td><td>0.4</td><td>−0.5</td></tr></table>
+      <div class="eq">z = w₁x₁ + w₂x₂ + b = ?</div>
+      <form class="row" id="baF"><label for="baZ" class="mute">Your z:</label><input id="baZ" inputmode="decimal" autocomplete="off" style="font:600 18px Inter;width:7em;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)"><button class="pri" type="submit">Check</button><button type="button" id="baNext">Show the next step</button><button type="button" id="baReset">Start again</button></form>
+      <p id="baMsg" class="serif" style="font-size:20px;min-height:1.5em"></p>
+    </div>
+    <div class="card"><h4>Step by step</h4><div class="steps" id="baSteps"></div><div id="baPc" style="margin-top:10px"></div></div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <h4>More exercises (new numbers every time)</h4>
+    <div class="row" style="margin-top:0"><button data-lv="1" aria-pressed="true">Easy</button><button data-lv="2">Medium</button><button data-lv="3">Hard (3 inputs)</button><button class="pri" id="exNew">New exercise</button><span class="mute" id="exScore" style="margin-left:auto"></span></div>
+    <div class="steps" id="exQ" style="margin-top:12px;font-size:21px"></div>
+    <form class="row" id="exF"><label for="exZ" class="mute">z =</label><input id="exZ" inputmode="decimal" autocomplete="off" style="font:600 18px Inter;width:7em;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)"><button type="button" data-ans="1" class="cat">Cat (z ≥ 0)</button><button type="button" data-ans="0" class="dog">Dog (z &lt; 0)</button><button class="pri" type="submit">Check</button></form>
+    <div class="steps" id="exA" style="margin-top:10px"></div>
+  </div>
+  <div class="concl"><b>Scientific message:</b> you have just performed the same mathematical operations as an artificial neuron: multiply, add, add the bias, apply the sigmoid, and decide.</div>
 </div></section>
 
 <!-- LAB 2 -->
@@ -290,6 +314,20 @@ a{color:var(--dog)}
     <div class="card"><h4>Slope (gradient)</h4><div class="eq">E′(w) = 2(w − 4)</div><p>Negative left of 4, positive right of 4, zero at the minimum.</p></div>
     <div class="card"><h4>Update rule</h4><div class="eq">w<sub>new</sub> = w − α · 2(w − 4)</div><p>Start at w = 0. Each step is one iteration.</p></div>
   </div>
+  <div class="card" style="margin-top:22px" id="oneStep">
+    <h4>A. One real learning step (prediction = w × x)</h4>
+    <div class="grid2" style="margin-top:6px">
+      <div>
+        <table style="font-size:17px"><tr><th>Start weight w</th><th>Input x</th><th>Correct answer y</th><th>Learning rate α</th></tr><tr><td>0.4</td><td>1</td><td>1</td><td>0.5</td></tr></table>
+        <div class="eq">E = ½(wx − y)² &nbsp;&nbsp; dE/dw = (wx − y)·x</div>
+        <div class="row"><button class="pri" id="osStep">Do one learning step</button><button id="osReset">Reset</button></div>
+        <div class="steps" id="osCalc" style="margin-top:12px;font-size:18px"></div>
+      </div>
+      <div><div class="scroll"><table><thead><tr><th>Step</th><th>w</th><th>Prediction wx</th><th>Loss E</th><th>Loss reduced</th></tr></thead><tbody id="osTab"></tbody></table></div>
+        <p class="note">Each step multiplies the error (wx − y) by 1 − αx² = 0.5, so the loss, which is a square, is multiplied by 0.25: a 75% reduction every step.</p></div>
+    </div>
+  </div>
+  <h3>B. Gradient descent on a parabola</h3>
   <div class="grid2">
     <div class="card">
       <h4>Animated parabola</h4>
@@ -304,6 +342,24 @@ a{color:var(--dog)}
     <h4>Side-by-side comparison: six learning rates, 10 iterations each, same start w = 0</h4>
     <div class="grid3" id="gdCmp" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
     <div class="scroll" style="margin-top:12px"><table><thead><tr><th>α</th><th>Multiplier (1 − 2α)</th><th>w after 10</th><th>Error after 10</th><th>Behaviour (from the numbers)</th></tr></thead><tbody id="gdCmpTab"></tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:22px;border-color:rgba(232,193,90,.5)">
+    <h4 class="gold">The mathematical proof: predicting the error at any iteration</h4>
+    <div class="grid2" style="margin-top:4px">
+      <div>
+        <p>Starting from w₀ = 0, the distance to the minimum is w₀ − 4 = −4. Each iteration multiplies it by (1 − 2α), so after t iterations:</p>
+        <div class="eq big">w<sub>t</sub> − 4 = −4(1 − 2α)<sup>t</sup></div>
+        <div class="eq big">E<sub>t</sub> = 16(1 − 2α)<sup>2t</sup></div>
+        <p>These formulas give the error after <b>any</b> number of iterations in one calculation, without doing every step. Example: α = 0.25, t = 5 → E₅ = 16 × 0.5¹⁰ = 16 / 1024 = 0.015625, exactly the value in the table above.</p>
+        <p>The error goes to 0 exactly when |1 − 2α| &lt; 1, that is when 0 &lt; α &lt; 1.</p>
+        <p class="note">These exact formulas and this exact condition hold for this particular quadratic function E(w) = (w − 4)². They are not a universal rule for neural networks, whose loss surfaces are not perfect parabolas.</p>
+      </div>
+      <div>
+        <h4>Check the formula against the iterations</h4>
+        <div class="row" style="margin-top:0"><label for="pfA" class="mute">α</label><select id="pfA"></select><label for="pfT" class="mute">t</label><input id="pfT" type="number" min="0" max="60" value="5" style="font:600 16px Inter;width:5em;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)"></div>
+        <div class="steps" id="pfOut" style="margin-top:12px;font-size:18px"></div>
+      </div>
+    </div>
   </div>
   <div class="grid2">
     <div class="card">
@@ -363,12 +419,86 @@ a{color:var(--dog)}
     </div>
     <div class="card"><h4>Weights and biases right now</h4><div class="scroll"><table id="wTab"></table></div></div>
   </div>
-  <details><summary>The synthetic dataset (48 training, 16 test)</summary>
-    <p class="mute">Generated with a fixed random seed so every run starts from the same data. Cats (label 1) cluster around x₁ ≈ 0.75, x₂ ≈ 0.72; dogs (label 0) around x₁ ≈ 0.30, x₂ ≈ 0.32. Two tricky examples are added to each set: a dog with pointed ears and a cat with folded ears. These numbers are invented for teaching; they were not measured from real animals.</p>
+  <div class="card" style="margin-top:22px" id="bpCard">
+    <h4>B. Backpropagation inspector: how this network learns from one mistake</h4>
+    <p class="mute" style="font-size:15px">Uses the network’s real current weights and the same formulas as the training code.</p>
+    <div class="row" style="margin-top:0">
+      <label for="bpEx" class="mute">Training example</label><select id="bpEx"></select>
+      <label for="bpW" class="mute">Weight</label><select id="bpW"></select>
+    </div>
+    <div class="steps" id="bpOut" style="margin-top:12px;font-size:17px"></div>
+    <p class="note" id="bpBatch"></p>
+    <details><summary>Advanced: where the formulas come from (chain rule)</summary>
+      <p>Loss for one example: L = −[y ln P + (1 − y) ln(1 − P)], with P = σ(z<sub>out</sub>).</p>
+      <p>dL/dP = −y/P + (1 − y)/(1 − P) and dP/dz<sub>out</sub> = P(1 − P). Multiplying (chain rule): dL/dz<sub>out</sub> = P − y.</p>
+      <p>z<sub>out</sub> = Σ v<sub>j</sub>h<sub>j</sub> + c, so dL/dv<sub>j</sub> = (P − y)·h<sub>j</sub> and dL/dh<sub>j</sub> = (P − y)·v<sub>j</sub>.</p>
+      <p>h<sub>j</sub> = σ(z<sub>j</sub>), so dh<sub>j</sub>/dz<sub>j</sub> = h<sub>j</sub>(1 − h<sub>j</sub>) and dL/dz<sub>j</sub> = dL/dh<sub>j</sub> · h<sub>j</sub>(1 − h<sub>j</sub>).</p>
+      <p>z<sub>j</sub> = w<sub>j1</sub>x<sub>1</sub> + w<sub>j2</sub>x<sub>2</sub> + b<sub>j</sub>, so dL/dw<sub>jk</sub> = dL/dz<sub>j</sub> · x<sub>k</sub> and dL/db<sub>j</sub> = dL/dz<sub>j</sub>.</p>
+    </details>
+  </div>
+  <details><summary>The synthetic dataset (46 training, 16 validation, 16 test)</summary>
+    <p class="mute">Generated with a fixed random seed so every run starts from the same data. Cats (label 1) cluster around x₁ ≈ 0.75, x₂ ≈ 0.72; dogs (label 0) around x₁ ≈ 0.30, x₂ ≈ 0.32. Two tricky examples are added to the training and test sets: a dog with pointed ears and a cat with folded ears. The validation set is used only to choose the learning rate in the 90-run experiment. These numbers are invented for teaching; they were not measured from real animals.</p>
     <div class="scroll"><table><thead><tr><th>Set</th><th>#</th><th>x₁ ears</th><th>x₂ muzzle</th><th>Label</th></tr></thead><tbody id="dsTab"></tbody></table></div>
   </details>
   <div class="concl"><b>Mathematical conclusion:</b> forward propagation is repeated weighted sums and sigmoids. Backpropagation uses the chain rule to find the slope of the loss for every weight, and gradient descent moves each weight downhill. Accuracy on unseen test data shows whether the network learned the pattern rather than memorising.</div>
   <div class="ai"><b>Honest limit:</b> this network classifies two synthetic feature numbers. It does not look at photographs. Real image classifiers add convolution layers (Lab 2) that learn their own features from pixels.</div>
+</div></section>
+
+<!-- LAB 6 REAL PHOTOS -->
+<section class="band alt" id="lab6"><div class="wrap">
+  <div class="lab"><span class="n">Laboratory 6</span><h2>Real photographs: does the mathematics work?</h2></div>
+  <p class="lead">Now everything is connected and nothing is typed by hand: <b>real photo → pixel matrix → convolution → features → weighted equation → sigmoid → cat or dog</b>. The photos are 32 × 32 pixels, from the CIFAR-10 research dataset.</p>
+  <p id="phLoad" class="mute">Loading photographs…</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>1. Choose a photo</h4>
+      <div class="row" style="margin-top:0"><label for="phSet" class="mute">Set</label><select id="phSet"><option value="train">Training (200)</option><option value="val">Validation (60)</option><option value="test">Test (100)</option></select><button id="phMore">Show other photos</button></div>
+      <div id="phThumbs" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:12px"></div>
+      <h4 style="margin-top:16px">2. Original and grayscale matrix (tap a pixel)</h4>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+        <canvas id="phOrig" width="32" height="32" style="width:100%;image-rendering:pixelated;border-radius:6px"></canvas>
+        <canvas id="phGray" width="256" height="256" style="width:100%;image-rendering:pixelated;border-radius:6px;cursor:crosshair"></canvas>
+      </div>
+      <p class="mute" style="font-size:13px;margin-top:6px">Gray value Y = 0.299·Red + 0.587·Green + 0.114·Blue, rounded (0 = black, 255 = white). The whole photo is a 32 × 32 matrix: 1,024 numbers.</p>
+      <div class="steps" id="phPix" style="font-size:16px"></div>
+      <div class="scroll"><table id="phRegion" style="font-size:14px;width:auto"></table></div>
+    </div>
+    <div class="card">
+      <h4>3. Convolution: edge maps (31 × 31). Tap a map to inspect a window</h4>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+        <div><small class="mute">Vertical filter [1 −1; 1 −1]</small><canvas id="phV" width="248" height="248" style="width:100%;image-rendering:pixelated;border-radius:6px;cursor:crosshair"></canvas></div>
+        <div><small class="mute">Horizontal filter [1 1; −1 −1]</small><canvas id="phH" width="248" height="248" style="width:100%;image-rendering:pixelated;border-radius:6px;cursor:crosshair"></canvas></div>
+      </div>
+      <div class="steps" id="phWin" style="font-size:16px;margin-top:10px"></div>
+      <h4 style="margin-top:14px">4. Features: average edge strength in each quarter</h4>
+      <p class="mute" style="font-size:14px">Feature = mean of |edge value| over a 15 × 15 quarter of the map, divided by 255. Eight numbers per photo, calculated automatically.</p>
+      <div class="scroll"><table id="phFeat"></table></div>
+      <h4 style="margin-top:14px">5. Weighted equation and decision for this photo</h4>
+      <div class="steps" id="phDec" style="font-size:16px"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h4>6. Train the classifier on the 200 training photos only</h4>
+      <p class="mute" style="font-size:14px">One neuron: z = w₁s₁ + … + w₈s₈ + b, P = σ(z). Each s is a feature standardized with the training mean and standard deviation. Gradient descent, α = 0.3, 1,000 epochs, log loss. Validation and test photos are never used for training.</p>
+      <div class="row" style="margin-top:0"><button class="pri" id="phTrain">Train again</button></div>
+      <div class="stat" id="phStat"></div>
+      <svg id="phLoss" viewBox="0 0 360 140" role="img" aria-label="Training loss of the photo classifier" style="margin-top:10px"></svg>
+      <h4 style="margin-top:12px">Learned weights (orange = pushes towards cat, blue = towards dog)</h4>
+      <div id="phW"></div>
+    </div>
+    <div class="card">
+      <h4>7. Results on the 100 test photos (never seen in training)</h4>
+      <div class="cm" id="phCM"></div>
+      <p id="phCMt" style="margin-top:8px"></p>
+      <div class="row"><button id="phOnlyWrong" aria-pressed="false">Show only mistakes</button></div>
+      <div id="phGrid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px"></div>
+      <p class="mute" style="font-size:13px">Ring colour = prediction (orange cat, blue dog). A red cross marks a wrong prediction. Tap a photo to inspect it above.</p>
+    </div>
+  </div>
+  <div class="concl" id="phConcl"><b>Honest result:</b> calculating…</div>
+  <div class="ai"><b>Why so hard?</b> At 32 × 32 pixels, cats and dogs have similar fur, colours and edges, and the photos show different poses, distances and backgrounds. Two fixed 2 × 2 filters averaged over four quarters lose almost all the detail of ears, eyes and noses. Real image systems learn thousands of filters across many layers from tens of thousands of photos. Our result shows exactly what the mathematics can do with very little information.</div>
+  <p class="note">Photos: CIFAR-10 dataset (Krizhevsky, 2009), 32 × 32 colour images, taken from a public JPEG copy of the dataset. Training: 100 cats + 100 dogs; validation: 30 + 30; test: 50 + 50 from the separate CIFAR-10 test set; the Human vs AI challenge uses 12 more test photos that appear in none of these sets.</p>
 </div></section>
 
 <!-- JOURNEY -->
@@ -381,19 +511,42 @@ a{color:var(--dog)}
 
 <!-- EXPERIMENT -->
 <section class="band" id="experiment"><div class="wrap">
-  <h2>Experiment: how does the learning rate affect learning?</h2>
+  <h2>Experiment: how does the learning rate affect learning? (90 tests)</h2>
   <div class="grid3">
     <div class="card"><h4>Independent variable</h4><p>Learning rate: 0.05, 0.1, 0.5, 1, 2, 5, 10, 20, 50.</p></div>
-    <div class="card"><h4>Dependent variables</h4><p>Final training loss, epochs needed to reach loss &lt; 0.30 (convergence speed), training and test accuracy.</p></div>
-    <div class="card"><h4>Controlled variables</h4><p>Same dataset, same 2-3-1 network, same initial weights (chosen seed), same 500 epochs, same loss function.</p></div>
+    <div class="card"><h4>Dependent variables</h4><p>Final training loss, epochs to reach loss &lt; 0.30, training, validation and test accuracy, success and instability.</p></div>
+    <div class="card"><h4>Controlled variables</h4><p>Same synthetic dataset and split (46 train, 16 validation, 16 test), same 2-3-1 network, log loss, full-batch gradient descent, 500 epochs. For each seed, all nine learning rates start from the same initial weights.</p></div>
   </div>
-  <div class="row"><span class="mute" style="font-size:14px">Initial weights:</span><button data-seed="1" aria-pressed="true">Seed 1</button><button data-seed="2">Seed 2</button><button data-seed="3">Seed 3</button><button class="pri" id="exRun">Run experiment</button><button id="exCsv">Export CSV</button></div>
+  <p>9 learning rates × 10 random seeds (1 to 10) = <b>90 real training runs</b>. Every run executes in your browser now.</p>
+  <div class="row"><button class="pri" id="xRun">Run the 90 experiments</button><button id="xStop" disabled>Cancel</button><button id="xCsv" disabled>Export CSV</button><span id="xProg" class="mute" style="margin-left:6px"></span></div>
+  <div style="height:8px;background:var(--bg2);border-radius:4px;margin-top:10px;overflow:hidden"><div id="xBar" style="height:100%;width:0;background:var(--gold)"></div></div>
+  <div class="card" style="margin-top:18px"><h4>Summary per learning rate (means over 10 seeds)</h4><div class="scroll"><table><thead><tr><th>Learning rate</th><th>Mean final loss</th><th>SD of loss</th><th>Mean train acc.</th><th>Mean val. acc.</th><th>Mean test acc.</th><th>Mean epochs to target (successful runs)</th><th>Reached target</th><th>Unstable</th></tr></thead><tbody id="xTab"></tbody></table></div>
+    <p class="note">Target: training loss below 0.30 within 500 epochs. <b>Unstable</b> = the final loss is not a number or is not lower than the starting loss. Runs that never reach the target are left out of the mean epochs (they are not counted as 0).</p></div>
   <div class="grid2">
-    <div class="card"><h4>Results (computed now in your browser)</h4><div class="scroll"><table><thead><tr><th>Learning rate</th><th>Final loss</th><th>Epochs to loss &lt; 0.30</th><th>Train acc.</th><th>Test acc.</th></tr></thead><tbody id="exTab"></tbody></table></div></div>
-    <div class="card"><h4>Training loss over 500 epochs (loss axis capped at 1)</h4><svg id="exSvg" viewBox="0 0 380 240" role="img" aria-label="Loss curves for each learning rate"></svg><div id="exLeg" style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:6px"></div></div>
+    <div class="card"><h4>Learning rate (log scale) vs mean final loss (log scale), bars = ±1 SD</h4><svg id="xC1" viewBox="0 0 380 230" role="img" aria-label="Learning rate versus mean loss"></svg></div>
+    <div class="card"><h4>Learning rate (log scale) vs mean test accuracy</h4><svg id="xC2" viewBox="0 0 380 230" role="img" aria-label="Learning rate versus test accuracy"></svg></div>
+    <div class="card"><h4>Learning rate (log scale) vs mean epochs to target (successful runs only)</h4><svg id="xC3" viewBox="0 0 380 230" role="img" aria-label="Learning rate versus convergence speed"></svg></div>
+    <div class="card"><h4>Variability: final loss of every seed (log scale)</h4><svg id="xC4" viewBox="0 0 380 230" role="img" aria-label="Final loss for each seed"></svg></div>
   </div>
-  <div class="concl" id="exConcl"></div>
+  <div class="card" style="margin-top:22px"><h4>Individual loss curves (10 seeds)</h4><div class="row" style="margin-top:0" id="xLrBtns"></div><svg id="xC5" viewBox="0 0 380 210" role="img" aria-label="Loss curves for the chosen learning rate"></svg></div>
+  <div class="grid3" id="xBest"></div>
+  <div class="concl" id="xConcl"></div>
+  <details><summary>Mean and standard deviation, explained with a small example</summary>
+    <p>Suppose four seeds give final losses 2, 4, 4 and 6.</p>
+    <div class="steps"><div>Mean = (2 + 4 + 4 + 6) / 4 = 16 / 4 = 4</div><div>Differences from the mean: −2, 0, 0, +2</div><div>Squares: 4, 0, 0, 4 → average = 8 / 4 = 2</div><div>Standard deviation = √2 ≈ 1.41</div></div>
+    <p>The mean tells us the typical result; the standard deviation tells us how much the results change from one seed to another. A small SD means the learning rate gives similar results every time (stable). We divide by n (the number of seeds), as in this example.</p>
+  </details>
   <textarea id="csvBox" hidden readonly style="width:100%;height:140px;margin-top:12px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:13px/1.4 monospace;padding:10px"></textarea>
+</div></section>
+
+<!-- HUMAN VS AI -->
+<section class="band alt" id="human"><div class="wrap">
+  <div class="lab"><span class="n">Final challenge</span><h2>Human vs AI</h2></div>
+  <p class="lead">Twelve photos that were in none of the training, validation or test sets. You see exactly what the model sees: the 32 × 32 grayscale matrix. Decide cat or dog for each, then compare with the model from Laboratory 6.</p>
+  <div id="hvGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:16px"></div>
+  <div class="row"><button class="pri" id="hvReveal" disabled>Reveal the model’s answers</button><button id="hvReset">Start again</button><span id="hvCount" class="mute"></span></div>
+  <div id="hvRes"></div>
+  <p class="note">Twelve photos are far too few to decide who is “more intelligent”. The goal is to see how a mathematical model recognizes patterns, makes predictions, and sometimes fails.</p>
 </div></section>
 
 <!-- CONCLUSION -->
@@ -401,8 +554,8 @@ a{color:var(--dog)}
   <h2>Results, limitations and conclusion</h2>
   <div class="grid3">
     <div class="card"><h4>Results</h4><p id="finalRes">The network results appear here after the experiment runs.</p></div>
-    <div class="card"><h4>Limitations</h4><p>Two synthetic features instead of real photographs; a tiny network; uncalibrated probability scores; the image laboratory and the network use different simplified representations (pixels vs. two feature numbers); gradient descent is first shown on a one-weight parabola.</p></div>
-    <div class="card"><h4>Conclusion</h4><p>Each step of an AI decision is a mathematical operation: weighted sums decide, matrices and convolution describe images, the sigmoid turns results into scores, and gradient descent reduces the error. Combined, they let a computer learn a classification from examples. The hypothesis is supported for this simplified task.</p></div>
+    <div class="card"><h4>Limitations</h4><p>Real photographs are tiny (32 × 32) and described by only eight fixed edge features, so accuracy is close to guessing; the neural network and the 90-run experiment use synthetic data; the networks are very small; scores are uncalibrated; the exact convergence proof applies only to the parabola E(w) = (w − 4)².</p></div>
+    <div class="card"><h4>Conclusion</h4><p>Each step of an AI decision is a mathematical operation: weighted sums decide, matrices and convolution describe images, the sigmoid turns results into scores, and gradient descent reduces the error. Combined, they let a computer learn a classification from examples: very well on simple synthetic data, only slightly better than guessing on real photos with so few features. The hypothesis is supported, with this honest limit.</p></div>
   </div>
   <p class="motto" style="text-align:center;margin-top:34px">Artificial Intelligence is not magic. It is mathematics in action.</p>
 
@@ -419,6 +572,7 @@ a{color:var(--dog)}
       <li><b>Rosenblatt, F. (1958).</b> The perceptron: A probabilistic model for information storage and organization in the brain. Psychological Review, 65(6), 386–408. <a href="https://doi.org/10.1037/h0042519">doi:10.1037/h0042519</a></li>
       <li><b>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986).</b> Learning representations by back-propagating errors. Nature, 323, 533–536. <a href="https://doi.org/10.1038/323533a0">doi:10.1038/323533a0</a></li>
       <li><b>LeCun, Y., Bottou, L., Bengio, Y., &amp; Haffner, P. (1998).</b> Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11), 2278–2324. <a href="https://doi.org/10.1109/5.726791">doi:10.1109/5.726791</a></li>
+      <li><b>Krizhevsky, A. (2009).</b> Learning Multiple Layers of Features from Tiny Images. Technical report, University of Toronto. (The CIFAR-10 photographs used in Laboratory 6 and the Human vs AI challenge.)</li>
       <li><b>Fawcett, T. (2006).</b> An introduction to ROC analysis. Pattern Recognition Letters, 27(8), 861–874. (Confusion matrix.) <a href="https://doi.org/10.1016/j.patrec.2005.10.010">doi:10.1016/j.patrec.2005.10.010</a></li>
     </ol>
   </details>
@@ -440,16 +594,17 @@ const g=v=>{const n=+v.toFixed(4);return(n<0?'−':'')+Math.abs(n)};const gp=v=>
 const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
 const mk=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())};
-const C={cat:'#ff9f6b',dog:'#5fb4ff',gold:'#e8c15a',ink:'#eef2f8',mute:'#9fb0c8',line:'#2a2a30',bg:'#000000'};
+const C={cat:'#ff9f6b',dog:'#5fb4ff',gold:'#e8c15a',ink:'#eef2f8',mute:'#9fb0c8',line:'#2a2a30',bg:'#000000',good:'#6fd39a',bad:'#ff6f7d'};
 
 /* ---------- dataset ---------- */
 const cl=v=>Math.min(.98,Math.max(.02,v));
-const DS=(()=>{const r=mk(2026),tr=[],te=[];
+const DS=(()=>{const r=mk(2026),tr=[],te=[],va=[];
   const push=(a,n,y,mx,my,sd)=>{for(let i=0;i<n;i++)a.push({x:[+cl(mx+gauss(r)*sd).toFixed(2),+cl(my+gauss(r)*sd).toFixed(2)],y})};
   push(tr,22,1,.75,.72,.13);push(tr,22,0,.3,.32,.14);push(te,7,1,.75,.72,.13);push(te,7,0,.3,.32,.14);
   tr.push({x:[.82,.3],y:0,t:'dog with pointed ears'},{x:[.3,.78],y:1,t:'cat with folded ears'});
   te.push({x:[.78,.35],y:0,t:'dog with pointed ears'},{x:[.35,.72],y:1,t:'cat with folded ears'});
-  return{tr,te}})();
+  push(va,8,1,.75,.72,.13);push(va,8,0,.3,.32,.14);
+  return{tr,te,va}})();
 
 /* ---------- hero ---------- */
 const EAR=Array.from({length:100},(_,i)=>{const r=i/10|0,c=i%10;return r>=1&&r<=8&&Math.abs(c-4.5)<=r/2?1:0});
@@ -466,7 +621,7 @@ function clipHalf(poly,a,b,c){const out=[],val=p=>a*p[0]+b*p[1]+c;
 function l1draw(){
   const{x1,x2,w1,w2,b}=L1,z=w1*x1+w2*x2+b;
   const zc=w1*.9+w2*.8+b,zd=w1*.2+w2*.3+b;
-  $('#l1calc').innerHTML=`<div>z = ${g(w1)} × ${g(x1)} + ${g(w2)} × ${g(x2)} + ${gp(b)}</div><div>z = ${g(w1*x1)} + ${gp(w2*x2)} + ${gp(b)} = <b class="${z>0?'cat':z<0?'dog':'gold'}">${g(z)}</b></div><div>${z>0?'<span class="cat">positive → cat</span>':z<0?'<span class="dog">negative → dog</span>':'<span class="gold">exactly 0 → on the boundary</span>'}</div><div class="mute" style="font-size:15px;margin-top:6px">With these weights: cat example z = ${g(zc)}, dog example z = ${g(zd)}</div>`;
+  $('#l1calc').innerHTML=`<div>z = ${g(w1)} × ${g(x1)} + ${g(w2)} × ${g(x2)} + ${gp(b)}</div><div>z = ${g(w1*x1)} + ${gp(w2*x2)} + ${gp(b)} = <b class="${z>=0?'cat':'dog'}">${g(z)}</b></div><div>${z>0?'<span class="cat">positive → cat</span>':z==0?'<span class="cat">exactly 0 → on the boundary → cat (z ≥ 0 rule)</span>':'<span class="dog">negative → dog</span>'}</div><div class="mute" style="font-size:15px;margin-top:6px">With these weights: cat example z = ${g(zc)}, dog example z = ${g(zd)}</div>`;
   const X=v=>40+v*280,Y=v=>290-v*270;let s='';
   const pos=clipHalf([[0,0],[1,0],[1,1],[0,1]],w1,w2,b);
   if(pos.length>2)s+=`<polygon points="${pos.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${C.cat}" fill-opacity=".12"/>`;
@@ -601,7 +756,7 @@ $('#nnLr').addEventListener('input',showLr);showLr();
 const EXS=[{x:[.9,.8],y:1,n:'Lab 1 cat (0.9, 0.8)'},{x:[.2,.3],y:0,n:'Lab 1 dog (0.2, 0.3)'}].concat(DS.te.map((d,i)=>({...d,n:`Test ${i+1}: (${d.x[0]}, ${d.x[1]}) ${d.y?'cat':'dog'}${d.t?' – '+d.t:''}`})));
 $('#nnEx').innerHTML=EXS.map((e,i)=>`<option value="${i}">${e.n}</option>`).join('');
 $('#nnEx').addEventListener('change',nnPanel);
-$('#dsTab').innerHTML=[...DS.tr.map((d,i)=>['Train',i+1,d]),...DS.te.map((d,i)=>['Test',i+1,d])].map(([s,i,d])=>`<tr><td>${s}</td><td>${i}</td><td>${d.x[0].toFixed(2)}</td><td>${d.x[1].toFixed(2)}</td><td class="${d.y?'cat':'dog'}">${d.y?'cat (1)':'dog (0)'}${d.t?' – '+d.t:''}</td></tr>`).join('');
+$('#dsTab').innerHTML=[...DS.tr.map((d,i)=>['Train',i+1,d]),...DS.va.map((d,i)=>['Validation',i+1,d]),...DS.te.map((d,i)=>['Test',i+1,d])].map(([s,i,d])=>`<tr><td>${s}</td><td>${i}</td><td>${d.x[0].toFixed(2)}</td><td>${d.x[1].toFixed(2)}</td><td class="${d.y?'cat':'dog'}">${d.y?'cat (1)':'dog (0)'}${d.t?' – '+d.t:''}</td></tr>`).join('');
 const NP={in:[[50,110],[50,190]],h:[[200,70],[200,150],[200,230]],o:[[350,150]]};
 function nnDiagram(){
   const ex=EXS[+$('#nnEx').value],o=fwd(net,ex.x);let s='';
@@ -647,7 +802,7 @@ function nnCM(){let TP=0,FN=0,FP=0,TN=0;DS.te.forEach(d=>{const c=fwd(net,d.x).p
 function nnW(){$('#wTab').innerHTML=`<tr><th>Neuron</th><th>Weight 1</th><th>Weight 2</th><th>Weight 3</th><th>Bias</th></tr>`+net.W1.map((w,j)=>`<tr><td>h${j+1}</td><td>${f(w[0],3)}</td><td>${f(w[1],3)}</td><td></td><td>${f(net.b1[j],3)}</td></tr>`).join('')+`<tr><td>output</td>${net.W2.map(w=>`<td>${f(w,3)}</td>`).join('')}<td>${f(net.b2,3)}</td></tr>`}
 function tx(){const a=+$('#tx1').value,b=+$('#tx2').value;$('#tx1v').textContent=a.toFixed(2);$('#tx2v').textContent=b.toFixed(2);const p=fwd(net,[a,b]).p;$('#txOut').innerHTML=`P(cat) = ${p.toFixed(3)} → <span class="${p>=.5?'cat':'dog'}">${p>=.5?'cat':'dog'}</span>`}
 ['tx1','tx2'].forEach(id=>$('#'+id).addEventListener('input',tx));
-function nnAll(){$('#sEp').firstChild.textContent=ep;$('#sLoss').firstChild.textContent=ep?hist[hist.length-1].toFixed(3):lossOf(net,DS.tr).toFixed(3);$('#sTrAcc').firstChild.textContent=pct(acc(net,DS.tr),0);$('#sTeAcc').firstChild.textContent=pct(acc(net,DS.te),0);nnDiagram();nnPanel();nnMap();nnLoss();nnCM();nnW();tx()}
+function nnAll(){$('#sEp').firstChild.textContent=ep;$('#sLoss').firstChild.textContent=ep?hist[hist.length-1].toFixed(3):lossOf(net,DS.tr).toFixed(3);$('#sTrAcc').firstChild.textContent=pct(acc(net,DS.tr),0);$('#sTeAcc').firstChild.textContent=pct(acc(net,DS.te),0);nnDiagram();nnPanel();nnMap();nnLoss();nnCM();nnW();tx();if($('#bpEx')?.options.length)bpRender()}
 function nnTrain(k){for(let i=0;i<k;i++){hist.push(epoch(net,DS.tr,lr()));ep++}}
 function nnTick(){if(!run)return;nnTrain(3);nnAll();if(ep>=3000){nnSetRun(false);return}raf=requestAnimationFrame(nnTick)}
 function nnSetRun(v){run=v;$('#nnPlay').textContent=v?'Pause':'Train';cancelAnimationFrame(raf);if(v)raf=requestAnimationFrame(nnTick)}
@@ -665,7 +820,7 @@ function jSteps(){
   return[
    ['Image','<p>The input is a picture. For the computer it is only light at many tiny points (pixels).</p><div class="mini" style="max-width:180px">'+ear.map(v=>`<i class="${v?'on':''}"></i>`).join('')+'</div><p class="note">Lab 2</p>'],
    ['Pixel matrix','<p>Each pixel becomes a number. This 10 × 10 drawing is a matrix of 100 numbers (1 = ink, 0 = blank).</p><div class="mat" style="font-size:14px;color:var(--ink)">'+Array.from({length:10},(_,r)=>ear.slice(r*10,r*10+10).join(' ')).join('\n')+'</div><p class="note">Lab 2</p>'],
-   ['Feature extraction','<p>Filters slide over the matrix and multiply-and-add to find edges and shapes: 1×1 + 0×(−1) + 1×1 + 0×(−1) = 2 means “edge here”.</p><p>In real image AI, layers of learned filters turn edges into features such as ear shape. <b>In this project the two feature values are synthetic numbers</b> that stand in for what such filters would measure: x₁ = 0.9 (pointed ears), x₂ = 0.8 (short muzzle).</p><p class="note">Lab 2 → Lab 1. This link is simplified; our network does not read pixels.</p>'],
+   ['Feature extraction','<p>Filters slide over the matrix and multiply-and-add to find edges and shapes: 1×1 + 0×(−1) + 1×1 + 0×(−1) = 2 means “edge here”.</p><p>In real image AI, layers of learned filters turn edges into features such as ear shape. <b>In this project the two feature values are synthetic numbers</b> that stand in for what such filters would measure: x₁ = 0.9 (pointed ears), x₂ = 0.8 (short muzzle).</p><p class="note">Lab 2 → Lab 1. In this one-neuron walk-through the two features are synthetic. Laboratory 6 extracts features automatically from real photographs.</p>'],
    ['Weighted equations',`<div class="steps"><div>z = w₁x₁ + w₂x₂ + b</div><div>z = 0.6 × 0.9 + 0.4 × 0.8 + (−0.5) = <b class="gold">${z.toFixed(2)}</b></div></div><p class="note">Lab 1</p>`],
    ['Activation function',`<div class="steps"><div>P = 1 / (1 + e<sup>−${z.toFixed(2)}</sup>) = <b class="gold">${P.toFixed(4)}</b></div></div><p class="note">Lab 3</p>`],
    ['Prediction',`<p class="serif" style="font-size:24px">P = ${pct(P)} ≥ 50% → <span class="cat">cat</span></p><p>In normal use (inference) the process ends here. The weights do not change.</p>`],
@@ -683,55 +838,238 @@ $('#jTrain').onclick=()=>{jMode='train';$('#jTrain').setAttribute('aria-pressed'
 $('#jInfer').onclick=()=>{jMode='infer';$('#jInfer').setAttribute('aria-pressed',true);$('#jTrain').setAttribute('aria-pressed',false);jDraw()};
 jDraw();
 
-/* ---------- EXPERIMENT ---------- */
-const RATES=[.05,.1,.5,1,2,5,10,20,50],EPOCHS=500,TARGET=.3,COLS=['#5fb4ff','#7ad3ff','#6fd39a','#e8c15a','#ffcf7a','#ff9f6b','#ff6f7d','#d58cff','#b0b8c8'];
-let exSeed=1,exRes=[];
-function exRun(){exRes=RATES.map(r=>{const n=nInit(exSeed),curve=[lossOf(n,DS.tr)];let first=null,L=curve[0];
-  for(let e=1;e<=EPOCHS;e++){L=epoch(n,DS.tr,r);curve.push(L);if(first==null&&L<TARGET)first=e}
-  return{r,L,first,tr:acc(n,DS.tr),te:acc(n,DS.te),curve}});
-  $('#exTab').innerHTML=exRes.map(o=>`<tr><td>${o.r}</td><td>${o.L.toFixed(4)}</td><td>${o.first??'not reached'}</td><td>${pct(o.tr,0)}</td><td>${pct(o.te,0)}</td></tr>`).join('');
-  const X=e=>36+e/EPOCHS*330,Y=v=>210-Math.min(v,1)*190;let s=`<line x1="36" y1="210" x2="366" y2="210" stroke="${C.line}"/><line x1="36" y1="20" x2="36" y2="210" stroke="${C.line}"/>`;
-  [0,.5,1].forEach(v=>s+=`<text x="30" y="${Y(v)+3}" font-size="10" fill="${C.mute}" text-anchor="end">${v}</text>`);[0,250,500].forEach(e=>s+=`<text x="${X(e)}" y="226" font-size="10" fill="${C.mute}" text-anchor="middle">${e}</text>`);
-  s+=`<line x1="36" y1="${Y(TARGET)}" x2="366" y2="${Y(TARGET)}" stroke="${C.gold}" stroke-dasharray="4 5" stroke-opacity=".6"/>`;
-  exRes.forEach((o,i)=>s+=`<polyline points="${o.curve.filter((_,e)=>e%5==0).map((v,k)=>X(k*5).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${COLS[i]}" stroke-width="1.8"/>`);
-  s+=`<text x="366" y="238" font-size="10" fill="${C.mute}" text-anchor="end">epoch</text>`;
-  $('#exSvg').innerHTML=s;$('#exLeg').innerHTML=exRes.map((o,i)=>`<span><span style="display:inline-block;width:14px;height:3px;background:${COLS[i]};vertical-align:middle"></span> ${o.r}</span>`).join('');
-  const ok=exRes.filter(o=>o.first!=null),best=ok.length?ok.reduce((a,b)=>a.first<=b.first?a:b):null,fail=exRes.filter(o=>o.first==null);
-  const slow=fail.filter(o=>o.r<(best?best.r:0)).map(o=>o.r),unst=fail.filter(o=>o.r>(best?best.r:0)).map(o=>o.r);
-  let t=`<b>Result (seed ${exSeed}):</b> `;
-  if(best)t+=`the fastest learning rate was ${best.r}, reaching loss below 0.30 after ${best.first} epochs, with ${pct(best.te,0)} test accuracy. `;
-  if(slow.length)t+=`Rates ${slow.join(', ')} were too small to reach the target in ${EPOCHS} epochs. `;
-  if(unst.length)t+=`Rate${unst.length>1?'s':''} ${unst.join(', ')} ${unst.length>1?'were':'was'} too large: the loss did not settle (final loss ${unst.map(r=>exRes.find(o=>o.r==r).L.toFixed(2)).join(', ')}). `;
-  t+='As in Laboratory 4, a learning rate that is too small is slow and one that is too large is unstable; the best value lies in between.';
-  $('#exConcl').innerHTML=t;
-  if(best)$('#finalRes').innerHTML=`With seed ${exSeed}, the network trained at learning rate ${best.r} classified ${pct(best.te,0)} of the 16 unseen test examples correctly. Learning-rate results are in the experiment table above, computed in the browser.`;
-  JURY[6].body=jResults();
+
+/* ---------- BE THE AI ---------- */
+{
+const S=[
+ ['1. Multiplication','w₁ × x₁ = 0.6 × 0.9 = 0.54 &nbsp;&nbsp; w₂ × x₂ = 0.4 × 0.8 = 0.32'],
+ ['2. Addition','0.54 + 0.32 = 0.86'],
+ ['3. Bias','z = 0.86 + (−0.5) = <b class="gold">0.36</b>'],
+ ['4. Sigmoid activation','P = 1 / (1 + e<sup>−0.36</sup>) = 1 / (1 + 0.6977) = 1 / 1.6977 = <b class="cat">0.5890</b>'],
+ ['5. Final classification','P = 0.5890 ≥ 0.5 → <b class="cat">cat</b> (same as z = 0.36 ≥ 0)']];
+let k=0;
+const draw=()=>{$('#baSteps').innerHTML=S.slice(0,k).map(s=>`<div><span class="mute">${s[0]}:</span> ${s[1]}</div>`).join('')||'<span class="mute">Press “Show the next step” after you try.</span>';
+  if(k>=S.length){const z=.6*.9+.4*.8-.5,e=Math.exp(-z),P=1/(1+e);
+    $('#baPc').innerHTML=`<div class="ai" style="margin-top:0"><b>The computer’s calculation (full precision):</b><br>z = ${z.toFixed(10)} · e<sup>−z</sup> = ${e.toFixed(10)} · P = ${P.toFixed(10)} → ${P>=.5?'cat':'dog'}<br>Exactly the same operations as yours.</div><div class="concl">You have just performed the same mathematical operations as an artificial neuron.</div>`}else $('#baPc').innerHTML='';
+  $('#baNext').disabled=k>=S.length};
+$('#baF').addEventListener('submit',e=>{e.preventDefault();const v=parseFloat(String($('#baZ').value).replace(/[−–]/g,'-').replace(',','.'));
+  $('#baMsg').innerHTML=isNaN(v)?'Type a number first.':Math.abs(v-.36)<.005?'<span class="good">Correct: z = 0.36.</span> Now follow the steps.':`<span class="bad">Not yet: ${v} is not 0.36.</span> Check the multiplications and the bias.`});
+$('#baNext').onclick=()=>{k=Math.min(S.length,k+1);draw()};
+$('#baReset').onclick=()=>{k=0;$('#baZ').value='';$('#baMsg').textContent='';draw()};
+draw();
+let lv=1,cur=null,ans=null,score=0,tries=0;const rnd=Math.random;
+const pick=(lo,hi,d)=>{const s=10**d;return Math.round((lo+rnd()*(hi-lo))*s)/s};
+const show=v=>(v<0?'−':'')+Math.abs(v);
+function newEx(){const n=lv==3?3:2,d=lv==1?1:2,neg=lv>1;
+  const x=Array.from({length:n},()=>pick(0,1,d)),w=Array.from({length:n},()=>pick(neg?-1:0,1,d)),b=pick(-1,neg?1:0,d);
+  const z=+(w.reduce((s,wi,i)=>s+wi*x[i],0)+b).toFixed(6);cur={x,w,b,z,d};ans=null;$$('[data-ans]').forEach(q=>q.setAttribute('aria-pressed',false));
+  $('#exQ').innerHTML=`<div>${x.map((v,i)=>`x${'₁₂₃'[i]} = ${show(v)}`).join(', ')}</div><div>${w.map((v,i)=>`w${'₁₂₃'[i]} = ${show(v)}`).join(', ')}, b = ${show(b)}</div><div class="mute" style="font-size:16px">Calculate z, then choose cat or dog.</div>`;$('#exA').innerHTML='';$('#exZ').value=''}
+$$('[data-lv]').forEach(b=>b.onclick=()=>{lv=+b.dataset.lv;$$('[data-lv]').forEach(q=>q.setAttribute('aria-pressed',q==b));newEx()});
+$$('[data-ans]').forEach(b=>b.onclick=()=>{ans=+b.dataset.ans;$$('[data-ans]').forEach(q=>q.setAttribute('aria-pressed',q==b))});
+$('#exNew').onclick=newEx;
+$('#exF').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;const v=parseFloat(String($('#exZ').value).replace(/[−–]/g,'-').replace(',','.'));
+  const okZ=Math.abs(v-cur.z)<.005,cls=cur.z>=0?1:0,okC=ans===cls;tries++;if(okZ&&okC)score++;
+  const terms=cur.w.map((wi,i)=>`${show(wi)} × ${show(cur.x[i])} = ${show(+(wi*cur.x[i]).toFixed(4))}`);const P=sig(cur.z);
+  $('#exA').innerHTML=`<div>${okZ?'<span class="good">z correct.</span>':'<span class="bad">z not correct.</span>'} ${ans==null?'<span class="bad">Choose cat or dog.</span>':okC?'<span class="good">Classification correct.</span>':'<span class="bad">Classification not correct.</span>'}</div>`+terms.map(t=>`<div>${t}</div>`).join('')+`<div>z = ${cur.w.map((wi,i)=>show(+(wi*cur.x[i]).toFixed(4))).join(' + ')} + ${show(cur.b)} = <b class="gold">${show(cur.z)}</b></div><div>P = σ(${show(cur.z)}) = ${P.toFixed(4)} → <b class="${cls?'cat':'dog'}">${cls?'cat':'dog'}</b></div>`;
+  $('#exScore').textContent=`Score: ${score} / ${tries}`});
+newEx();
 }
-function csv(){let c='seed,learning_rate,final_training_loss,epochs_to_loss_below_0.30,train_accuracy,test_accuracy\n'+exRes.map(o=>[exSeed,o.r,o.L.toFixed(6),o.first??'',o.tr.toFixed(4),o.te.toFixed(4)].join(',')).join('\n');
-  c+='\n\nlearning_rate,epoch,training_loss\n'+exRes.flatMap(o=>o.curve.map((v,e)=>`${o.r},${e},${v.toFixed(6)}`)).join('\n');
+
+/* ---------- LAB 4 additions ---------- */
+{
+let w=.4,hist=[];const g6=v=>{const n=+v.toFixed(6);return(n<0?'−':'')+Math.abs(n)};const x=1,y=1,a=.5,E=w=>.5*(w*x-y)**2,E0=E(.4);
+function tab(){$('#osTab').innerHTML=[{w:.4},...hist].map((h,i)=>`<tr><td>${i}</td><td>${+h.w.toFixed(6)}</td><td>${+(h.w*x).toFixed(6)}</td><td>${+E(h.w).toFixed(6)}</td><td>${i?((1-E(h.w)/E0)*100).toFixed(2)+'%':'—'}</td></tr>`).join('')}
+function step(){const old=w,p=old*x,L=E(old),g=(p-y)*x,nw=old-a*g,np=nw*x,nL=E(nw);
+  const lines=[`Prediction = w × x = ${+old.toFixed(6)} × 1 = ${+p.toFixed(6)}`,`Loss E = ½(${+p.toFixed(6)} − 1)² = ${+L.toFixed(6)}`,`Gradient dE/dw = (${+p.toFixed(6)} − 1) × 1 = ${g6(g)}`,`Update: w = ${+old.toFixed(6)} − 0.5 × (${g6(g)}) = <b class="gold">${+nw.toFixed(6)}</b>`,`New prediction = ${+np.toFixed(6)}, new loss = ${+nL.toFixed(6)}`,`Error reduction = (${+L.toFixed(6)} − ${+nL.toFixed(6)}) / ${+L.toFixed(6)} = <b class="good">${((1-nL/L)*100).toFixed(0)}%</b>`];
+  w=nw;hist.push({w});tab();const box=$('#osCalc');box.innerHTML='';$('#osStep').disabled=true;
+  lines.forEach((l,i)=>setTimeout(()=>{box.insertAdjacentHTML('beforeend',`<div>${l}</div>`);if(i==lines.length-1)$('#osStep').disabled=false},RM?0:i*450))}
+$('#osStep').onclick=step;$('#osReset').onclick=()=>{w=.4;hist=[];tab();$('#osCalc').innerHTML='<span class="mute">Press “Do one learning step”.</span>'};
+$('#osReset').onclick();
+$('#pfA').innerHTML=ALPHAS.map(v=>`<option ${v==.25?'selected':''}>${v}</option>`).join('');
+function pf(){const al=+$('#pfA').value,t=Math.max(0,Math.min(60,Math.round(+$('#pfT').value||0))),m=1-2*al;
+  const wt=4-4*m**t,Et=16*m**(2*t);let wi=0;for(let i=0;i<t;i++)wi=wi-al*2*(wi-4);
+  $('#pfOut').innerHTML=`<div>1 − 2α = ${f(m)}</div><div>w<sub>${t}</sub> = 4 − 4 × (${f(m)})<sup>${t}</sup> = ${+wt.toPrecision(8)}</div><div>E<sub>${t}</sub> = 16 × (${f(m)})<sup>${2*t}</sup> = <b class="gold">${+Et.toPrecision(8)}</b></div><div class="mute">Doing all ${t} iterations one by one gives w = ${+wi.toPrecision(8)}, E = ${+((wi-4)**2).toPrecision(8)} ${Math.abs((wi-4)**2-Et)<=1e-9*Math.max(1,Et)?'<span class="good">→ same result</span>':''}</div>`}
+$('#pfA').addEventListener('change',pf);$('#pfT').addEventListener('input',pf);pf();
+}
+
+/* ---------- BACKPROP INSPECTOR ---------- */
+function grads(n,s){const o=fwd(n,s.x),dz2=o.p-s.y,g={W2:[],b2:dz2,W1:[],b1:[],dh:[],dz1:[],o};
+  for(let j=0;j<H;j++){g.W2[j]=dz2*o.h[j];g.dh[j]=dz2*n.W2[j];g.dz1[j]=g.dh[j]*o.h[j]*(1-o.h[j]);g.W1[j]=[g.dz1[j]*s.x[0],g.dz1[j]*s.x[1]];g.b1[j]=g.dz1[j]}return g}
+const BPW=[];for(let j=0;j<H;j++){BPW.push({t:'W1',j,k:0,n:`x₁ → h${j+1}`},{t:'W1',j,k:1,n:`x₂ → h${j+1}`},{t:'b1',j,n:`bias of h${j+1}`})}for(let j=0;j<H;j++)BPW.push({t:'W2',j,n:`h${j+1} → output`});BPW.push({t:'b2',n:'bias of output'});
+$('#bpEx').innerHTML=DS.tr.map((d,i)=>`<option value="${i}">Train ${i+1}: (${d.x[0]}, ${d.x[1]}) ${d.y?'cat':'dog'}${d.t?' – '+d.t:''}</option>`).join('');
+$('#bpW').innerHTML=BPW.map((b,i)=>`<option value="${i}">${b.n}</option>`).join('');
+$('#bpEx').addEventListener('change',()=>bpRender());$('#bpW').addEventListener('change',()=>bpRender());
+const getW=(n,b)=>b.t=='W1'?n.W1[b.j][b.k]:b.t=='b1'?n.b1[b.j]:b.t=='W2'?n.W2[b.j]:n.b2;
+const getG=(g,b)=>b.t=='W1'?g.W1[b.j][b.k]:b.t=='b1'?g.b1[b.j]:b.t=='W2'?g.W2[b.j]:g.b2;
+function bpRender(){
+  const s=DS.tr[+$('#bpEx').value],b=BPW[+$('#bpW').value],g=grads(net,s),o=g.o,a=lr(),L=bce(o.p,s.y),wOld=getW(net,b),gw=getG(g,b),wNew=wOld-a*gw;
+  const n2=JSON.parse(JSON.stringify(net));for(let j=0;j<H;j++){n2.W2[j]-=a*g.W2[j];n2.W1[j][0]-=a*g.W1[j][0];n2.W1[j][1]-=a*g.W1[j][1];n2.b1[j]-=a*g.b1[j]}n2.b2-=a*g.b2;const pNew=fwd(n2,s.x).p;
+  const j=b.j;let chain='';
+  if(b.t=='W1'||b.t=='b1')chain=`<div><span class="mute">Hidden gradient (chain rule):</span> dL/dh${j+1} = (P − y) × v${j+1} = ${f(g.b2,4)} × ${f(net.W2[j],4)} = ${f(g.dh[j],4)}</div><div>dL/dz${j+1} = dL/dh${j+1} × h${j+1}(1 − h${j+1}) = ${f(g.dh[j],4)} × ${o.h[j].toFixed(4)} × ${(1-o.h[j]).toFixed(4)} = ${f(g.dz1[j],5)}</div><div><span class="mute">Gradient for this weight:</span> ${b.t=='W1'?`dL/dz${j+1} × x${b.k+1} = ${f(g.dz1[j],5)} × ${s.x[b.k]} = `:'dL/dz'+(j+1)+' × 1 = '}<b class="gold">${f(gw,5)}</b></div>`;
+  else if(b.t=='W2')chain=`<div><span class="mute">Gradient for this weight:</span> (P − y) × h${j+1} = ${f(g.b2,4)} × ${o.h[j].toFixed(4)} = <b class="gold">${f(gw,5)}</b></div>`;
+  else chain=`<div><span class="mute">Gradient for this bias:</span> (P − y) × 1 = <b class="gold">${f(gw,5)}</b></div>`;
+  $('#bpOut').innerHTML=`<div><span class="mute">Forward:</span> h = (${o.h.map(v=>v.toFixed(4)).join(', ')}), z<sub>out</sub> = ${f(o.z2,4)}, P = <b>${o.p.toFixed(4)}</b></div><div><span class="mute">Expected:</span> y = ${s.y} (${s.y?'cat':'dog'}) · <span class="mute">Loss:</span> −ln(${s.y?'P':'1 − P'}) = ${L.toFixed(4)}</div><div><span class="mute">Output gradient:</span> dL/dz<sub>out</sub> = P − y = ${o.p.toFixed(4)} − ${s.y} = ${f(g.b2,4)}</div>${chain}<div><span class="mute">Learning rate × gradient:</span> ${a<1?a.toFixed(2):a.toFixed(1)} × ${f(gw,5)} = ${f(a*gw,5)}</div><div><span class="mute">Old weight → new weight:</span> ${f(wOld,4)} − (${f(a*gw,5)}) = <b class="gold">${f(wNew,4)}</b></div><div><span class="mute">Prediction for this example after updating all weights with this one example:</span> ${o.p.toFixed(4)} → <b class="${Math.abs(pNew-s.y)<Math.abs(o.p-s.y)?'good':'bad'}">${pNew.toFixed(4)}</b> (closer to ${s.y}: ${Math.abs(pNew-s.y)<Math.abs(o.p-s.y)?'yes':'no'})</div>`;
+  const avg=DS.tr.reduce((t,e)=>t+getG(grads(net,e),b),0)/DS.tr.length;
+  $('#bpBatch').innerHTML=`<b>Single example vs batch:</b> the inspector shows the gradient from this one example. The Train button uses full-batch gradient descent: it averages the gradient over all ${DS.tr.length} training examples. For this weight the average gradient is ${f(avg,5)}, so one batch step would change it to ${f(wOld-a*avg,4)}. Nothing here changes the real network.`;
+}
+
+/* ---------- LAB 6 REAL PHOTOS ---------- */
+const p4=i=>String(i).padStart(4,'0');
+const PH=[];['cat','dog'].forEach(c=>{const y=c=='cat'?1:0;for(let i=0;i<130;i++)PH.push({f:`img/${c}-tr-${p4(i)}.jpg`,y,set:i<100?'train':'val',id:`${c} train #${i}`});for(let i=0;i<50;i++)PH.push({f:`img/${c}-te-${p4(i)}.jpg`,y,set:'test',id:`${c} test #${i}`});for(let i=100;i<106;i++)PH.push({f:`img/${c}-ch-${p4(i)}.jpg`,y,set:'challenge',id:`${c} challenge #${i}`})});
+const FN=['V top-left','V top-right','V bottom-left','V bottom-right','H top-left','H top-right','H bottom-left','H bottom-right'];
+const FV=[[1,-1],[1,-1]],FH=[[1,1],[-1,-1]];
+function edge(g,F){const m=new Int16Array(31*31);for(let r=0;r<31;r++)for(let c=0;c<31;c++)m[r*31+c]=F[0][0]*g[r*32+c]+F[0][1]*g[r*32+c+1]+F[1][0]*g[(r+1)*32+c]+F[1][1]*g[(r+1)*32+c+1];return m}
+function feats(p){const out=[];for(const M of[p.V,p.H])for(const[r0,c0]of[[0,0],[0,15],[15,0],[15,15]]){let s=0;for(let r=r0;r<r0+15;r++)for(let c=c0;c<c0+15;c++)s+=Math.abs(M[r*31+c]);out.push(s/225/255)}return out}
+let PM=null,phSel=null,phPage=0,phWrongOnly=false,phPix={r:10,c:10},phWin={r:10,c:10};
+function loadPhotos(){let done=0;return Promise.all(PH.map(p=>new Promise(res=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,32,32).data;
+  p.rgb=new Uint8Array(3072);p.g=new Uint8Array(1024);for(let i=0;i<1024;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2];p.rgb[i*3]=R;p.rgb[i*3+1]=G;p.rgb[i*3+2]=B;p.g[i]=Math.round(.299*R+.587*G+.114*B)}
+  p.V=edge(p.g,FV);p.H=edge(p.g,FH);p.F=feats(p);p.ok=true;done++;$('#phLoad').textContent=`Loading photographs… ${done} / ${PH.length}`;res()};im.onerror=()=>{p.ok=false;res()};im.src=p.f})))}
+function phTrain(){const tr=PH.filter(p=>p.ok&&p.set=='train');const m=Array(8).fill(0),sd=Array(8).fill(0);
+  tr.forEach(p=>p.F.forEach((v,i)=>m[i]+=v/tr.length));tr.forEach(p=>p.F.forEach((v,i)=>sd[i]+=(v-m[i])**2/tr.length));for(let i=0;i<8;i++)sd[i]=Math.sqrt(sd[i])||1;
+  const S=p=>p.F.map((v,i)=>(v-m[i])/sd[i]);PH.forEach(p=>{if(p.ok)p.s=S(p)});
+  const w=Array(8).fill(0);let b=0;const curve=[];const A=.3;
+  const loss=()=>tr.reduce((t,p)=>t+bce(sig(p.s.reduce((z,v,i)=>z+w[i]*v,b)),p.y),0)/tr.length;
+  for(let e=0;e<=1000;e++){if(e%10==0)curve.push(loss());if(e==1000)break;const gw=Array(8).fill(0);let gb=0;
+    for(const p of tr){const P=sig(p.s.reduce((z,v,i)=>z+w[i]*v,b)),d=P-p.y;for(let i=0;i<8;i++)gw[i]+=d*p.s[i];gb+=d}
+    for(let i=0;i<8;i++)w[i]-=A*gw[i]/tr.length;b-=A*gb/tr.length}
+  PM={m,sd,w,b,curve};PH.forEach(p=>{if(p.ok){p.z=p.s.reduce((z,v,i)=>z+w[i]*v,b);p.P=sig(p.z);p.pred=p.P>=.5?1:0}});
+  const acc=set=>{const L=PH.filter(p=>p.ok&&p.set==set);return{n:L.length,c:L.filter(p=>p.pred==p.y).length}};PM.acc={train:acc('train'),val:acc('val'),test:acc('test')};phRender()}
+function phRender(){
+  if(!PM)return;const A=PM.acc,pc=o=>pct(o.c/o.n);
+  $('#phStat').innerHTML=`<div>${pc(A.train)}<small>training accuracy (${A.train.c}/${A.train.n})</small></div><div>${pc(A.val)}<small>validation accuracy (${A.val.c}/${A.val.n})</small></div><div>${pc(A.test)}<small>test accuracy (${A.test.c}/${A.test.n})</small></div><div>50%<small>guessing at random</small></div>`;
+  const c=PM.curve,mx=Math.max(...c),mn=Math.min(...c),X=i=>34+i/(c.length-1)*316,Y=v=>120-(v-mn)/((mx-mn)||1)*105;
+  $('#phLoss').innerHTML=`<line x1="34" y1="120" x2="350" y2="120" stroke="${C.line}"/><text x="30" y="${Y(mx)+4}" font-size="10" fill="${C.mute}" text-anchor="end">${mx.toFixed(3)}</text><text x="30" y="${Y(mn)+4}" font-size="10" fill="${C.mute}" text-anchor="end">${mn.toFixed(3)}</text><polyline points="${c.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${C.gold}" stroke-width="2"/><text x="350" y="136" font-size="10" fill="${C.mute}" text-anchor="end">epoch 1000 · training loss</text>`;
+  const mw=Math.max(...PM.w.map(Math.abs));$('#phW').innerHTML=PM.w.map((v,i)=>`<div style="display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:14px;margin-top:3px"><span class="mute">${FN[i]}</span><div style="position:relative;height:12px;background:var(--bg2);border-radius:3px"><div style="position:absolute;top:0;bottom:0;left:50%;${v>=0?'':'right:50%;left:auto;'}width:${Math.abs(v)/mw*50}%;background:${v>=0?C.cat:C.dog};border-radius:3px"></div></div><span class="num" style="text-align:right">${f(v,3)}</span></div>`).join('')+`<div class="mute" style="font-size:14px;margin-top:4px">bias b = ${f(PM.b,3)}</div>`;
+  const te=PH.filter(p=>p.ok&&p.set=='test');let TP=0,FNn=0,FP=0,TN=0;te.forEach(p=>{if(p.y&&p.pred)TP++;else if(p.y)FNn++;else if(p.pred)FP++;else TN++});
+  $('#phCM').innerHTML=`<div class="h"></div><div class="h">predicted cat</div><div class="h">predicted dog</div><div class="h">real cat</div><div class="ok"><b>${TP}</b>true positive</div><div class="no"><b>${FNn}</b>false negative</div><div class="h">real dog</div><div class="no"><b>${FP}</b>false positive</div><div class="ok"><b>${TN}</b>true negative</div>`;
+  $('#phCMt').innerHTML=`Test accuracy = (${TP} + ${TN}) / ${te.length} = <b>${pct((TP+TN)/te.length)}</b>.`;
+  const grid=te.filter(p=>!phWrongOnly||p.pred!=p.y);
+  $('#phGrid').innerHTML=grid.map(p=>`<button data-ph="${PH.indexOf(p)}" title="${p.id}: P(cat) = ${p.P.toFixed(2)}" style="padding:0;min-height:0;border:3px solid ${p.pred?C.cat:C.dog};border-radius:6px;position:relative;overflow:hidden;background:none"><img src="${p.f}" alt="${p.id}" style="width:100%;display:block;image-rendering:pixelated">${p.pred!=p.y?'<span style="position:absolute;top:0;right:2px;color:#ff6f7d;font:700 16px Inter">✗</span>':''}</button>`).join('')||'<span class="mute">No mistakes to show.</span>';
+  $$('#phGrid [data-ph]').forEach(bt=>bt.onclick=()=>{phSelect(+bt.dataset.ph);$('#lab6').scrollIntoView()});
+  const t=A.test.c/A.test.n;
+  $('#phConcl').innerHTML=`<b>Honest result:</b> on 100 test photos the classifier was right ${A.test.c} times (${pct(t)}), compared with 50% for random guessing; training accuracy was ${pct(A.train.c/A.train.n)}. ${t<.6?'The mathematics works, but with only eight edge numbers per tiny photo it is barely better than guessing.':'It is better than guessing, but far from reliable.'} ${A.train.c/A.train.n>t+.05?'The gap between training and test accuracy shows that part of what it learned only fits the training photos (overfitting).':''}`;
+  $('#finalRes').innerHTML=finalText();
+  phSelect(phSel??PH.findIndex(p=>p.ok&&p.set=='train'));hvRender();
+}
+function phThumbs(){const L=PH.filter(p=>p.ok&&p.set==$('#phSet').value),n=Math.max(1,Math.ceil(L.length/16));phPage%=n;
+  $('#phThumbs').innerHTML=L.slice(phPage*16,phPage*16+16).map(p=>`<button data-pt="${PH.indexOf(p)}" style="padding:0;min-height:0;border:2px solid ${PH.indexOf(p)==phSel?C.gold:'transparent'};border-radius:6px;background:none"><img src="${p.f}" alt="${p.id}" style="width:100%;display:block;image-rendering:pixelated;border-radius:4px"></button>`).join('');
+  $$('#phThumbs [data-pt]').forEach(b=>b.onclick=()=>phSelect(+b.dataset.pt))}
+$('#phSet').addEventListener('change',()=>{phPage=0;phThumbs()});$('#phMore').onclick=()=>{phPage++;phThumbs()};
+$('#phOnlyWrong').onclick=e=>{phWrongOnly=!phWrongOnly;e.target.setAttribute('aria-pressed',phWrongOnly);phRender()};
+$('#phTrain').onclick=()=>phTrain();
+function drawMat(cv,vals,n,col,sel,sz){const x=cv.getContext('2d'),s=cv.width/n;x.imageSmoothingEnabled=false;for(let r=0;r<n;r++)for(let c=0;c<n;c++){x.fillStyle=col(vals[r*n+c]);x.fillRect(c*s,r*s,Math.ceil(s),Math.ceil(s))}
+  if(sel){x.strokeStyle=C.gold;x.lineWidth=2;x.strokeRect(sel.c*s+1,sel.r*s+1,sz*s-2,sz*s-2)}}
+const ecol=v=>{const t=Math.min(1,Math.abs(v)/255);return v>=0?`rgb(${Math.round(255*t)},${Math.round(159*t)},${Math.round(107*t)})`:`rgb(${Math.round(95*t)},${Math.round(180*t)},${Math.round(255*t)})`};
+function phSelect(i){if(i<0||!PH[i]?.ok)return;phSel=i;const p=PH[i];
+  if($('#phSet').value!=p.set&&p.set!='challenge'){$('#phSet').value=p.set;phPage=Math.floor(PH.filter(q=>q.ok&&q.set==p.set).indexOf(p)/16)}phThumbs();
+  const o=$('#phOrig').getContext('2d'),id=o.createImageData(32,32);for(let k=0;k<1024;k++){id.data[k*4]=p.rgb[k*3];id.data[k*4+1]=p.rgb[k*3+1];id.data[k*4+2]=p.rgb[k*3+2];id.data[k*4+3]=255}o.putImageData(id,0,0);
+  drawMat($('#phGray'),p.g,32,v=>`rgb(${v},${v},${v})`,{r:phPix.r,c:phPix.c},4);
+  const k=phPix.r*32+phPix.c,R=p.rgb[k*3],G=p.rgb[k*3+1],B=p.rgb[k*3+2];
+  $('#phPix').innerHTML=`<div>Pixel (row ${phPix.r+1}, column ${phPix.c+1}): R = ${R}, G = ${G}, B = ${B}</div><div>Y = 0.299×${R} + 0.587×${G} + 0.114×${B} = ${(.299*R+.587*G+.114*B).toFixed(2)} → <b class="gold">${p.g[k]}</b></div><div class="mute" style="font-size:14px">4 × 4 region of the grayscale matrix (gold square):</div>`;
+  let t='';for(let r=phPix.r;r<phPix.r+4;r++){t+='<tr>';for(let c=phPix.c;c<phPix.c+4;c++)t+=`<td style="text-align:center;${r==phPix.r&&c==phPix.c?'color:var(--gold);font-weight:700':''}">${p.g[r*32+c]}</td>`;t+='</tr>'}$('#phRegion').innerHTML=t;
+  drawMat($('#phV'),p.V,31,ecol,phWin,1);drawMat($('#phH'),p.H,31,ecol,phWin,1);
+  const wr=phWin.r,wc=phWin.c,gv=[p.g[wr*32+wc],p.g[wr*32+wc+1],p.g[(wr+1)*32+wc],p.g[(wr+1)*32+wc+1]],q=(wr<15?'top':wr<30?'bottom':'—')+'-'+(wc<15?'left':wc<30?'right':'—');
+  const calc=(F,nm)=>{const fv=[F[0][0],F[0][1],F[1][0],F[1][1]],s=gv.reduce((a,v,i)=>a+v*fv[i],0);return`<div>${nm}: ${gv.map((v,i)=>`${v}×${fp(fv[i],0)}`).join(' + ')} = <b class="gold">${f(s,0)}</b></div>`};
+  $('#phWin').innerHTML=`<div class="mute" style="font-size:14px">Window at row ${wr+1}, column ${wc+1}: pixels [${gv[0]} ${gv[1]}; ${gv[2]} ${gv[3]}] (${wr<30&&wc<30?q+' quarter':'last row/column, not used in the features'})</div>`+calc(FV,'Vertical')+calc(FH,'Horizontal');
+  $('#phFeat').innerHTML=`<tr><th>Feature</th><th>Value</th>${PM?'<th>Standardized s</th><th>Weight × s</th>':''}</tr>`+p.F.map((v,i)=>`<tr><td>${FN[i]}</td><td>${v.toFixed(4)}</td>${PM?`<td>${f(p.s[i],3)}</td><td>${f(PM.w[i]*p.s[i],3)}</td>`:''}</tr>`).join('');
+  $('#phDec').innerHTML=PM?`<div>z = Σ (weight × s) + b = ${p.s.map((v,i)=>fp(PM.w[i]*v,3)).join(' + ')} + ${fp(PM.b,3)} = <b class="gold">${f(p.z,3)}</b></div><div>P(cat) = σ(${f(p.z,3)}) = ${p.P.toFixed(3)} → predicted <b class="${p.pred?'cat':'dog'}">${p.pred?'cat':'dog'}</b>; real: ${p.y?'cat':'dog'} (${p.id}) → ${p.pred==p.y?'<span class="good">correct</span>':'<span class="bad">wrong</span>'}${p.set=='train'?' <span class="mute">(this photo was used for training)</span>':''}</div>`:'<span class="mute">Train the classifier first.</span>'}
+const pickPix=(e,cv,n,cb)=>{const r=cv.getBoundingClientRect(),c=Math.floor((e.clientX-r.left)/r.width*n),w=Math.floor((e.clientY-r.top)/r.height*n);cb(Math.max(0,Math.min(n-1,w)),Math.max(0,Math.min(n-1,c)))};
+$('#phGray').addEventListener('click',e=>pickPix(e,e.currentTarget,32,(r,c)=>{phPix={r:Math.min(r,28),c:Math.min(c,28)};phSelect(phSel)}));
+['#phV','#phH'].forEach(s=>$(s).addEventListener('click',e=>pickPix(e,e.currentTarget,31,(r,c)=>{phWin={r,c};phSelect(phSel)})));
+function finalText(){let t='';if(PM){const a=PM.acc.test;t+=`Real photographs: the one-neuron classifier built from convolution features was right on ${a.c} of ${a.n} unseen test photos (${pct(a.c/a.n)}; random guessing gives 50%). `}
+  if(XS)t+=`Synthetic data, 90 training runs: the learning rate chosen with the validation set was ${XS.sel.r}, with a mean test accuracy of ${pct(XS.sel.mte)}. `;return t||'Results appear here once the experiments have run.'}
+
+/* ---------- HUMAN VS AI ---------- */
+let HV={};
+function hvRender(){const L=PH.filter(p=>p.set=='challenge'&&p.ok);
+  $('#hvGrid').innerHTML=L.map(p=>{const i=PH.indexOf(p),a=HV[i];return`<div class="card" style="padding:10px"><canvas data-hc="${i}" width="32" height="32" style="width:100%;image-rendering:pixelated;border-radius:4px"></canvas><div class="row" style="margin-top:8px;gap:6px"><button data-hv="${i}" data-v="1" aria-pressed="${a===1}" style="flex:1;justify-content:center">Cat</button><button data-hv="${i}" data-v="0" aria-pressed="${a===0}" style="flex:1;justify-content:center">Dog</button></div></div>`}).join('');
+  $$('#hvGrid canvas').forEach(cv=>{const p=PH[+cv.dataset.hc],x=cv.getContext('2d'),d=x.createImageData(32,32);for(let k=0;k<1024;k++){d.data[k*4]=d.data[k*4+1]=d.data[k*4+2]=p.g[k];d.data[k*4+3]=255}x.putImageData(d,0,0)});
+  $$('[data-hv]').forEach(b=>b.onclick=()=>{HV[+b.dataset.hv]=+b.dataset.v;hvRender();$('#hvRes').innerHTML=''});
+  const n=Object.keys(HV).length;$('#hvCount').textContent=`${n} / ${L.length} answered`;$('#hvReveal').disabled=n<L.length||!PM}
+$('#hvReset').onclick=()=>{HV={};$('#hvRes').innerHTML='';hvRender()};
+$('#hvReveal').onclick=()=>{const L=PH.filter(p=>p.set=='challenge'&&p.ok);const cm=(get)=>{let TP=0,FN=0,FP=0,TN=0;L.forEach(p=>{const v=get(p);if(p.y&&v)TP++;else if(p.y)FN++;else if(v)FP++;else TN++});return{TP,FN,FP,TN}};
+  const h=cm(p=>HV[PH.indexOf(p)]),m=cm(p=>p.pred),ha=(h.TP+h.TN)/L.length,ma=(m.TP+m.TN)/L.length;
+  const cmH=(o,t)=>`<div><h4>${t}</h4><div class="cm"><div class="h"></div><div class="h">said cat</div><div class="h">said dog</div><div class="h">real cat</div><div class="ok"><b>${o.TP}</b></div><div class="no"><b>${o.FN}</b></div><div class="h">real dog</div><div class="no"><b>${o.FP}</b></div><div class="ok"><b>${o.TN}</b></div></div></div>`;
+  const why=p=>{const c=p.s.map((v,i)=>({i,v:PM.w[i]*v})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,2);return c.map(o=>`${FN[o.i]} (${f(o.v,2)} towards ${o.v>0?'cat':'dog'})`).join(' and ')};
+  $('#hvRes').innerHTML=`<div class="grid2"><div class="card"><div class="stat" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div>${pct(ha,0)}<small>human accuracy (${h.TP+h.TN}/${L.length})</small></div><div>${pct(ma,0)}<small>model accuracy (${m.TP+m.TN}/${L.length})</small></div></div><p class="steps" style="font-size:16px">Accuracy = correct predictions / total predictions × 100</p><div class="grid2" style="margin-top:0">${cmH(h,'Human')}${cmH(m,'Model')}</div></div>
+   <div class="card"><h4>Every photo</h4><div class="scroll"><table><tr><th>Photo</th><th>Real</th><th>Human</th><th>Model P(cat)</th><th>Model</th></tr>${L.map((p,k)=>{const hu=HV[PH.indexOf(p)];return`<tr><td>${k+1}</td><td>${p.y?'cat':'dog'}</td><td class="${hu==p.y?'good':'bad'}">${hu?'cat':'dog'}</td><td>${p.P.toFixed(2)}</td><td class="${p.pred==p.y?'good':'bad'}">${p.pred?'cat':'dog'}</td></tr>`}).join('')}</table></div></div></div>
+   <div class="card" style="margin-top:16px"><h4>Why the model made its mistakes</h4>${L.filter(p=>p.pred!=p.y).map(p=>`<p>Photo ${L.indexOf(p)+1} (real ${p.y?'cat':'dog'}, model said ${p.pred?'cat':'dog'}, P = ${p.P.toFixed(2)}): the strongest pushes were ${why(p)}. The model only knows eight edge averages, so a ${p.y?'cat':'dog'} whose edges are spread like a typical ${p.y?'dog':'cat'} photo fools it.</p>`).join('')||'<p>The model made no mistakes on these 12 photos (with so few photos, this can happen by chance).</p>'}</div>`};
+
+/* ---------- 90 EXPERIMENTS ---------- */
+const RATES=[.05,.1,.5,1,2,5,10,20,50],SEEDS=[1,2,3,4,5,6,7,8,9,10],EPOCHS=500,TARGET=.3;
+let XR=[],XS=null,xCancel=false,xRunning=false,xSelLr=1;
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length,sdv=a=>{const m=mean(a);return Math.sqrt(mean(a.map(v=>(v-m)**2)))};
+function oneRun(r,seed){const n=nInit(seed),L0=lossOf(n,DS.tr),curve=[L0];let first=null,L=L0;
+  for(let e=1;e<=EPOCHS;e++){L=epoch(n,DS.tr,r);if(e%5==0)curve.push(L);if(first==null&&L<TARGET)first=e}
+  return{r,seed,L0,L,first,ok:first!=null,unstable:!Number.isFinite(L)||L>=L0,tr:acc(n,DS.tr),va:acc(n,DS.va),vaL:lossOf(n,DS.va),te:acc(n,DS.te),curve}}
+function xRun(){if(xRunning)return;xRunning=true;xCancel=false;XR=[];$('#xRun').disabled=true;$('#xStop').disabled=false;$('#xCsv').disabled=true;
+  const jobs=[];SEEDS.forEach(s=>RATES.forEach(r=>jobs.push([r,s])));let i=0;
+  const tick=()=>{if(xCancel){xRunning=false;$('#xRun').disabled=false;$('#xStop').disabled=true;$('#xProg').textContent=`Cancelled after ${i} of 90 runs. Results below are incomplete and not summarised.`;return}
+    const t0=performance.now();while(i<jobs.length&&performance.now()-t0<40){XR.push(oneRun(...jobs[i]));i++}
+    $('#xBar').style.width=(i/jobs.length*100)+'%';$('#xProg').textContent=`${i} / 90 runs`;
+    if(i<jobs.length)setTimeout(tick,0);else{xRunning=false;$('#xRun').disabled=false;$('#xStop').disabled=true;$('#xCsv').disabled=false;xSummarise()}};
+  tick()}
+$('#xRun').onclick=xRun;$('#xStop').onclick=()=>xCancel=true;
+function xSummarise(){
+  const S=RATES.map(r=>{const R=XR.filter(o=>o.r==r),ok=R.filter(o=>o.ok),Ls=R.map(o=>o.L);return{r,R,mL:mean(Ls),sL:sdv(Ls),mtr:mean(R.map(o=>o.tr)),mva:mean(R.map(o=>o.va)),mvaL:mean(R.map(o=>o.vaL)),mte:mean(R.map(o=>o.te)),mEp:ok.length?mean(ok.map(o=>o.first)):null,sEp:ok.length?sdv(ok.map(o=>o.first)):null,nOk:ok.length,pOk:ok.length/R.length,pUn:R.filter(o=>o.unstable).length/R.length}});
+  const by=(arr,fn,best)=>arr.reduce((a,b)=>best(fn(b),fn(a))?b:a);
+  const fastC=S.filter(s=>s.pOk>=.8),fast=fastC.length?by(fastC,s=>s.mEp,(x,y)=>x<y):null;
+  const stabC=S.filter(s=>s.pOk==1),stab=stabC.length?by(stabC,s=>s.sL,(x,y)=>x<y):null;
+  const low=by(S,s=>s.mL,(x,y)=>x<y),hi=by(S,s=>s.mte,(x,y)=>x>y),sel=S.reduce((a,b)=>b.mva>a.mva||(b.mva==a.mva&&b.mvaL<a.mvaL)?b:a);
+  XS={S,fast,stab,low,hi,sel};
+  $('#xTab').innerHTML=S.map(s=>`<tr><td>${s.r}</td><td>${s.mL.toFixed(4)}</td><td>${s.sL.toFixed(4)}</td><td>${pct(s.mtr)}</td><td>${pct(s.mva)}</td><td>${pct(s.mte)}</td><td>${s.mEp==null?'none succeeded':s.mEp.toFixed(1)+' (n = '+s.nOk+')'}</td><td>${pct(s.pOk,0)}</td><td>${pct(s.pUn,0)}</td></tr>`).join('');
+  const lx=r=>Math.log10(r),X=r=>48+(lx(r)-lx(.05))/(lx(50)-lx(.05))*316;
+  const axes=(ymin,ymax,ylog,ylab,fmt)=>{const Y=v=>ylog?190-(Math.log10(v)-Math.log10(ymin))/(Math.log10(ymax)-Math.log10(ymin))*170:190-(v-ymin)/(ymax-ymin)*170;
+    let s=`<line x1="48" y1="190" x2="364" y2="190" stroke="${C.line}"/><line x1="48" y1="20" x2="48" y2="190" stroke="${C.line}"/>`;
+    RATES.forEach(r=>s+=`<text x="${X(r)}" y="204" font-size="10" fill="${C.mute}" text-anchor="middle">${r}</text>`);
+    const ticks=ylog?(()=>{const t=[];for(let e=Math.ceil(Math.log10(ymin));e<=Math.floor(Math.log10(ymax));e++)t.push(10**e);return t})():[0,.25,.5,.75,1].map(q=>ymin+q*(ymax-ymin));
+    ticks.forEach(v=>s+=`<line x1="44" y1="${Y(v)}" x2="364" y2="${Y(v)}" stroke="${C.line}" stroke-opacity=".5"/><text x="42" y="${Y(v)+3}" font-size="10" fill="${C.mute}" text-anchor="end">${fmt(v)}</text>`);
+    s+=`<text x="206" y="222" font-size="11" fill="${C.mute}" text-anchor="middle">learning rate (log scale)</text><text x="12" y="105" font-size="11" fill="${C.mute}" transform="rotate(-90 12 105)" text-anchor="middle">${ylab}</text>`;return{s,Y}};
+  const allL=XR.map(o=>o.L).filter(v=>v>0&&Number.isFinite(v)),lmin=10**Math.floor(Math.log10(Math.min(...allL))),lmax=10**Math.ceil(Math.log10(Math.max(...allL)));
+  {const{s,Y}=axes(lmin,lmax,true,'mean final loss',v=>v>=1?v:v.toString());let t=s;const cl=v=>Math.max(lmin,Math.min(lmax,v));
+   S.forEach(o=>{t+=`<line x1="${X(o.r)}" y1="${Y(cl(o.mL+o.sL))}" x2="${X(o.r)}" y2="${Y(cl(Math.max(o.mL-o.sL,lmin)))}" stroke="${C.ink}" stroke-opacity=".5"/>`});
+   t+=`<polyline points="${S.map(o=>X(o.r)+','+Y(cl(o.mL))).join(' ')}" fill="none" stroke="${C.gold}" stroke-width="2"/>`+S.map(o=>`<circle cx="${X(o.r)}" cy="${Y(cl(o.mL))}" r="4" fill="${C.gold}"/>`).join('');$('#xC1').innerHTML=t}
+  {const{s,Y}=axes(0,1,false,'mean test accuracy',v=>Math.round(v*100)+'%');$('#xC2').innerHTML=s+`<line x1="48" y1="${Y(.5)}" x2="364" y2="${Y(.5)}" stroke="${C.bad}" stroke-dasharray="4 4"/><text x="362" y="${Y(.5)-4}" font-size="10" fill="${C.bad}" text-anchor="end">chance 50%</text><polyline points="${S.map(o=>X(o.r)+','+Y(o.mte)).join(' ')}" fill="none" stroke="${C.dog}" stroke-width="2"/>`+S.map(o=>`<circle cx="${X(o.r)}" cy="${Y(o.mte)}" r="4" fill="${C.dog}"/>`).join('')}
+  {const ok=S.filter(o=>o.mEp!=null),mx=Math.max(...ok.map(o=>o.mEp));const{s,Y}=axes(0,Math.ceil(mx/100)*100||100,false,'mean epochs to target',v=>Math.round(v));$('#xC3').innerHTML=s+`<polyline points="${ok.map(o=>X(o.r)+','+Y(o.mEp)).join(' ')}" fill="none" stroke="${C.good}" stroke-width="2"/>`+ok.map(o=>`<circle cx="${X(o.r)}" cy="${Y(o.mEp)}" r="4" fill="${C.good}"/><text x="${X(o.r)}" y="${Y(o.mEp)-8}" font-size="9" fill="${C.mute}" text-anchor="middle">${o.nOk}/10</text>`).join('')+S.filter(o=>o.mEp==null).map(o=>`<text x="${X(o.r)}" y="182" font-size="9" fill="${C.bad}" text-anchor="middle">none</text>`).join('')}
+  {const{s,Y}=axes(lmin,lmax,true,'final loss per seed',v=>v>=1?v:v.toString());$('#xC4').innerHTML=s+XR.map(o=>`<circle cx="${X(o.r)+((o.seed-5.5)*2.2)}" cy="${Y(Math.max(lmin,Math.min(lmax,o.L)))}" r="3" fill="${o.unstable?C.bad:o.ok?C.gold:C.mute}" fill-opacity=".85"/>`).join('')+`<text x="364" y="14" font-size="10" fill="${C.mute}" text-anchor="end">gold = reached target · grey = did not · red = unstable</text>`}
+  $('#xLrBtns').innerHTML=RATES.map(r=>`<button data-xl="${r}" aria-pressed="${r==xSelLr}">${r}</button>`).join('');$$('[data-xl]').forEach(b=>b.onclick=()=>{xSelLr=+b.dataset.xl;$$('[data-xl]').forEach(q=>q.setAttribute('aria-pressed',q==b));xCurves()});xCurves();
+  const card=(t,o,v)=>`<div class="card"><h4>${t}</h4><div class="serif" style="font-size:30px">${o?o.r:'—'}</div><p class="mute" style="font-size:14px;margin:4px 0 0">${v}</p></div>`;
+  $('#xBest').innerHTML=card('Fastest (≥ 80% of runs reached target)',fast,fast?`mean ${fast.mEp.toFixed(1)} epochs`:'no rate qualified')+card('Most stable (all runs reached target, smallest SD of loss)',stab,stab?`SD ${stab.sL.toFixed(4)}`:'no rate qualified')+card('Lowest mean final loss',low,`mean loss ${low.mL.toFixed(4)}`)+card('Highest mean test accuracy',hi,`mean test accuracy ${pct(hi.mte)}`)+card('Chosen with the validation set',sel,`validation ${pct(sel.mva)} → independent test ${pct(sel.mte)}`);
+  const slow=S.filter(s=>s.pOk<.5&&s.r<(sel.r)),unst=S.filter(s=>s.pUn>0);
+  $('#xConcl').innerHTML=`<b>Conclusion from the 90 runs:</b> ${fast?`the fastest learning rate was ${fast.r} (mean ${fast.mEp.toFixed(1)} epochs). `:''}${stab?`The most stable was ${stab.r}. `:''}The lowest mean final loss came from ${low.r}, and the highest mean test accuracy from ${hi.r}${hi.r!=low.r||(fast&&hi.r!=fast.r)?'; these are not all the same rate':''}. ${slow.length?`Rates ${slow.map(s=>s.r).join(', ')} were too small: most runs did not reach the target in 500 epochs. `:''}${unst.length?`Instability appeared at ${unst.map(s=>`${s.r} (${pct(s.pUn,0)} of runs)`).join(', ')}. `:''}Choosing by validation accuracy selects ${sel.r}; its test accuracy (${pct(sel.mte)}) is an independent check because the test set was not used to choose it. As in Laboratory 4: too small is slow, too large is unstable.`;
+  $('#finalRes').innerHTML=finalText();JURY[7].body=jResults();
+}
+function xCurves(){const R=XR.filter(o=>o.r==xSelLr),X=k=>40+k/(EPOCHS/5)*324,Y=v=>180-Math.min(v,1.2)/1.2*160;
+  let s=`<line x1="40" y1="180" x2="364" y2="180" stroke="${C.line}"/><line x1="40" y1="20" x2="40" y2="180" stroke="${C.line}"/>`;[0,.3,.6,.9,1.2].forEach(v=>s+=`<text x="36" y="${Y(v)+3}" font-size="10" fill="${C.mute}" text-anchor="end">${v}</text>`);
+  [0,250,500].forEach(e=>s+=`<text x="${X(e/5)}" y="194" font-size="10" fill="${C.mute}" text-anchor="middle">${e}</text>`);
+  s+=`<line x1="40" y1="${Y(TARGET)}" x2="364" y2="${Y(TARGET)}" stroke="${C.gold}" stroke-dasharray="4 5" stroke-opacity=".7"/><text x="364" y="${Y(TARGET)-4}" font-size="10" fill="${C.gold}" text-anchor="end">target 0.30</text>`;
+  R.forEach(o=>s+=`<polyline points="${o.curve.map((v,k)=>X(k).toFixed(1)+','+Y(Number.isFinite(v)?v:1.2).toFixed(1)).join(' ')}" fill="none" stroke="${o.unstable?C.bad:C.dog}" stroke-width="1.5" stroke-opacity=".8"/>`);
+  s+=`<text x="202" y="208" font-size="11" fill="${C.mute}" text-anchor="middle">epoch · loss axis capped at 1.2 · learning rate ${xSelLr}</text>`;$('#xC5').innerHTML=s}
+function csv(){let c='learning_rate,seed,start_loss,final_training_loss,epochs_to_loss_below_0.30,reached_target,unstable,train_accuracy,validation_accuracy,validation_loss,test_accuracy\n'+XR.map(o=>[o.r,o.seed,o.L0.toFixed(6),o.L.toFixed(6),o.first??'',o.ok,o.unstable,o.tr.toFixed(4),o.va.toFixed(4),o.vaL.toFixed(6),o.te.toFixed(4)].join(',')).join('\n');
+  if(XS)c+='\n\nlearning_rate,mean_final_loss,sd_final_loss,mean_train_acc,mean_val_acc,mean_test_acc,mean_epochs_successful,successful_runs,pct_reached_target,pct_unstable\n'+XS.S.map(s=>[s.r,s.mL.toFixed(6),s.sL.toFixed(6),s.mtr.toFixed(4),s.mva.toFixed(4),s.mte.toFixed(4),s.mEp==null?'':s.mEp.toFixed(2),s.nOk,s.pOk.toFixed(2),s.pUn.toFixed(2)].join(',')).join('\n');
+  c+='\n\nlearning_rate,seed,epoch,training_loss\n'+XR.flatMap(o=>o.curve.map((v,k)=>`${o.r},${o.seed},${k*5},${v.toFixed(6)}`)).join('\n');
   c+='\n\nquadratic_alpha,iteration,weight,error\n'+ALPHAS.flatMap(a=>gdRun(a,GN).map((w,i)=>`${a},${i},${+w.toFixed(6)},${+E(w).toFixed(6)}`)).join('\n');return c}
-$('#exCsv').onclick=()=>{const c=csv();try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download=`learning-rate-experiment-seed${exSeed}.csv`;document.body.append(a);a.click();a.remove()}catch(e){}
-  const bx=$('#csvBox');bx.value=c;bx.hidden=false};
-$$('[data-seed]').forEach(b=>b.onclick=()=>{exSeed=+b.dataset.seed;$$('[data-seed]').forEach(x=>x.setAttribute('aria-pressed',x==b));exRun()});
-$('#exRun').onclick=exRun;
+$('#xCsv').onclick=()=>{const c=csv();try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download='learning-rate-90-experiments.csv';document.body.append(a);a.click();a.remove()}catch(e){}const bx=$('#csvBox');bx.value=c;bx.hidden=false};
 
 /* ---------- MINDS ---------- */
 $('#minds').innerHTML=[['Pythagoras','a² + b² = c²','distance between data points'],['G. W. Leibniz','dy/dx = dy/du · du/dx','chain rule, the core of backpropagation'],['Leonhard Euler','eˣ','the number e inside the sigmoid'],['Thomas Bayes','P(A|B) = P(B|A)P(A)/P(B)','updating probabilities with evidence'],['C. F. Gauss','normal distribution','random starting weights, least squares'],['A.-L. Cauchy','θ ← θ − η∇f(θ)','gradient descent (1847)'],['Frank Rosenblatt','ŷ = step(w·x + b)','the perceptron (1958)'],['Claude Shannon','H = −Σ pᵢ log pᵢ','information and cross-entropy loss'],['Rumelhart, Hinton, Williams','∂L/∂W','backpropagation (1986)']].map(([n,e,t])=>`<div><b>${n}</b><i>${e}</i>${t}</div>`).join('');
 
 /* ---------- JURY MODE ---------- */
 const JURY=[
- {t:'Opening question · 30 s',h:'Can a computer tell a cat from a dog using only mathematics?',body:'<p class="say"><b>Say:</b> “Everyone uses AI. But inside, there is no magic: only numbers and operations. I will show you five pieces of mathematics, calculate them by hand, and then join them into a small network that learns.”</p><p class="motto">Artificial Intelligence is not magic. It is mathematics in action.</p>',go:'#question'},
- {t:'Lab 1 · Equations · 45 s',h:'z = w₁x₁ + w₂x₂ + b',body:'<div class="steps" style="font-size:clamp(20px,2.4vw,28px)"><div>Cat: 0.6 × 0.9 + 0.4 × 0.8 − 0.5 = <span class="cat">0.36</span> → positive</div><div>Dog: 0.6 × 0.2 + 0.4 × 0.3 − 0.5 = <span class="dog">−0.26</span> → negative</div></div><p class="say"><b>Say:</b> “Each feature is multiplied by its weight, we add the bias, and the sign decides. The line where z = 0 is the decision boundary.” <b>Show:</b> move the bias slider, the line slides.</p>',go:'#lab1'},
- {t:'Lab 2 · Matrices · 45 s',h:'An image is a matrix',body:'<div class="steps" style="font-size:clamp(20px,2.4vw,28px)"><div>[1 0; 1 0] ⊙ [1 −1; 1 −1]</div><div>1×1 + 0×(−1) + 1×1 + 0×(−1) = <span class="gold">2</span> → vertical edge</div></div><p class="say"><b>Say:</b> “The computer only receives numbers. A filter multiplies matching numbers and adds them; a big result means the pattern is there.” <b>Show:</b> play the convolution animation on the cat-ear drawing.</p>',go:'#lab2'},
- {t:'Lab 3 · Probability · 40 s',h:'P = 1 / (1 + e⁻ᶻ)',body:'<div class="steps" style="font-size:clamp(20px,2.4vw,28px)"><div>z = 0 → 50% · z = 2 → 88.08% · z = −2 → 11.92%</div><div>Cat z = 0.36 → <span class="cat">58.9%</span></div></div><p class="say"><b>Say:</b> “The sigmoid squeezes any number into 0 to 1, because e⁻ᶻ is always positive. But a score is not a guarantee of being right.”</p>',go:'#lab3'},
- {t:'Lab 4 · Gradient descent · 60 s',h:'w_new = w − α · 2(w − 4)',body:'<div class="steps" style="font-size:clamp(18px,2.2vw,26px)"><div>α = 0.25: w = 0 → 2 → 3 → 3.5 → 3.75 → 3.875</div><div>error = 16 → 4 → 1 → 0.25 → 0.0625 → 0.015625</div><div>distance to 4 is multiplied by (1 − 2α) each step → converges only if 0 &lt; α &lt; 1</div></div><p class="say"><b>Say:</b> “Learning is walking downhill on the error. The learning rate is the step size.” <b>Show:</b> α = 0.25, then α = 1.1 diverging.</p>',go:'#lab4'},
- {t:'Lab 5 · Neural network · 90 s',h:'The network learns live',body:'<p class="say"><b>Show:</b> press Train. Watch the loss fall and the boundary move. Tap the output neuron and read its calculation. Then look at test accuracy and the confusion matrix on 16 examples it never saw.</p><p class="say"><b>Say:</b> “Forward: weighted sums and sigmoids. Backward: the chain rule gives every weight its slope. Gradient descent moves every weight downhill. Training changes weights; using the model does not.”</p>',go:'#lab5'},
- {t:'Experiment results · 45 s',h:'How does the learning rate affect learning?',body:'',go:'#experiment'},
- {t:'Conclusion · 20 s',h:'Artificial Intelligence is not magic.<br>It is mathematics in action.',body:'<p class="say">Equations decide · matrices see · probability predicts · gradient descent learns · together they classify.</p><p class="say"><b>Limit:</b> our network uses two synthetic features, not photographs. Real systems add learned convolution layers.</p>',go:'#conclusion'},
- {t:'Possible jury questions',h:'Questions and answers',body:'<div class="scroll"><table><tr><th>Question</th><th>Answer</th></tr><tr><td>What is a weight?</td><td>A number that sets how much an input counts. Learning means finding good weights.</td></tr><tr><td>Why the sigmoid?</td><td>It maps any z into (0, 1) and is smooth, so its slope exists: σ′(z) = σ(z)(1 − σ(z)).</td></tr><tr><td>Why can a big learning rate fail?</td><td>Each step overshoots. For (w − 4)² the distance is multiplied by 1 − 2α; if |1 − 2α| &gt; 1 it grows.</td></tr><tr><td>Is 88% the real chance of being right?</td><td>No. It is an uncalibrated score; real chances must be checked on real data.</td></tr><tr><td>What is backpropagation?</td><td>The chain rule applied from the output back to each weight to get its slope.</td></tr><tr><td>Training vs. inference?</td><td>Training updates weights with gradient descent; inference only computes the forward pass.</td></tr><tr><td>Can your network recognise photos?</td><td>No. It uses two synthetic features. Photo classifiers learn features from pixels with convolution layers.</td></tr><tr><td>Why separate test data?</td><td>To check the network learned a pattern instead of memorising the training examples.</td></tr></table></div>',go:'#lab5'}];
-function jResults(){if(!exRes.length)return'<p class="say">Run the experiment first.</p>';return`<div class="scroll"><table><tr><th>Learning rate</th><th>Epochs to loss &lt; 0.30</th><th>Final loss</th><th>Test accuracy</th></tr>${exRes.map(o=>`<tr><td>${o.r}</td><td>${o.first??'not reached'}</td><td>${o.L.toFixed(3)}</td><td>${pct(o.te,0)}</td></tr>`).join('')}</table></div><p class="say">${$('#exConcl').textContent}</p>`}
+ {t:'1 · Opening question · 30 s',h:'Can mathematics create intelligence?',body:'<p class="say"><b>Say:</b> “Everyone uses AI, but how does a computer recognise a cat? I will show that every step is mathematics: matrices, equations, probability and gradient descent. Then I will test it honestly on real photos.”</p><p class="motto">Artificial Intelligence is not magic. It is mathematics in action.</p>',go:'#question'},
+ {t:'2 · A real image becomes a matrix · 40 s',h:'Photo → 32 × 32 = 1,024 numbers',body:'<div class="steps" style="font-size:clamp(19px,2.3vw,26px)"><div>Y = 0.299·R + 0.587·G + 0.114·B</div><div>0 = black … 255 = white</div></div><p class="say"><b>Say:</b> “The computer never sees a cat. It receives a table of numbers. Each pixel’s colour becomes one gray number with this formula.” <b>Show:</b> Laboratory 6, tap a pixel.</p>',go:'#lab6'},
+ {t:'3 · Convolution by hand · 45 s',h:'Multiply, then add',body:'<div class="steps" style="font-size:clamp(19px,2.3vw,26px)"><div>[1 0; 1 0] with filter [1 −1; 1 −1]</div><div>1×1 + 0×(−1) + 1×1 + 0×(−1) = <span class="gold">2</span> → vertical edge</div></div><p class="say"><b>Say:</b> “A filter slides over the matrix. In each window I multiply matching numbers and add them. A big result means an edge is there.” <b>Show:</b> tap a window on a real photo’s edge map.</p>',go:'#lab2'},
+ {t:'4 · Be the AI yourself · 45 s',h:'z = 0.6 × 0.9 + 0.4 × 0.8 − 0.5',body:'<div class="steps" style="font-size:clamp(19px,2.3vw,26px)"><div>0.54 + 0.32 − 0.5 = <span class="gold">0.36</span></div></div><p class="say"><b>Say:</b> “Please calculate z yourself.” (wait) “It is 0.36. You have just done exactly what one artificial neuron does.”</p>',go:'#beai'},
+ {t:'5 · Probability · 35 s',h:'P = 1 / (1 + e⁻ᶻ)',body:'<div class="steps" style="font-size:clamp(19px,2.3vw,26px)"><div>z = 0.36 → P = 0.589 → cat (P ≥ 0.5)</div><div>z = 2 → 88.08% · z = −2 → 11.92%</div></div><p class="say"><b>Say:</b> “The sigmoid turns any number into a score between 0 and 1, because e⁻ᶻ is always positive. A score is not a guarantee of being right.”</p>',go:'#lab3'},
+ {t:'6 · One real learning step · 50 s',h:'w = 0.4 − 0.5 × (−0.6) = 0.7',body:'<div class="steps" style="font-size:clamp(18px,2.2vw,25px)"><div>Prediction 0.4, loss ½(0.4 − 1)² = 0.18</div><div>Gradient (0.4 − 1) × 1 = −0.6 → new w = 0.7</div><div>New loss ½(0.7 − 1)² = 0.045 → <span class="good">75% less error</span></div><div>For (w − 4)²: E<sub>t</sub> = 16(1 − 2α)<sup>2t</sup> → converges only if 0 &lt; α &lt; 1</div></div><p class="say"><b>Say:</b> “Learning is subtracting the learning rate times the slope. For the parabola I can prove exactly when it converges.”</p>',go:'#lab4'},
+ {t:'7 · Neural network training · 60 s',h:'The network learns live',body:'<p class="say"><b>Show:</b> press Train; the loss falls and the boundary moves. Open the backpropagation inspector: “P − y is the output error; the chain rule passes it back; each weight moves by α × gradient.”</p><p class="say"><b>Say:</b> “Training changes the weights. Using the model, inference, does not.”</p>',go:'#lab5'},
+ {t:'8 · Results of 90 experiments · 50 s',h:'How does the learning rate affect learning?',body:'',go:'#experiment'},
+ {t:'9 · Limitations and conclusion · 40 s',h:'Artificial Intelligence is not magic.<br>It is mathematics in action.',body:'',go:'#conclusion'},
+ {t:'Possible jury questions',h:'Questions and answers',body:'<div class="scroll"><table><tr><th>Question</th><th>Answer</th></tr><tr><td>What is a weight?</td><td>A number that sets how much an input counts. Learning means finding good weights.</td></tr><tr><td>Why the sigmoid?</td><td>It maps any z into (0, 1) and its slope exists everywhere: σ′(z) = σ(z)(1 − σ(z)).</td></tr><tr><td>What happens when z = 0?</td><td>P = 0.5 exactly. We use one rule everywhere: z ≥ 0 (P ≥ 0.5) means cat.</td></tr><tr><td>Why can a big learning rate fail?</td><td>Each step overshoots. For (w − 4)², the distance to 4 is multiplied by 1 − 2α; if |1 − 2α| &gt; 1 it grows.</td></tr><tr><td>What is backpropagation?</td><td>The chain rule applied from the output back to each weight, to get each weight’s slope.</td></tr><tr><td>Why only about 50–60% on real photos?</td><td>Eight averaged edge numbers from 32 × 32 photos keep very little information. Real systems learn many filters from many more photos.</td></tr><tr><td>What does standard deviation show?</td><td>How much results change between seeds; small SD = stable.</td></tr><tr><td>Why a validation set?</td><td>To choose the learning rate without looking at the test set, so the test result stays an honest check.</td></tr><tr><td>Is P(cat) = 0.9 a 90% chance?</td><td>No. It is an uncalibrated score; real chances must be checked on real data.</td></tr></table></div>',go:'#lab5'}];
+function jResults(){if(!XS)return'<p class="say">Run the 90 experiments first.</p>';return`<div class="scroll"><table><tr><th>Learning rate</th><th>Mean loss ± SD</th><th>Reached target</th><th>Mean test acc.</th></tr>${XS.S.map(s=>`<tr><td>${s.r}</td><td>${s.mL.toFixed(3)} ± ${s.sL.toFixed(3)}</td><td>${pct(s.pOk,0)}</td><td>${pct(s.mte,0)}</td></tr>`).join('')}</table></div><p class="say">${$('#xConcl').textContent}</p>`}
+function jConcl(){return`<p class="say"><b>Limitations:</b> real photos reached ${PM?pct(PM.acc.test.c/PM.acc.test.n):'…'} on the test set (chance = 50%): honest, and far below modern AI. The neural network experiment uses synthetic data. Scores are not calibrated probabilities.</p><p class="say"><b>Say:</b> “Every step was mathematics I can calculate by hand. Mathematics does not create magic, but by combining equations, matrices, probability and optimisation it creates behaviour that looks intelligent.”</p>`}
 let jk=0;
-function jShow(){const s=JURY[jk];$('#jSlide').innerHTML=`<p class="mute" style="font-size:15px;margin-bottom:12px">${s.t}</p><h2>${s.h}</h2><div style="margin-top:18px">${s.body}</div>`;$('#jPos').textContent=`${jk+1} / ${JURY.length}`;$('#jPrev').disabled=jk==0;$('#jNext').disabled=jk==JURY.length-1}
+function jShow(){const s=JURY[jk];if(jk==7)s.body=jResults();if(jk==8)s.body=jConcl();$('#jSlide').innerHTML=`<p class="mute" style="font-size:15px;margin-bottom:12px">${s.t}</p><h2>${s.h}</h2><div style="margin-top:18px">${s.body}</div>`;$('#jPos').textContent=`${jk+1} / ${JURY.length}`;$('#jPrev').disabled=jk==0;$('#jNext').disabled=jk==JURY.length-1}
 function jOpen(){jk=0;$('#jury').hidden=false;jShow();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}$('#jNext').focus()}
 function jClose(){$('#jury').hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 $('#juryBtn').onclick=jOpen;$('#jExit').onclick=jClose;
@@ -739,7 +1077,9 @@ $('#jPrev').onclick=()=>{if(jk>0){jk--;jShow()}};$('#jNext').onclick=()=>{if(jk<
 $('#jGo').onclick=()=>{const g=JURY[jk].go;jClose();setTimeout(()=>document.querySelector(g)?.scrollIntoView(),60)};
 document.addEventListener('keydown',e=>{if($('#jury').hidden)return;if(e.key=='ArrowRight'||e.key==' '){e.preventDefault();$('#jNext').click()}if(e.key=='ArrowLeft')$('#jPrev').click();if(e.key=='Escape')jClose()});
 
-exRun();
+bpRender();
+loadPhotos().then(()=>{const n=PH.filter(p=>p.ok).length;$('#phLoad').textContent=n==PH.length?`${n} photographs loaded and converted to matrices in your browser.`:`${n} of ${PH.length} photographs could be loaded.`;if(n)phTrain()});
+setTimeout(xRun,300);
 }
 </script>
 
