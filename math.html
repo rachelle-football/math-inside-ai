@@ -264,7 +264,7 @@ function edge(gr,F){const m=new Int16Array(961);for(let r=0;r<31;r++)for(let c=0
 function feats(p){const o=[];for(const M of[p.V,p.H])for(const[r0,c0]of[[0,0],[0,15],[15,0],[15,15]]){let s=0;for(let r=r0;r<r0+15;r++)for(let c=c0;c<c0+15;c++)s+=Math.abs(M[r*31+c]);o.push(s/225/255)}return o}
 function loadPhotos(){let done=0;return Promise.all(PH.map(p=>new Promise(res=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,32,32).data;
   p.rgb=new Uint8Array(3072);p.g=new Uint8Array(1024);for(let i=0;i<1024;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2];p.rgb[i*3]=R;p.rgb[i*3+1]=G;p.rgb[i*3+2]=B;p.g[i]=Math.round(.299*R+.587*G+.114*B)}
-  p.V=edge(p.g,FV);p.H=edge(p.g,FH);p.F=feats(p);p.ok=true;done++;$('#phLoad').textContent=`loading photographs… ${done} / ${PH.length}`;res()};im.onerror=()=>{p.ok=false;res()};im.src=p.f})))}
+  p.V=edge(p.g,FV);p.H=edge(p.g,FH);p.F=feats(p);p.ok=true;done++;$('#phLoad').textContent=`loading photographs… ${done} / ${PH.length}`;res()};let tries=0;im.onerror=()=>{if(tries++<2)im.src=p.f+'?r='+tries;else{p.ok=false;res()}};im.src=p.f})))}
 
 /* 1 · matrices */
 let pIdx=0,pix={r:12,c:12};const DEMO=PH.filter(p=>p.set=='test').filter((_,i)=>i%9==0);
