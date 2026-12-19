@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000000;--bg2:#08080a;--card:#111114;--line:#2a2a30;--ink:#eef2f8;--mute:#9fb0c8;--gold:#e8c15a;--cat:#ff9f6b;--dog:#5fb4ff;--good:#6fd39a;--bad:#ff6f7d}
+:root{color-scheme:dark;--bg:#0d0d0b;--bg2:#121210;--card:#171613;--line:#2e2a23;--ink:#ece6da;--mute:#a59c8b;--gold:#ecac62;--cat:#f0844a;--dog:#8ab4f0;--good:#3ddc84;--bad:#e5534b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -39,14 +39,14 @@ p{margin:8px 0}
 .steps div{white-space:nowrap}
 .cat{color:var(--cat)}.dog{color:var(--dog)}.gold{color:var(--gold)}.good{color:var(--good)}.bad{color:var(--bad)}.mute{color:var(--mute)}
 .note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:12px;margin-top:14px}
-.concl{margin-top:22px;padding:16px 18px;border-radius:12px;background:rgba(232,193,90,.08);border:1px solid rgba(232,193,90,.3)}
+.concl{margin-top:22px;padding:16px 18px;border-radius:12px;background:rgba(236,172,98,.08);border:1px solid rgba(236,172,98,.3)}
 .concl b{color:var(--gold)}
-.ai{margin-top:10px;padding:14px 18px;border-radius:12px;background:rgba(95,180,255,.08);border:1px solid rgba(95,180,255,.28)}
+.ai{margin-top:10px;padding:14px 18px;border-radius:12px;background:rgba(138,180,240,.08);border:1px solid rgba(138,180,240,.28)}
 .ai b{color:var(--dog)}
 button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 button:hover{border-color:var(--mute)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button.pri{background:var(--gold);border-color:var(--gold);color:#1a1400}
+button.pri{background:var(--gold);border-color:var(--gold);color:#1c1408}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 button:disabled{opacity:.5;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
@@ -61,7 +61,7 @@ th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right}
 th:first-child,td:first-child{text-align:left}
 th{font-weight:600;color:var(--mute);font-size:13px}
 .scroll{overflow-x:auto}
-nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(0,0,0,.94);border-bottom:1px solid var(--line);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(13,13,11,.95);border-bottom:1px solid var(--line);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 nav.top .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;align-items:center}
 nav.top a{flex:none;color:var(--mute);text-decoration:none;font:500 14px Inter;padding:14px 10px}
 nav.top a:hover{color:var(--ink)}
@@ -75,11 +75,11 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .pipe .card{padding:12px;display:flex;flex-direction:column;gap:6px}
 .pipe small{color:var(--mute);font-size:12px}
 .mini{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;aspect-ratio:1}
-.mini i{background:#222226}.mini i.on{background:var(--ink)}
+.mini i{background:#24211c}.mini i.on{background:var(--ink)}
 .mat{font:500 11px/1.25 Inter;font-variant-numeric:tabular-nums;color:var(--mute);white-space:pre;overflow:hidden}
 /* pixel editor */
 .px{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;touch-action:none;user-select:none;max-width:360px}
-.px div{aspect-ratio:1;background:#222226;border-radius:2px;cursor:pointer}
+.px div{aspect-ratio:1;background:#24211c;border-radius:2px;cursor:pointer}
 .px div.on{background:var(--ink)}
 .mx{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:360px;font:600 13px Inter;font-variant-numeric:tabular-nums}
 .mx span{aspect-ratio:1;display:grid;place-items:center;color:var(--mute);background:rgba(255,255,255,.03);border-radius:2px}
@@ -96,8 +96,8 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-variant-numeric:tabular-nums;max-width:420px}
 .cm div{padding:10px;border-radius:8px;text-align:center;background:var(--bg2)}
 .cm .h{background:none;color:var(--mute);font-size:13px;display:flex;align-items:center;justify-content:center}
-.cm .ok{background:rgba(111,211,154,.15);border:1px solid rgba(111,211,154,.4)}
-.cm .no{background:rgba(255,111,125,.12);border:1px solid rgba(255,111,125,.35)}
+.cm .ok{background:rgba(61,220,132,.15);border:1px solid rgba(61,220,132,.4)}
+.cm .no{background:rgba(229,83,75,.12);border:1px solid rgba(229,83,75,.35)}
 .cm b{display:block;font-size:26px}
 .stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
 @media(max-width:560px){.stat{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -139,7 +139,7 @@ a{color:var(--dog)}
 
 <header class="band"><div class="wrap hero">
   <div>
-    <h1>Math Inside AI</h1>
+    <h1>Math Inside <em class="gold" style="font-style:italic">AI</em></h1>
     <p class="serif" style="font-size:clamp(24px,3.4vw,34px);font-weight:400;margin-top:10px">Can mathematics create intelligence?</p>
     <p class="motto">“Artificial Intelligence is not magic.<br>It is mathematics in action.”</p>
     <p class="lead" style="margin-top:16px">Six mathematical laboratories follow one question all the way through, from hand calculations to real photographs: <b>how can a computer decide whether it is looking at a cat or a dog, using only numbers?</b></p>
@@ -343,7 +343,7 @@ a{color:var(--dog)}
     <div class="grid3" id="gdCmp" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
     <div class="scroll" style="margin-top:12px"><table><thead><tr><th>α</th><th>Multiplier (1 − 2α)</th><th>w after 10</th><th>Error after 10</th><th>Behaviour (from the numbers)</th></tr></thead><tbody id="gdCmpTab"></tbody></table></div>
   </div>
-  <div class="card" style="margin-top:22px;border-color:rgba(232,193,90,.5)">
+  <div class="card" style="margin-top:22px;border-color:rgba(236,172,98,.5)">
     <h4 class="gold">The mathematical proof: predicting the error at any iteration</h4>
     <div class="grid2" style="margin-top:4px">
       <div>
@@ -594,7 +594,7 @@ const g=v=>{const n=+v.toFixed(4);return(n<0?'−':'')+Math.abs(n)};const gp=v=>
 const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
 const mk=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())};
-const C={cat:'#ff9f6b',dog:'#5fb4ff',gold:'#e8c15a',ink:'#eef2f8',mute:'#9fb0c8',line:'#2a2a30',bg:'#000000',good:'#6fd39a',bad:'#ff6f7d'};
+const C={cat:'#f0844a',dog:'#8ab4f0',gold:'#ecac62',ink:'#ece6da',mute:'#a59c8b',line:'#2e2a23',bg:'#0d0d0b',good:'#3ddc84',bad:'#e5534b'};
 
 /* ---------- dataset ---------- */
 const cl=v=>Math.min(.98,Math.max(.02,v));
@@ -665,7 +665,7 @@ function cvAt(k){const r=k/9|0,c=k%9,F=FIL[fil],cells=[[r,c],[r,c+1],[r+1,c],[r+
   const pr=cells.map(([a,b],i)=>({p:IMG[a*10+b],w:fv[i]}));return{r,c,pr,sum:pr.reduce((s,o)=>s+o.p*o.w,0),cells}}
 function cvRender(k){
   [...px2.children].forEach(d=>d.classList.remove('win'));[...cvOut.children].forEach(d=>d.classList.remove('win'));
-  cvVals.forEach((v,i)=>{const s=cvOut.children[i];s.textContent=v==null?'':v;s.style.background=v>0?`rgba(255,159,107,${.2+.3*v})`:v<0?`rgba(95,180,255,${.2-.3*v})`:'rgba(255,255,255,.03)';s.style.color=v?'#fff':''});
+  cvVals.forEach((v,i)=>{const s=cvOut.children[i];s.textContent=v==null?'':v;s.style.background=v>0?`rgba(240,132,74,${.2+.3*v})`:v<0?`rgba(138,180,240,${.2-.3*v})`:'rgba(255,255,255,.03)';s.style.color=v?'#fff':''});
   if(k==null){$('#cvCalc').innerHTML='<span class="mute">Press Play or One step.</span>';return}
   const o=cvAt(k);o.cells.forEach(([a,b])=>px2.children[a*10+b].classList.add('win'));cvOut.children[k].classList.add('win');
   $('#cvCalc').innerHTML=`<div>Row ${o.r+1}, column ${o.c+1}</div>`+o.pr.map(q=>`<div>${q.p} × ${fp(q.w,0)} = ${f(q.p*q.w,0)}</div>`).join('')+`<div>Sum = <b class="gold">${f(o.sum,0)}</b></div>`;
@@ -782,7 +782,7 @@ const dogRGB=[18,40,70],catRGB=[100,52,34];
 function nnMap(){
   for(let i=0;i<G;i++)for(let j=0;j<G;j++){const p=fwd(net,[(j+.5)/G,1-(i+.5)/G]).p,o=(i*G+j)*4;for(let k=0;k<3;k++)img.data[o+k]=dogRGB[k]+(catRGB[k]-dogRGB[k])*p;img.data[o+3]=255}
   ox.putImageData(img,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(off,0,0,560,560);
-  cx.strokeStyle='rgba(232,193,90,.9)';cx.lineWidth=2;cx.beginPath();
+  cx.strokeStyle='rgba(236,172,98,.9)';cx.lineWidth=2;cx.beginPath();
   for(let i=0;i<=80;i++)for(let j=0;j<80;j++){}// boundary drawn by marching below
   const N=80,val=(a,b)=>fwd(net,[a/N,1-b/N]).p-.5;
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){const v0=val(j,i),v1=val(j+1,i),v2=val(j,i+1);
@@ -944,7 +944,7 @@ function phRender(){
   $('#phCM').innerHTML=`<div class="h"></div><div class="h">predicted cat</div><div class="h">predicted dog</div><div class="h">real cat</div><div class="ok"><b>${TP}</b>true positive</div><div class="no"><b>${FNn}</b>false negative</div><div class="h">real dog</div><div class="no"><b>${FP}</b>false positive</div><div class="ok"><b>${TN}</b>true negative</div>`;
   $('#phCMt').innerHTML=`Test accuracy = (${TP} + ${TN}) / ${te.length} = <b>${pct((TP+TN)/te.length)}</b>.`;
   const grid=te.filter(p=>!phWrongOnly||p.pred!=p.y);
-  $('#phGrid').innerHTML=grid.map(p=>`<button data-ph="${PH.indexOf(p)}" title="${p.id}: P(cat) = ${p.P.toFixed(2)}" style="padding:0;min-height:0;border:3px solid ${p.pred?C.cat:C.dog};border-radius:6px;position:relative;overflow:hidden;background:none"><img src="${p.f}" alt="${p.id}" style="width:100%;display:block;image-rendering:pixelated">${p.pred!=p.y?'<span style="position:absolute;top:0;right:2px;color:#ff6f7d;font:700 16px Inter">✗</span>':''}</button>`).join('')||'<span class="mute">No mistakes to show.</span>';
+  $('#phGrid').innerHTML=grid.map(p=>`<button data-ph="${PH.indexOf(p)}" title="${p.id}: P(cat) = ${p.P.toFixed(2)}" style="padding:0;min-height:0;border:3px solid ${p.pred?C.cat:C.dog};border-radius:6px;position:relative;overflow:hidden;background:none"><img src="${p.f}" alt="${p.id}" style="width:100%;display:block;image-rendering:pixelated">${p.pred!=p.y?'<span style="position:absolute;top:0;right:2px;color:#e5534b;font:700 16px Inter">✗</span>':''}</button>`).join('')||'<span class="mute">No mistakes to show.</span>';
   $$('#phGrid [data-ph]').forEach(bt=>bt.onclick=()=>{phSelect(+bt.dataset.ph);$('#lab6').scrollIntoView()});
   const t=A.test.c/A.test.n;
   $('#phConcl').innerHTML=`<b>Honest result:</b> on 100 test photos the classifier was right ${A.test.c} times (${pct(t)}), compared with 50% for random guessing; training accuracy was ${pct(A.train.c/A.train.n)}. ${t<.6?'The mathematics works, but with only eight edge numbers per tiny photo it is barely better than guessing.':'It is better than guessing, but far from reliable.'} ${A.train.c/A.train.n>t+.05?'The gap between training and test accuracy shows that part of what it learned only fits the training photos (overfitting).':''}`;
@@ -959,7 +959,7 @@ $('#phOnlyWrong').onclick=e=>{phWrongOnly=!phWrongOnly;e.target.setAttribute('ar
 $('#phTrain').onclick=()=>phTrain();
 function drawMat(cv,vals,n,col,sel,sz){const x=cv.getContext('2d'),s=cv.width/n;x.imageSmoothingEnabled=false;for(let r=0;r<n;r++)for(let c=0;c<n;c++){x.fillStyle=col(vals[r*n+c]);x.fillRect(c*s,r*s,Math.ceil(s),Math.ceil(s))}
   if(sel){x.strokeStyle=C.gold;x.lineWidth=2;x.strokeRect(sel.c*s+1,sel.r*s+1,sz*s-2,sz*s-2)}}
-const ecol=v=>{const t=Math.min(1,Math.abs(v)/255);return v>=0?`rgb(${Math.round(255*t)},${Math.round(159*t)},${Math.round(107*t)})`:`rgb(${Math.round(95*t)},${Math.round(180*t)},${Math.round(255*t)})`};
+const ecol=v=>{const t=Math.min(1,Math.abs(v)/255);return v>=0?`rgb(${Math.round(240*t)},${Math.round(132*t)},${Math.round(74*t)})`:`rgb(${Math.round(138*t)},${Math.round(180*t)},${Math.round(240*t)})`};
 function phSelect(i){if(i<0||!PH[i]?.ok)return;phSel=i;const p=PH[i];
   if($('#phSet').value!=p.set&&p.set!='challenge'){$('#phSet').value=p.set;phPage=Math.floor(PH.filter(q=>q.ok&&q.set==p.set).indexOf(p)/16)}phThumbs();
   const o=$('#phOrig').getContext('2d'),id=o.createImageData(32,32);for(let k=0;k<1024;k++){id.data[k*4]=p.rgb[k*3];id.data[k*4+1]=p.rgb[k*3+1];id.data[k*4+2]=p.rgb[k*3+2];id.data[k*4+3]=255}o.putImageData(id,0,0);
