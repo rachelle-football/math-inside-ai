@@ -43,6 +43,8 @@ svg#story{z-index:1;pointer-events:none}
 .mode button.on{background:var(--ink);color:#000}
 .btn{font:600 11.5px var(--mono);letter-spacing:.06em;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#000;color:var(--ink);cursor:pointer;min-height:38px}
 .btn:hover{border-color:#4a4a52}
+#next.wait{border-color:var(--yel);color:var(--yel);animation:nx 1.6s ease-in-out infinite}@keyframes nx{50%{box-shadow:0 0 0 5px rgba(242,194,26,.18)}}
+#scenes span:hover{color:var(--ink);border-color:#4a4a52}
 .sl{display:flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--mute)}
 .sl input{width:min(150px,28vw);accent-color:var(--yel)}
 .sl output{color:var(--in);min-width:2.6em}
@@ -90,7 +92,8 @@ svg#story{z-index:1;pointer-events:none}
 
 <div class="bar">
   <button class="btn" id="pause" aria-pressed="false">❚❚ PAUSE</button>
-  <button class="btn" id="replay">↺ REPLAY</button>
+  <button class="btn" id="replay">↺ REPLAY SCENE</button>
+  <button class="btn" id="next">NEXT SCENE ▸</button>
   <span id="exp" class="exp"><span class="sl">x₁ pointed ears <input type="range" id="sx1" min="0" max="1" step="0.001" aria-label="x1 pointed ears"><output id="ox1"></output></span><span class="fix">x₂ = 0.50 · fixed</span><button class="btn sm" id="showmath" aria-pressed="false">Show the mathematics</button></span>
 </div>
 <footer class="foot"><span id="facts"></span><a href="math.html">02 · The mathematics behind AI →</a></footer>
@@ -354,7 +357,7 @@ const q3=v=>Math.round(v*1000)/1000;
 function storyRender(Tt){const k=SC.findIndex((s,i)=>Tt<s.t0+s.t||i==SC.length-1),u=Tt-SC[k].t0;
   $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));
   vis(g1,k==0?1:0);vis(g2,k>=1&&k<=5?1:0);
-  const fade=Math.min(1,Tt/.6,(STORY_LEN-Tt)/.6);$('.svgbox').style.opacity=Math.max(0,fade);
+  const fade=Math.min(1,Tt/.6);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k<6){netSvg.style.opacity=0;sv.style.opacity=1;sv.style.transform='';netSvg.style.transform='';net7=false}
   $('#exp').style.visibility=k==5?'visible':'hidden';
   inp.forEach((I,i)=>{I.c.setAttribute('stroke',k==5&&i==0?'#f2c21a':'#7fd88a');I.c.setAttribute('stroke-width',k==5&&i==0?4:2);I.c.setAttribute('opacity',k==5&&i==1?.55:1);
@@ -417,20 +420,27 @@ function storyRender(Tt){const k=SC.findIndex((s,i)=>Tt<s.t0+s.t||i==SC.length-1
 
 /* ---------- loop ---------- */
 const $$=s=>[...document.querySelectorAll(s)];
-$('#scenes').innerHTML=SC.map((s,i)=>`<span>${i+1} ${s.n}</span>`).join('');
+$('#scenes').innerHTML=SC.map((s,i)=>`<span role="button" tabindex="0" data-sc="${i}">${i+1} ${s.n}</span>`).join('');
+/* the presenter controls the pace: each scene plays once, then waits for a click */
+const sceneOf=t=>Math.max(0,SC.findIndex((s,i)=>t<s.t0+s.t||i==SC.length-1));
+const goScene=i=>{i=Math.max(0,Math.min(SC.length-1,i));userX1=null;lastCat=null;showMath=false;$('#showmath').setAttribute('aria-pressed',false);$('#showmath').textContent='Show the mathematics';
+  if(i<6)net7=false;sT=SC[i].t0+(i?.001:0);setPause(false)};
+$$('#scenes span').forEach(b=>{b.onclick=()=>goScene(+b.dataset.sc);b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();goScene(+b.dataset.sc)}}});
 sv.style.transformOrigin='51.7% 50%';netSvg.style.transformOrigin='70.8% 55.9%';
 /* short laptop screens: give the caption more headroom above the diagrams */
 const fitVB=()=>{const v=innerWidth>860&&innerHeight<860?'0 -110 1200 870':'0 -20 1200 760';[sv,netSvg].forEach(e=>e.setAttribute('viewBox',v))};fitVB();addEventListener('resize',fitVB);
 const S6T0=SC[5].t0;
 function frame(now){const dt=last==null?0:Math.min(.1,(now-last)/1000);last=now;
-  if(!paused){sT+=dt;if(sT>=STORY_LEN){sT=0;net7=false;lastCat=null}}
+  if(!paused){const k=sceneOf(sT),end=SC[k].t0+SC[k].t-.001;sT=Math.min(sT+dt,end)}
+  $('#next').classList.toggle('wait',sceneOf(sT)<SC.length-1&&sT>=SC[sceneOf(sT)].t0+SC[sceneOf(sT)].t-.002);
   storyRender(sT);requestAnimationFrame(frame)}
 const setPause=p=>{paused=p;$('#pause').textContent=p?(userX1!=null?'▶ CONTINUE':'▶ PLAY'):'❚❚ PAUSE';$('#pause').setAttribute('aria-pressed',p)};
 $('#pause').onclick=()=>{if(paused&&userX1!=null){userX1=null;lastCat=null}setPause(!paused)};
-$('#replay').onclick=()=>{userX1=null;showMath=false;$('#showmath').setAttribute('aria-pressed',false);sT=0;net7=false;lastCat=null;setPause(false)};
+$('#replay').onclick=()=>goScene(sceneOf(sT));
+$('#next').onclick=()=>goScene(sceneOf(sT)+1);
 $('#sx1').addEventListener('input',()=>{if(userX1==null){sT=Math.max(sT,S6T0+13)}userX1=+$('#sx1').value;setPause(true)});
 $('#showmath').onclick=()=>{showMath=!showMath;$('#showmath').setAttribute('aria-pressed',showMath);$('#showmath').textContent=showMath?'Hide the mathematics':'Show the mathematics'};
-document.addEventListener('keydown',e=>{if(e.code=='Space'&&e.target==document.body){e.preventDefault();$('#pause').click()}});
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.code=='Space'&&e.target==document.body){e.preventDefault();$('#pause').click()}if(e.key=='ArrowRight')goScene(sceneOf(sT)+1);if(e.key=='ArrowLeft')goScene(sceneOf(sT)-1)});
 if(RM){setPause(true);sT=SC[4].t0+2}
 requestAnimationFrame(frame);
 </script>
