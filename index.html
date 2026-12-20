@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Math Inside AI</title>
+<title>AI Gets the Credit. Math Does the Work. · Math Inside AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,8 +27,13 @@ a{color:inherit}
 .svgbox{position:relative;flex:1;min-height:0}
 svg#net,svg#story{position:absolute;inset:0;width:100%;height:100%;display:block}
 svg#story{z-index:1;pointer-events:none}
-#scenes{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:4px}
-#scenes span{font:500 10.5px var(--mono);letter-spacing:.06em;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer;text-transform:uppercase}
+#scenes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.intro{position:absolute;inset:0 0 auto 0;height:calc(100% - 7.5em);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:4;pointer-events:none;opacity:0;padding:0 16px}
+.intro .i1,.intro .i2{font:400 clamp(44px,7.6vw,132px)/1.02 var(--cap);text-transform:uppercase;letter-spacing:.01em}
+.intro .i1{color:#fff}.intro .i2{color:var(--yel)}
+.intro .i3{font:italic 400 clamp(16px,1.6vw,26px) var(--math);color:#d9d7d0;margin-top:18px;max-width:40em}
+.intro>div{opacity:0;transform:translateY(18px)}
+#scenes span{font:600 12.5px var(--mono);letter-spacing:.06em;padding:8px 14px;border-radius:999px;border:1.5px solid #3a3a42;background:none;color:#c4c4ca;cursor:pointer;text-transform:uppercase}
 #scenes span.on{color:#000;background:var(--yel);border-color:var(--yel)}
 .cap{position:absolute;left:clamp(8px,1.5vw,24px);top:6px;z-index:2;pointer-events:none;max-width:min(92%,900px)}
 .cap .l1,.cap .l2{font:400 clamp(34px,4.6vw,76px)/1 var(--cap);text-transform:uppercase;letter-spacing:.005em}
@@ -79,12 +84,13 @@ svg#story{z-index:1;pointer-events:none}
 <body>
 <header class="top">
   <div class="brand">MATH INSIDE AI<i>.</i></div>
-  <div class="motto">Artificial Intelligence is not magic. It is <b>mathematics in action.</b></div>
+  <div class="motto">AI gets the credit. <b>Math does the work.</b></div>
   <nav class="pages"><a class="on" href="index.html">01 <span>Mathematics in action</span></a><a href="math.html">02 <span>Mathematics behind AI</span></a></nav>
 </header>
 
 <section class="stage">
   <div class="svgbox"><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
+  <div class="intro" id="intro" aria-live="polite"><div class="i1">AI gets the credit.</div><div class="i2">Math does the work.</div><div class="i3">How mathematical equations turn inputs into intelligent decisions.</div></div>
   <div class="cap" id="cap"><div class="l1"></div><div class="l2"></div><div class="s"></div></div>
   <div class="eq" id="eq">&nbsp;</div>
   <div id="scenes"></div>
@@ -92,7 +98,7 @@ svg#story{z-index:1;pointer-events:none}
 
 <div class="bar">
   <button class="btn" id="pause" aria-pressed="false">❚❚ PAUSE</button>
-  <button class="btn" id="replay">↺ REPLAY SCENE</button>
+  <button class="btn" id="replay">↺ REPLAY</button>
   <button class="btn" id="next">NEXT SCENE ▸</button>
   <span id="exp" class="exp"><span class="sl">x₁ pointed ears <input type="range" id="sx1" min="0" max="1" step="0.001" aria-label="x1 pointed ears"><output id="ox1"></output></span><span class="fix">x₂ = 0.50 · fixed</span><button class="btn sm" id="showmath" aria-pressed="false">Show the mathematics</button></span>
 </div>
@@ -248,8 +254,9 @@ const ONE=(()=>{let w=[0,0],b=0;const D=DS.tr;for(let e=0;e<TRAIN.epochs;e++){le
 const oneAcc=DS.te.filter(s=>(sig(ONE.w[0]*s.x[0]+ONE.w[1]*s.x[1]+ONE.b)>=.5)==(s.y==1)).length;
 $('#facts').textContent=`Scenes 1–6: one neuron trained on ${DS.tr.length} animals (w₁ = ${fmt(ONE.w[0])}, w₂ = ${fmt(ONE.w[1])}, b = ${fmt(ONE.b)}) · ${oneAcc} of ${DS.te.length} unseen animals correct. Scene 7: a separate 2–3–1 network (9 weights + 4 biases) · ${testRight} of ${DS.te.length} correct. Computed at full precision, rounded on screen.`;
 const CAT=[.9,.8],DOG=[.2,.25];
-const SC=[{n:'Numbers',t:8},{n:'Weights',t:5},{n:'Combine',t:4.5},{n:'Sigmoid',t:4.5},{n:'Decision',t:4},{n:'Experiment',t:17},{n:'Network',t:15}];
-let acc0=0;SC.forEach(s=>{s.t0=acc0;acc0+=s.t});const STORY_LEN=acc0;
+const OPEN=3;  // cinematic opening title
+const SC=[{n:'Numbers',t:5},{n:'Weights',t:5},{n:'Combine',t:5},{n:'Sigmoid',t:5},{n:'Decision',t:4},{n:'Experiment',t:12},{n:'Network',t:10}];  // scene 7 = 7 s network + 3 s closing
+let acc0=OPEN;SC.forEach(s=>{s.t0=acc0;acc0+=s.t});const STORY_LEN=acc0;
 
 const sv=document.getElementById('story');
 sv.innerHTML=`<defs><filter id="sglow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -351,13 +358,18 @@ function eqTerms(o,n,hot=true){const p=[o.w[0]*o.x[0],o.w[1]*o.x[1]],z=p[0]+p[1]
 let sT=0,net7=false,userX1=null,showMath=false,flipAt=-9,lastCat=null;const netSvg=document.getElementById('net');
 const X2F=.5;                                  // scene 6: x₂ is frozen at 0.50
 const X1STAR=-(ONE.w[1]*X2F+ONE.b)/ONE.w[0];   // decision boundary, full precision (z = 0 ⇔ P = 50%)
-const S6=(()=>{const a=Math.min(.85,X1STAR+.05),b=Math.max(.15,X1STAR-.05);return[[0,.9],[2,.9],[4.5,a],[8,b],[10,.1],[99,.1]]})();
+const S6=(()=>{const a=Math.min(.85,X1STAR+.05),b=Math.max(.15,X1STAR-.05);return[[0,.9],[1.5,.9],[3.2,a],[5.8,b],[7,.1],[99,.1]]})();  // slows down around the boundary
 const x1At=u=>{for(let i=1;i<S6.length;i++)if(u<=S6[i][0]){const[t0,v0]=S6[i-1],[t1,v1]=S6[i];return v0+(v1-v0)*(u-t0)/(t1-t0)}return .1};
 const q3=v=>Math.round(v*1000)/1000;
-function storyRender(Tt){const k=SC.findIndex((s,i)=>Tt<s.t0+s.t||i==SC.length-1),u=Tt-SC[k].t0;
-  $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));
+function introRender(Tt){const it=$('#intro');it.style.opacity=1;const out=Tt>2.55?1-cl01((Tt-2.55)/.45):1;
+  [...it.children].forEach((d,i)=>{const a=cl01((Tt-[.1,.55,1.15][i])/.6);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*18}px)`;d.style.letterSpacing=i<2?`${(1-ease(a))*.12+.01}em`:''});
+  $('.svgbox').style.opacity=0;$('#cap').style.visibility='hidden';setEq('&nbsp;');$('#exp').style.visibility='hidden';$$('#scenes span').forEach(b=>b.classList.remove('on'))}
+function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
+  $('#intro').style.opacity=0;$('#cap').style.visibility='visible';
+  const k=SC.findIndex((s,i)=>Tt<s.t0+s.t||i==SC.length-1),u=Tt-SC[k].t0;
+  $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));if(k!=5)lastCat=null;
   vis(g1,k==0?1:0);vis(g2,k>=1&&k<=5?1:0);
-  const fade=Math.min(1,Tt/.6);$('.svgbox').style.opacity=Math.max(0,fade);
+  const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k<6){netSvg.style.opacity=0;sv.style.opacity=1;sv.style.transform='';netSvg.style.transform='';net7=false}
   $('#exp').style.visibility=k==5?'visible':'hidden';
   inp.forEach((I,i)=>{I.c.setAttribute('stroke',k==5&&i==0?'#f2c21a':'#7fd88a');I.c.setAttribute('stroke-width',k==5&&i==0?4:2);I.c.setAttribute('opacity',k==5&&i==1?.55:1);
@@ -365,19 +377,19 @@ function storyRender(Tt){const k=SC.findIndex((s,i)=>Tt<s.t0+s.t||i==SC.length-1
   vis(bnd,k==5);
   const W=ONE.w,B=ONE.b,base={x:CAT,w:W,b:B,y:1,inp:1,dots:[0,0],prod:[1,1],bias:1,z:1,sig:1,out:1};
   if(k==0){
-    const st=u<2.2?-1:u<3.4?Math.min(2,Math.floor((u-2.2)/.4)):3,hr=st<0?'img/cat-hd.webp':st<3?(PXL[st]||'img/cat-hd.webp'):null;
+    const st=u<1.4?-1:u<2.2?Math.min(2,Math.floor((u-1.4)/.27)):3,hr=st<0?'img/cat-hd.webp':st<3?(PXL[st]||'img/cat-hd.webp'):null;
     if(hr&&photo.getAttribute('href')!==hr)photo.setAttribute('href',hr);
-    vis(photo,u<3.4?1:0);vis(gPix,u>=3.4?1:0);setPix(u<4.2?'rgb':'gray');vis(hl,u>=4.2&&u<5.6?1:0);vis(gMat,u>=4.2&&u<5.6?1:0);vis(gX,u>=5.6?1:0);
-    if(u<2.2){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>a high-resolution photo <span class="m">(illustration, not part of the dataset)</span></div>')}
-    else if(u<4.2){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>32 × 32 = <span class="y">1,024</span> pixels</div>')}
-    else if(u<5.6){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>each pixel → a number from 0 (black) to 255 (white)</div>')}
+    vis(photo,u<2.2?1:0);vis(gPix,u>=2.2?1:0);setPix(u<2.8?'rgb':'gray');vis(hl,u>=2.8&&u<3.7?1:0);vis(gMat,u>=2.8&&u<3.7?1:0);vis(gX,u>=3.7?1:0);
+    if(u<1.4){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>a high-resolution photo <span class="m">(illustration, not part of the dataset)</span></div>')}
+    else if(u<2.8){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>32 × 32 = <span class="y">1,024</span> pixels</div>')}
+    else if(u<3.7){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>each pixel → a number from 0 (black) to 255 (white)</div>')}
     else{caption('Everything begins','with numbers.','our simplified model uses 2 predefined, illustrative features');setEq(`<div>x<sub>1</sub> = ${T('0.90','i')} &nbsp; x<sub>2</sub> = ${T('0.80','i')}</div>`)}
   }
   else if(k==1){const d1=cl01((u-.6)/1.6),d2=cl01((u-2.3)/1.6);
     neuron({...base,inp:u/.5,dots:[d1,d2],prod:[d1>=1,d2>=1],bias:0,z:0,sig:null,out:0});nS.setAttribute('fill','#8d8d93');
     caption('Some numbers','matter more.','A weight determines how strongly an input influences the result.');
     setEq(`<div>${d1>0?`x<sub>1</sub>w<sub>1</sub> = ${T('0.90','i')} × ${T(fmp(W[0]),'w')}${d1>=1?` ${EQ(.9*R(W[0]),.9*W[0])} `+T(fmt(.9*W[0]),'p'):''}`:'&nbsp;'}${d2>0?` &nbsp;&nbsp; x<sub>2</sub>w<sub>2</sub> = ${T('0.80','i')} × ${T(fmp(W[1]),'w')}${d2>=1?` ${EQ(.8*R(W[1]),.8*W[1])} `+T(fmt(.8*W[1]),'p'):''}`:''}</div>`)}
-  else if(k==2){const n=u<1.1?1:u<2.2?2:u<3.3?3:4;
+  else if(k==2){const n=u<1.2?1:u<2.4?2:u<3.6?3:4;
     neuron({...base,bias:n>=3,z:n>=4,sig:null,out:0});nS.setAttribute('fill','#8d8d93');
     caption('Mathematics','combines information.','The neuron multiplies, adds and produces a score.');
     const sym=['w<sub>1</sub>x<sub>1</sub>','w<sub>2</sub>x<sub>2</sub>','b'].map((s,i)=>NOW(s,i==n-1));
@@ -389,41 +401,41 @@ function storyRender(Tt){const k=SC.findIndex((s,i)=>Tt<s.t0+s.t||i==SC.length-1
     caption('Mathematics','makes the decision.','CAT when the cat score is 50% or more · otherwise DOG');
     setEq(`<div>P(cat) = ${T((r.p*100).toFixed(1)+'%','c')} ≥ 50% &nbsp;⇒&nbsp; ${NOW(T('CAT','c'),true)}</div><div class="m" style="font-size:.72em">Our model predicts CAT when the cat score reaches 50% or more. Otherwise, it predicts DOG.</div>`)}
   else if(k==5){ // THE SIGNATURE EXPERIMENT
-    const live=userX1!=null,x1=live?userX1:q3(x1At(u)),x2=live?X2F:u<1.2?.8+(X2F-.8)*ease(u/1.2):X2F;
+    const live=userX1!=null,x1=live?userX1:q3(x1At(u)),x2=X2F;
     const r=neuron({...base,x:[x1,x2],y:null,dec:3});nS.setAttribute('fill','#f2c21a');
     if(lastCat!=null&&r.cat!==lastCat)flipAt=performance.now();lastCat=r.cat;
     const flash=performance.now()-flipAt<2600;$('#sx1').value=x1;$('#ox1').textContent=x1.toFixed(3);
     if(live){if(flash)caption('The decision','just changed.',`you crossed x₁ ≈ ${X1STAR.toFixed(3)} · there z = 0 and P(cat) = 50%`);
       else caption('Can you find the number','that changes the answer?',`your x₁ = ${x1.toFixed(3)} → ${r.cat?'CAT':'DOG'} · press ▶ to continue`)}
-    else if(u<2)caption('Can a single number','change the decision?','only x₁ changes · x₂ fixed at 0.50 · same weights and bias');
-    else if(u<10){if(!r.cat&&u<9.6)caption('The decision','just changed.',`x₁ crossed ${X1STAR.toFixed(3)} · z = 0 · P(cat) = 50% · the decision boundary`);
+    else if(u<1.5)caption('Can a single number','change the decision?','only x₁ changes · x₂ fixed at 0.50 · same weights and bias');
+    else if(u<7){if(!r.cat&&u<6.8)caption('The decision','just changed.',`x₁ crossed ${X1STAR.toFixed(3)} · z = 0 · P(cat) = 50% · the decision boundary`);
       else caption('Can a single number','change the decision?','only x₁ is falling · watch the score, the curve and the answer');}
-    else if(u<13)caption('One input changed. The weights stayed the same.','The decision changed.','x₁ went from 0.90 to 0.10 · w₁, w₂, b and x₂ never moved');
+    else if(u<9.5)caption('One input changed. The weights stayed the same.','The decision changed.','x₁ went from 0.90 to 0.10 · w₁, w₂, b and x₂ never moved');
     else caption('Can you find the number','that changes the answer?','move the x₁ slider below · everything else stays fixed');
-    $('#cap').classList.toggle('sm',!live&&u>=10&&u<13);
+    $('#cap').classList.toggle('sm',!live&&u>=7&&u<9.5);
     const zs=R(W[0])*x1+R(W[1])*x2+R(B);
     let h=`<div>z = ${T(fmp(W[0]),'w')}×${NOW(T(x1.toFixed(3),'i'),true)} + ${T(fmp(W[1]),'w')}×${T(x2.toFixed(2),'i')} + ${T(fmp(B),'z')} ${EQ(zs,r.z)} ${T(fmt(r.z),'z')} &nbsp;⇒&nbsp; P(cat) = ${T((r.p*100).toFixed(1)+'%',r.cat?'c':'d')}${r.cat?' ⇒ CAT':` ⇒ P(dog) = ${T(((1-r.p)*100).toFixed(1)+'%','d')} ⇒ DOG`}</div>`;
     if(showMath){const sh=-(R(W[1])*X2F+R(B))/R(W[0]);h+=`<div class="m">boundary: z = 0 ⇔ x<sub>1</sub> = −(w<sub>2</sub>x<sub>2</sub> + b) / w<sub>1</sub> = −(${fmt(W[1])}×0.50 + (${fmt(B)})) / ${fmt(W[0])} ${EQ(sh,X1STAR,3)} <span class="y">${X1STAR.toFixed(3)}</span></div>`}
-    else if(!live&&u>=4.5&&u<10)h+=`<div class="m">decision boundary: P(cat) = 50% when x<sub>1</sub> ≈ <span class="y">${X1STAR.toFixed(3)}</span></div>`;
+    else if(!live&&u>=3.2&&u<7)h+=`<div class="m">decision boundary: P(cat) = 50% when x<sub>1</sub> ≈ <span class="y">${X1STAR.toFixed(3)}</span></div>`;
     setEq(h)}
   else{ // scene 7: zoom out from one neuron to the separate, trained 2-3-1 network
     $('#cap').classList.add('sm');
-    const e=ease(Math.min(1,u/2.2));sv.style.opacity=1-e;sv.style.transform=`scale(${1-.6*e})`;
+    const e=ease(Math.min(1,u/1.5));sv.style.opacity=1-e;sv.style.transform=`scale(${1-.6*e})`;
     netSvg.style.opacity=e;netSvg.style.transform=`scale(${2.4-1.4*e})`;
     if(!net7){net7=true;E.forEach(q=>{q.dot.setAttribute('opacity',0);q.num.setAttribute('opacity',0);q.back.setAttribute('opacity',0)})}
-    predRender(EX[0],u<2.2?-.01:Math.min(TEND-.01,(u-2.2)*1.6));
-    if(u<4.5)caption('From one neuron','to a network.','a separate trained 2 → 3 → 1 model · same operations: multiply, add, σ');
-    else if(u<8)caption('Many neurons repeat','the same mathematical operations.','every circle multiplies, adds a bias and applies the sigmoid');
-    else if(u<11.5)caption('During training, AI adjusts','its weights to reduce errors.',`this network was trained on ${DS.tr.length} animals · ${testRight} of ${DS.te.length} unseen animals correct`);
+    predRender(EX[0],u<1.5?-.01:Math.min(TEND-.01,(u-1.5)*2.8));
+    if(u<2.4)caption('From one neuron','to a network.','a separate trained 2 → 3 → 1 model · same operations: multiply, add, σ');
+    else if(u<4.7)caption('Many neurons repeat','the same mathematical operations.','every circle multiplies, adds a bias and applies the sigmoid');
+    else if(u<7)caption('During training, AI adjusts','its weights to reduce errors.',`this network was trained on ${DS.tr.length} animals · ${testRight} of ${DS.te.length} unseen animals correct`);
     else{caption('Artificial intelligence is not magic.','It is mathematics in action.','');setEq('<div>INPUT &nbsp;→&nbsp; <span class="y">MATHEMATICS</span> &nbsp;→&nbsp; OUTPUT</div>')}}
   if(k<5)$('#cap').classList.remove('sm')}
 
 /* ---------- loop ---------- */
 const $$=s=>[...document.querySelectorAll(s)];
 $('#scenes').innerHTML=SC.map((s,i)=>`<span role="button" tabindex="0" data-sc="${i}">${i+1} ${s.n}</span>`).join('');
-/* the presenter controls the pace: each scene plays once, then waits for a click */
+/* automatic cycle driven by elapsed time; any scene can be opened directly */
 const sceneOf=t=>Math.max(0,SC.findIndex((s,i)=>t<s.t0+s.t||i==SC.length-1));
-const goScene=i=>{i=Math.max(0,Math.min(SC.length-1,i));userX1=null;lastCat=null;showMath=false;$('#showmath').setAttribute('aria-pressed',false);$('#showmath').textContent='Show the mathematics';
+const goScene=i=>{$('#intro').style.opacity=0;i=Math.max(0,Math.min(SC.length-1,i));userX1=null;lastCat=null;showMath=false;$('#showmath').setAttribute('aria-pressed',false);$('#showmath').textContent='Show the mathematics';
   if(i<6)net7=false;sT=SC[i].t0+(i?.001:0);setPause(false)};
 $$('#scenes span').forEach(b=>{b.onclick=()=>goScene(+b.dataset.sc);b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();goScene(+b.dataset.sc)}}});
 sv.style.transformOrigin='51.7% 50%';netSvg.style.transformOrigin='70.8% 55.9%';
@@ -431,14 +443,13 @@ sv.style.transformOrigin='51.7% 50%';netSvg.style.transformOrigin='70.8% 55.9%';
 const fitVB=()=>{const v=innerWidth>860&&innerHeight<860?'0 -110 1200 870':'0 -20 1200 760';[sv,netSvg].forEach(e=>e.setAttribute('viewBox',v))};fitVB();addEventListener('resize',fitVB);
 const S6T0=SC[5].t0;
 function frame(now){const dt=last==null?0:Math.min(.1,(now-last)/1000);last=now;
-  if(!paused){const k=sceneOf(sT),end=SC[k].t0+SC[k].t-.001;sT=Math.min(sT+dt,end)}
-  $('#next').classList.toggle('wait',sceneOf(sT)<SC.length-1&&sT>=SC[sceneOf(sT)].t0+SC[sceneOf(sT)].t-.002);
+  if(!paused){sT+=dt;if(sT>=STORY_LEN){sT=0;net7=false;lastCat=null}}
   storyRender(sT);requestAnimationFrame(frame)}
 const setPause=p=>{paused=p;$('#pause').textContent=p?(userX1!=null?'▶ CONTINUE':'▶ PLAY'):'❚❚ PAUSE';$('#pause').setAttribute('aria-pressed',p)};
 $('#pause').onclick=()=>{if(paused&&userX1!=null){userX1=null;lastCat=null}setPause(!paused)};
-$('#replay').onclick=()=>goScene(sceneOf(sT));
+$('#replay').onclick=()=>{goScene(0);sT=0};
 $('#next').onclick=()=>goScene(sceneOf(sT)+1);
-$('#sx1').addEventListener('input',()=>{if(userX1==null){sT=Math.max(sT,S6T0+13)}userX1=+$('#sx1').value;setPause(true)});
+$('#sx1').addEventListener('input',()=>{if(userX1==null){sT=Math.max(sT,S6T0+9.5)}userX1=+$('#sx1').value;setPause(true)});
 $('#showmath').onclick=()=>{showMath=!showMath;$('#showmath').setAttribute('aria-pressed',showMath);$('#showmath').textContent=showMath?'Hide the mathematics':'Show the mathematics'};
 document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.code=='Space'&&e.target==document.body){e.preventDefault();$('#pause').click()}if(e.key=='ArrowRight')goScene(sceneOf(sT)+1);if(e.key=='ArrowLeft')goScene(sceneOf(sT)-1)});
 if(RM){setPause(true);sT=SC[4].t0+2}
