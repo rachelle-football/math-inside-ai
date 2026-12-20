@@ -123,7 +123,7 @@ svg#story{z-index:1;pointer-events:none}
   <div id="scenes"></div>
   <label class="auto"><input type="checkbox" id="auto"> auto play</label>
 </div>
-<footer class="foot"><span id="facts"></span><a href="math.html">02 · The mathematics behind AI →</a></footer>
+<footer class="foot"><span></span><a href="math.html">02 · The mathematics behind AI →</a></footer>
 
 <script src="core.js"></script>
 <script>
@@ -284,7 +284,6 @@ function predRender(ex,tt){
    (start 0, α = 2, 300 epochs). Scene 6 uses real gradient-descent steps from random weights. */
 const ONE=(()=>{let w=[0,0],b=0;const D=DS.tr;for(let e=0;e<TRAIN.epochs;e++){let g=[0,0],gb=0;for(const s of D){const d=sig(w[0]*s.x[0]+w[1]*s.x[1]+b)-s.y;g[0]+=d*s.x[0];g[1]+=d*s.x[1];gb+=d}w=w.map((v,i)=>v-TRAIN.lr*g[i]/D.length);b-=TRAIN.lr*gb/D.length}return{w,b}})();
 const oneAcc=DS.te.filter(s=>(sig(ONE.w[0]*s.x[0]+ONE.w[1]*s.x[1]+ONE.b)>=.5)==(s.y==1)).length;
-$('#facts').textContent=`Scenes 1–6: one neuron trained on ${DS.tr.length} animals (w₁ = ${fmt(ONE.w[0])}, w₂ = ${fmt(ONE.w[1])}, b = ${fmt(ONE.b)}) · ${oneAcc} of ${DS.te.length} unseen animals correct. Scene 7: a separate 2–3–1 network (9 weights + 4 biases) · ${testRight} of ${DS.te.length} correct. Computed at full precision, rounded on screen.`;
 const CAT=[.9,.8],DOG=[.2,.25];
 const OPEN=3,NET_END_T=7;  // cinematic opening title
 const SC=[{n:'Numbers',t:5},{n:'Weights',t:5},{n:'Combine',t:5},{n:'Sigmoid',t:5},{n:'Decision',t:4},{n:'Experiment',t:12},{n:'Network',t:10}];  // scene 7 = 7 s network + 3 s closing
@@ -444,16 +443,16 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
     else if(live)fb(userX1==null?'move the x₁ slider · x₂ = 0.50, weights and bias are fixed':`x₁ = ${x1.toFixed(3)} → P(cat) = ${(r.p*100).toFixed(1)}% → ${r.cat?'CAT':'DOG'}`);
     else fb(u<7?'only x₁ changes · x₂ = 0.50, weights and bias are fixed':u<9.5?'one input changed · the weights stayed the same · the decision changed':'can you find the number that changes the answer?');
     const zs=R(W[0])*x1+R(W[1])*x2+R(B);
-    let h=`<div class="m" style="font-size:.78em">Now, let’s fix one input and change the other: x<sub>2</sub> = 0.50 stays fixed, only x<sub>1</sub> moves.</div><div>z = ${T(fmp(W[0]),'w')}×${NOW(T(x1.toFixed(3),'i'),true)} + ${T(fmp(W[1]),'w')}×${T(x2.toFixed(2),'i')} + ${T(fmp(B),'z')} ${EQ(zs,r.z)} ${T(fmt(r.z),'z')} &nbsp;⇒&nbsp; P(cat) = ${T((r.p*100).toFixed(1)+'%',r.cat?'c':'d')}${r.cat?' ⇒ CAT':` ⇒ P(dog) = ${T(((1-r.p)*100).toFixed(1)+'%','d')} ⇒ DOG`}</div>`;
+    let h=`<div style="font-size:.8em;color:#fff;font-style:normal">Now, let’s fix one input and change the other: x<sub>2</sub> = 0.50 stays fixed, only x<sub>1</sub> moves.</div><div>z = ${T(fmp(W[0]),'w')}×${NOW(T(x1.toFixed(3),'i'),true)} + ${T(fmp(W[1]),'w')}×${T(x2.toFixed(2),'i')} + ${T(fmp(B),'z')} ${EQ(zs,r.z)} ${T(fmt(r.z),'z')} &nbsp;⇒&nbsp; P(cat) = ${T((r.p*100).toFixed(1)+'%',r.cat?'c':'d')}${r.cat?' ⇒ CAT':` ⇒ P(dog) = ${T(((1-r.p)*100).toFixed(1)+'%','d')} ⇒ DOG`}</div>`;
     if(showMath){const sh=-(R(W[1])*X2F+R(B))/R(W[0]);h+=`<div class="m">boundary: z = 0 ⇔ x<sub>1</sub> = −(w<sub>2</sub>x<sub>2</sub> + b) / w<sub>1</sub> = −(${fmt(W[1])}×0.50 + (${fmt(B)})) / ${fmt(W[0])} ${EQ(sh,X1STAR,3)} <span class="y">${X1STAR.toFixed(3)}</span></div>`}
     else if(!live&&u>=3.2&&u<7)h+=`<div class="m">decision boundary: P(cat) = 50% when x<sub>1</sub> ≈ <span class="y">${X1STAR.toFixed(3)}</span></div>`;
     setEq(h)}
   else{ // scene 7: zoom out from one neuron to the separate, trained 2-3-1 network
     fb('a separate, larger trained network (2 → 3 → 1) · the same operations: multiply, add, σ');
-    const e=ease(Math.min(1,u/1.5));sv.style.opacity=1-e;sv.style.transform=`scale(${1-.6*e})`;
-    netSvg.style.opacity=Math.min(1,e*1.8);netSvg.style.transform=`scale(${1.5-.5*e})`;
+    sv.style.opacity=0;sv.style.transform='';
+    netSvg.style.opacity=1;netSvg.style.transform='';
     if(!net7){net7=true;E.forEach(q=>{q.dot.setAttribute('opacity',0);q.num.setAttribute('opacity',0);q.back.setAttribute('opacity',0)})}
-    const pt=u<1.5?-.01:Math.min(TEND-.01,(u-1.5)*2.8);predRender(EX[0],pt);
+    const pt=Math.min(TEND-.01,u*2.4);predRender(EX[0],pt);
     if(pt>=TEND-.02){const a=performance.now()/1000;E.forEach(q=>{const ph=(a*.6+(q.L==2?.7:0))%1.7;const d=moveDot(q,ph,1.1,true);q.dot.setAttribute('opacity',d.on?.75:0)})}
   }
 }
