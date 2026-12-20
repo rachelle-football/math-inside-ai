@@ -215,6 +215,7 @@ th:first-child,td:first-child{text-align:left}
 <h3><small>RESEARCH QUESTION &amp; METHOD</small>How does the learning rate change learning?</h3>
 <p><b>Hypothesis:</b> combining matrices, weighted equations, probability and gradient descent lets a computer learn to classify. <b>Independent variable:</b> learning rate α (0.05, 0.1, 0.5, 1, 2, 5, 10, 20, 50). <b>Controlled:</b> the same 2-3-1 network, the same data, 500 epochs, the same 10 random starts (seeds 1–10). <b>Measured:</b> final error, epochs to reach error &lt; 0.30, accuracy on validation and test animals. <b>Unstable</b> = the error ended higher than it started.</p>
 <p><b>Dataset:</b> synthetic animals described by two numbers between 0 and 1 (x₁ pointed ears, x₂ short muzzle), generated with a fixed seed (2026): <b>46 training</b> (22 cats, 22 dogs, plus a dog with pointed ears and a cat with folded ears), <b>16 validation</b> and <b>16 test</b> animals. The test set is never used to choose anything.</p>
+<p id="p1models"></p>
 <p><b>Model:</b> 2 inputs → 3 sigmoid hidden neurons → 1 sigmoid output. Error = cross-entropy loss L = −[y ln P + (1 − y) ln(1 − P)], averaged over the training animals. Training = full-batch gradient descent with backpropagation.</p>
 
 <h3><small>THE 90 EXPERIMENTS · RUN LIVE</small>Results</h3>
@@ -370,6 +371,10 @@ function gdPlay(){clearInterval(gdT);gdDraw();if(RM){gdK=10;gdDraw();return}gdT=
 
 /* 5 · network map + backprop */
 const NET=trainedNet();
+/* the two models animated on page 1 */
+(()=>{const ONE=(()=>{let w=[0,0],b=0;const D=DS.tr;for(let e=0;e<TRAIN.epochs;e++){let g=[0,0],gb=0;for(const s of D){const d=sig(w[0]*s.x[0]+w[1]*s.x[1]+b)-s.y;g[0]+=d*s.x[0];g[1]+=d*s.x[1];gb+=d}w=w.map((v,i)=>v-TRAIN.lr*g[i]/D.length);b-=TRAIN.lr*gb/D.length}return{w,b}})();
+  const oneAcc=DS.te.filter(s=>(sig(ONE.w[0]*s.x[0]+ONE.w[1]*s.x[1]+ONE.b)>=.5)==(s.y==1)).length,netAcc=Math.round(acc(NET,DS.te)*DS.te.length);
+  $('#p1models').innerHTML=`<b>The models on page 1:</b> scenes 1–6 use one neuron trained on the ${DS.tr.length} training animals (α = ${TRAIN.lr}, ${TRAIN.epochs} epochs): w₁ = ${fmt(ONE.w[0])}, w₂ = ${fmt(ONE.w[1])}, b = ${fmt(ONE.b)}, ${oneAcc} of ${DS.te.length} unseen test animals correct. Scene 7 uses a separate 2–3–1 network (9 weights + 4 biases): ${netAcc} of ${DS.te.length} correct. Every value is computed at full precision and rounded only on screen.`})();
 function m5(){const cv=$('#map'),x=cv.getContext('2d'),N=cv.width;const id=x.createImageData(N,N);
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){const p=fwd(NET,[c/(N-1),1-r/(N-1)]).p,k=(r*N+c)*4,t=Math.abs(p-.5)*2;
     const col=p>=.5?[61,220,132]:[255,90,90];id.data[k]=col[0]*t*.45;id.data[k+1]=col[1]*t*.45;id.data[k+2]=col[2]*t*.45;id.data[k+3]=255}
