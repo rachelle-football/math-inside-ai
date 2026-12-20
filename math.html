@@ -39,9 +39,10 @@ h1 span{color:var(--yel)}
 .ex{font-size:clamp(14px,1.08vw,17px);color:var(--mute);margin-top:6px;max-width:36em}
 .ex b{color:var(--ink);font-weight:500}
 .who{display:flex;gap:14px;align-items:center;margin-top:12px}
-.who img.face{width:64px;height:64px;object-fit:cover;padding:0;filter:grayscale(1) contrast(1.05)}
-.who .pair{flex:none;display:flex}.who .pair img+img{margin-left:-14px}
-.who .face{flex:none;width:64px;height:64px;border-radius:50%;border:1.5px solid #6b5a1c;background:radial-gradient(circle at 35% 30%,#2a2410,#0b0a06);display:grid;place-items:center;font:italic 600 17px var(--math);color:var(--yel)}
+.who img.face{width:80px;height:80px;object-fit:cover;object-position:50% 40%;padding:0;border:1.5px solid rgba(242,194,26,.9);background:#000}
+.who .pair{flex:none;display:flex}.who .pair img+img{margin-left:-12px}
+@media (max-width:520px){.who img.face{width:64px;height:64px}}
+.who .face{flex:none;width:80px;height:80px;border-radius:50%;border:1.5px solid #6b5a1c;background:radial-gradient(circle at 35% 30%,#2a2410,#0b0a06);display:grid;place-items:center;font:italic 600 17px var(--math);color:var(--yel)}
 .who div{font-size:13px;color:var(--mute);line-height:1.4}.who b{color:var(--ink);font-weight:600}
 .vis{min-width:0}
 .vis svg{width:100%;height:auto;max-height:228px;display:block;overflow:visible}
@@ -143,7 +144,7 @@ th:first-child,td:first-child{text-align:left}
       <div class="say">A computer does not see a cat.<br>It sees numbers.</div>
       <div class="eq">32 × 32 = <span class="y">1,024</span> pixels</div>
       <p class="ex">Each pixel becomes one number from <b>0 (black) to 255 (white)</b>: a table of numbers called a <b>matrix</b>.</p>
-      <div class="who"><img class="face" src="img/p-cayley.webp" alt="Portrait of Arthur Cayley" width="64" height="64" loading="lazy"><div><b>Arthur Cayley · 1858</b><br>Wrote the first theory of matrix algebra, building on Sylvester and others.</div></div>
+      <div class="who"><img class="face" src="img/p-cayley.webp" alt="Portrait of Arthur Cayley" width="80" height="80" loading="lazy"><div><b>Arthur Cayley · 1858</b><br>Wrote the first theory of matrix algebra, building on Sylvester and others.</div></div>
     </div>
     <div class="vis">
       <div class="see">
@@ -160,7 +161,7 @@ th:first-child,td:first-child{text-align:left}
       <div class="say">Not every piece of information matters equally.</div>
       <div class="eq">(<span class="i">0.8</span> × <span class="w">0.6</span>) + (<span class="i">0.9</span> × <span class="w">0.4</span>) = <span class="y" id="e2">0.84</span></div>
       <p class="ex"><b style="color:var(--in)">Inputs</b> describe the animal. <b style="color:var(--w)">Weights</b> say how much each input counts. Multiply, then add: that is the score.</p>
-      <div class="who"><span class="pair"><img class="face" src="img/p-mcculloch.webp" alt="Portrait of Warren McCulloch" width="64" height="64" loading="lazy"><img class="face" src="img/p-pitts.webp" alt="Portrait of Walter Pitts" width="64" height="64" loading="lazy"></span><div><b>Warren McCulloch &amp; Walter Pitts · 1943</b><br>First mathematical model of a neuron that combines its inputs.</div></div>
+      <div class="who"><span class="pair"><img class="face" src="img/p-mcculloch.webp" alt="Portrait of Warren McCulloch" width="80" height="80" loading="lazy"><img class="face" src="img/p-pitts.webp" alt="Portrait of Walter Pitts" width="80" height="80" loading="lazy"></span><div><b>Warren McCulloch &amp; Walter Pitts · 1943</b><br>First mathematical model of a neuron that combines its inputs.</div></div>
     </div>
     <div class="vis"><svg id="v2" viewBox="0 0 560 300"></svg></div>
   </article>
@@ -172,7 +173,7 @@ th:first-child,td:first-child{text-align:left}
       <div class="say">Mathematics turns a score into a prediction.</div>
       <div class="eq">score <span class="z">0.84</span> → <span class="c" id="e3">69.8%</span> cat</div>
       <p class="ex">The <b>sigmoid</b> function squeezes any score into a probability between 0% and 100%. Above 50% means <b>cat</b>.</p>
-      <div class="who"><img class="face" src="img/p-verhulst.webp" alt="Portrait of Pierre-François Verhulst" width="64" height="64" loading="lazy"><div><b>Pierre-François Verhulst · 1838–1845</b><br>Introduced the S-shaped logistic curve, used in AI today as the sigmoid.</div></div>
+      <div class="who"><img class="face" src="img/p-verhulst.webp" alt="Portrait of Pierre-François Verhulst" width="80" height="80" loading="lazy"><div><b>Pierre-François Verhulst · 1838–1845</b><br>Introduced the S-shaped logistic curve, used in AI today as the sigmoid.</div></div>
     </div>
     <div class="vis"><svg id="v3" viewBox="0 0 560 300"></svg></div>
   </article>
@@ -184,7 +185,7 @@ th:first-child,td:first-child{text-align:left}
       <div class="say">Every mistake is a chance to improve the mathematics.</div>
       <div class="eq" id="e4"></div>
       <p class="ex" id="x4"></p>
-      <div class="who"><img class="face" src="img/p-cauchy.webp" alt="Portrait of Augustin-Louis Cauchy" width="64" height="64" loading="lazy"><div><b>Augustin-Louis Cauchy · 1847</b><br>Proposed stepping “downhill” to solve equations: the idea of gradient descent.</div></div>
+      <div class="who"><img class="face" src="img/p-cauchy.webp" alt="Portrait of Augustin-Louis Cauchy" width="80" height="80" loading="lazy"><div><b>Augustin-Louis Cauchy · 1847</b><br>Proposed stepping “downhill” to solve equations: the idea of gradient descent.</div></div>
     </div>
     <div class="vis"><svg id="v4" viewBox="0 0 560 300"></svg></div>
   </article>
@@ -196,7 +197,7 @@ th:first-child,td:first-child{text-align:left}
       <div class="say">Connect many small equations, and a machine learns complex decisions.</div>
       <div class="eq">2 inputs → 3 hidden neurons → <span class="c" id="e5">99.8% cat</span></div>
       <p class="ex">Each circle repeats steps 2 and 3; training repeats step 4. <b>13 numbers</b> decide. <a class="go" href="index.html">▶ Watch it think live →</a></p>
-      <div class="who"><img class="face" src="img/p-rosenblatt.webp" alt="Portrait of Frank Rosenblatt" width="64" height="64" loading="lazy"><div><b>Frank Rosenblatt · 1958</b><br>Built the perceptron, which learned its own weights. Multi-layer training spread with backpropagation (1986).</div></div>
+      <div class="who"><img class="face" src="img/p-rosenblatt.webp" alt="Portrait of Frank Rosenblatt" width="80" height="80" loading="lazy"><div><b>Frank Rosenblatt · 1958</b><br>Built the perceptron, which learned its own weights. Multi-layer training spread with backpropagation (1986).</div></div>
     </div>
     <div class="vis"><svg id="v5" viewBox="0 0 560 320"></svg></div>
   </article>
@@ -284,7 +285,7 @@ th:first-child,td:first-child{text-align:left}
 <li>Cauchy, A.-L. (1847). Méthode générale pour la résolution des systèmes d’équations simultanées. <i>Comptes Rendus de l’Académie des Sciences</i>.</li>
 <li>McCulloch, W. &amp; Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. <i>Bulletin of Mathematical Biophysics</i>.</li>
 <li>Rosenblatt, F. (1958). The perceptron. <i>Psychological Review</i>.</li>
-<li>Portrait sources: Cayley (MacTutor, St Andrews) · McCulloch (MIT Museum) · Pitts (Cabinet Magazine) · Verhulst (HistoryofInformation.com) · Cauchy (Wikimedia Commons) · Rosenblatt (Cornell University). Cropped and shown in black and white.</li>
+<li>Portrait sources: Cayley (MacTutor, St Andrews) · McCulloch (MIT Museum) · Pitts (Cabinet Magazine) · Verhulst (HistoryofInformation.com) · Cauchy (Wikimedia Commons) · Rosenblatt (Cornell University). Cropped, converted to black and white and evened in brightness. Used here for a non-commercial school science fair; the 19th-century portraits (Cayley, Verhulst, Cauchy) are public domain, the 20th-century photographs remain the property of their owners.</li>
 <li>Rumelhart, D., Hinton, G. &amp; Williams, R. (1986). Learning representations by back-propagating errors. <i>Nature</i>.</li>
 <li>Krizhevsky, A. (2009). Learning multiple layers of features from tiny images (CIFAR-10). University of Toronto.</li>
 </ul>
