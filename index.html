@@ -27,18 +27,26 @@ a{color:inherit}
 .svgbox{position:relative;flex:1;min-height:0}
 svg#net,svg#story{position:absolute;inset:0;width:100%;height:100%;display:block}
 svg#story{z-index:1;pointer-events:none}
-#scenes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+#scenes{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
 .intro{position:absolute;inset:0 0 auto 0;height:calc(100% - 7.5em);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:4;pointer-events:none;opacity:0;padding:0 16px}
 .intro .i1,.intro .i2{font:400 clamp(44px,7.6vw,132px)/1.02 var(--cap);text-transform:uppercase;letter-spacing:.01em}
 .intro .i1{color:#fff}.intro .i2{color:var(--yel)}
 .intro .i3{font:italic 400 clamp(16px,1.6vw,26px) var(--math);color:#d9d7d0;margin-top:18px;max-width:40em}
 .intro>div{opacity:0;transform:translateY(18px)}
-#scenes span{font:600 12.5px var(--mono);letter-spacing:.06em;padding:8px 14px;border-radius:999px;border:1.5px solid #3a3a42;background:none;color:#c4c4ca;cursor:pointer;text-transform:uppercase}
+#scenes span{font:600 12px var(--mono);letter-spacing:.05em;padding:8px 11px;border-radius:999px;border:1.5px solid #3a3a42;background:none;color:#c4c4ca;cursor:pointer;text-transform:uppercase}
 #scenes span.on{color:#000;background:var(--yel);border-color:var(--yel)}
-.cap{position:absolute;left:clamp(8px,1.5vw,24px);top:6px;z-index:2;pointer-events:none;max-width:min(92%,900px)}
-.cap .l1,.cap .l2{font:400 clamp(34px,4.6vw,76px)/1 var(--cap);text-transform:uppercase;letter-spacing:.005em}
-.cap .l2{color:var(--yel)}
-.cap .s{font:400 clamp(11px,1vw,14px) var(--mono);color:var(--mute);margin-top:10px;letter-spacing:.02em}
+.cap{position:relative;z-index:2;pointer-events:none;text-align:center;padding:2px 12px 0;flex:none}
+.cap .lab{font:600 clamp(11px,.85vw,14px) var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase}
+.cap .hd{font:400 clamp(30px,3.35vw,64px)/1.04 var(--cap);text-transform:uppercase;letter-spacing:.01em;color:#fff;margin-top:4px}
+.cap .hd b{color:var(--yel);font-weight:400}
+.cap .s{font:400 clamp(16px,1.42vw,27px)/1.3 var(--math);color:#e4e2dc;margin:6px auto 0;max-width:62em}
+.fb{position:absolute;z-index:3;left:clamp(8px,2vw,40px);top:0;pointer-events:none;max-width:44%}
+.fb span{display:inline-block;font:600 clamp(12px,1vw,16px) var(--mono);letter-spacing:.08em;padding:7px 14px;border-radius:999px;border:1px solid #3a3a42;color:#c4c4ca;background:#000}
+.fb span.hot{color:#000;background:var(--yel);border-color:var(--yel);font-size:clamp(14px,1.3vw,22px)}
+.outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:4;pointer-events:none;opacity:0;padding:0 16px}
+.outro .i1,.outro .i2{font:400 clamp(44px,7.6vw,132px)/1.02 var(--cap);text-transform:uppercase}
+.outro .i1{color:#fff}.outro .i2{color:var(--yel)}
+.outro .i3{font:italic 400 clamp(15px,1.4vw,24px) var(--math);color:#a9a7a0;margin-top:22px}
 .eq{position:relative;text-align:center;height:4.5em;display:flex;flex-direction:column;justify-content:center;font:italic 400 clamp(17px,1.75vw,29px)/1.38 var(--math);color:#fff;z-index:2;padding:0 12px;overflow-wrap:anywhere;pointer-events:none}
 .eq .now{background:rgba(242,194,26,.17);box-shadow:0 0 0 4px rgba(242,194,26,.17);border-radius:6px}
 .eq .i{color:var(--in)}.eq .w{color:var(--w)}.eq .p{color:var(--prod)}.eq .z{color:#9fb2ff}.eq .c{color:var(--cat)}.eq .d{color:var(--dog)}.eq .m{color:var(--mute)}.eq .y{color:var(--yel)}
@@ -61,11 +69,10 @@ svg#story{z-index:1;pointer-events:none}
 .btn.nx{border-color:var(--yel);color:var(--yel)}
 .auto{font:500 11px var(--mono);letter-spacing:.06em;color:var(--dim);display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin-left:auto}
 .auto input{accent-color:var(--yel)}
-.exp{display:inline-flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.exp{display:none;justify-content:center;margin:2px 0 4px;align-items:center;gap:10px 16px;flex-wrap:wrap}
 .exp .sl{color:var(--yel)}.exp .sl input{width:min(260px,52vw)}.exp .sl output{color:var(--yel)}
 .fix{font:500 12px var(--mono);color:var(--mute)}
 .btn.sm{font-size:10.5px;min-height:32px;padding:6px 11px;color:var(--mute)}
-.cap.sm .l1,.cap.sm .l2{font-size:clamp(26px,3.3vw,54px)}
 .svgbox{transition:none}
 .foot{padding:4px max(2.5vw,16px) 16px;color:var(--dim);font:400 11px/1.6 var(--mono);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--yel);text-decoration:none}
@@ -79,8 +86,9 @@ svg#story{z-index:1;pointer-events:none}
 .node{cursor:pointer}
 @media (max-width:860px){
   .stage{height:auto;min-height:0}
-  .cap{position:relative;left:auto;top:auto;margin:6px 8px 0;order:-1}
-  .svgbox{flex:none;aspect-ratio:1200/760}
+  .cap{margin:6px 8px 0}
+  .svgbox{flex:none;aspect-ratio:1200/680}
+  .fb{max-width:90%}.fb span{font-size:11px}
   .motto{display:block;order:3;width:100%;font-size:15px}
   .top{flex-wrap:wrap}
 }
@@ -95,16 +103,17 @@ svg#story{z-index:1;pointer-events:none}
 </header>
 
 <section class="stage">
-  <div class="svgbox"><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
+  <div class="cap" id="cap"><div class="lab"></div><div class="hd"></div><div class="s"></div></div>
+  <div class="svgbox"><div class="fb" id="fb"></div><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
+  <div class="outro" id="outro"><div class="i1">AI gets the credit.</div><div class="i2">Math does the work.</div><div class="i3">Artificial intelligence is not magic. It is mathematics in action.</div></div>
   <div class="intro" id="intro" aria-live="polite"><div class="i1">AI gets the credit.</div><div class="i2">Math does the work.</div><div class="i3">How mathematical equations turn inputs into intelligent decisions.</div></div>
-  <div class="cap" id="cap"><div class="l1"></div><div class="l2"></div><div class="s"></div></div>
+  <div id="exp" class="exp"><span class="sl">x₁ pointed ears <input type="range" id="sx1" min="0" max="1" step="0.001" aria-label="x1 pointed ears"><output id="ox1"></output></span><span class="fix">x₂ = 0.50 · fixed</span><button class="btn sm" id="showmath" aria-pressed="false">Show the mathematics</button></div>
   <div class="eq" id="eq">&nbsp;</div>
-  <div id="scenes"></div>
 </section>
 
 <div class="bar">
   <span class="nav"><button class="btn nb" id="prev">← PREVIOUS</button><button class="btn nb" id="replay">↺ REPLAY</button><button class="btn nb nx" id="next">NEXT →</button></span>
-  <span id="exp" class="exp"><span class="sl">x₁ pointed ears <input type="range" id="sx1" min="0" max="1" step="0.001" aria-label="x1 pointed ears"><output id="ox1"></output></span><span class="fix">x₂ = 0.50 · fixed</span><button class="btn sm" id="showmath" aria-pressed="false">Show the mathematics</button></span>
+  <div id="scenes"></div>
   <label class="auto"><input type="checkbox" id="auto"> auto play</label>
 </div>
 <footer class="foot"><span id="facts"></span><a href="math.html">02 · The mathematics behind AI →</a></footer>
@@ -188,7 +197,18 @@ const testRight=Math.round(acc(NET,DS.te)*DS.te.length);
 const W=(net,e)=>e.L==1?net.W1[e.j][e.i]:net.W2[e.i];
 
 let capKey='';
-function caption(l1,l2,s){const k=l1+'|'+l2;const c=$('#cap');if(k!==capKey){capKey=k;c.querySelector('.l1').textContent=l1;c.querySelector('.l2').textContent=l2}c.querySelector('.s').textContent=s||''}
+function caption(){}   // scene statements are static (see HEADS)
+const HEADS=[
+ ['Scene 1 · Numbers','Every <b>pixel</b> becomes a <b>number</b>.','The computer represents an image using numbers. These numbers become the inputs.'],
+ ['Scene 2 · Weights','Each input is <b>multiplied</b> by a <b>weight</b>.','The weight determines how strongly each input influences the decision.'],
+ ['Scene 3 · Combine','<b>Multiply</b>. <b>Add</b>. Produce a <b>score</b>.','The neuron adds the weighted inputs and a bias to calculate one score.'],
+ ['Scene 4 · Sigmoid','An equation turns the <b>score</b> into a <b>probability</b>.','The sigmoid function converts the score into a number between 0% and 100%.'],
+ ['Scene 5 · Decision','A mathematical <b>threshold</b> determines the <b>answer</b>.','If the probability of a cat is at least 50%, the model predicts CAT. Otherwise, it predicts DOG.'],
+ ['Scene 6 · Experiment','Can a <b>single number</b> change the <b>decision</b>?','Change one input. Watch the score, probability and prediction change.'],
+ ['Scene 7 · Neural network','One neuron <b>calculates</b>. Many neurons <b>work together</b>.','Each neuron repeats the same mathematical operations, passing its result to the next layer.']];
+let headK=-1;function head(k){if(k===headK)return;headK=k;const c=$('#cap');if(k<0){c.style.visibility='hidden';return}c.style.visibility='visible';
+  c.querySelector('.lab').textContent=HEADS[k][0];c.querySelector('.hd').innerHTML=HEADS[k][1];c.querySelector('.s').textContent=HEADS[k][2]}
+let fbKey='';function fb(t,hot){const k=(hot?'1':'0')+t;if(k===fbKey)return;fbKey=k;$('#fb').innerHTML=t?`<span class="${hot?'hot':''}">${t}</span>`:''}
 function edgeStyle(net,act){E.forEach((e,k)=>{const w=W(net,e);e.line.setAttribute('stroke',w>=0?COL.pos:COL.neg);
   e.line.setAttribute('stroke-width',Math.min(7.5,1.4+Math.abs(w)*.65)+(act[k]?1.5:0));e.line.setAttribute('stroke-opacity',act[k]?1:.42)})}
 function nodeIdle(n){n.top.textContent='';n.val.textContent=n.kind=='in'?'':'Σ';n.val.style.fill='';n.halo.setAttribute('opacity',0);n.c.setAttribute('stroke',n.kind=='in'?'#3f8a50':'#3d52b8')}
@@ -259,7 +279,7 @@ const ONE=(()=>{let w=[0,0],b=0;const D=DS.tr;for(let e=0;e<TRAIN.epochs;e++){le
 const oneAcc=DS.te.filter(s=>(sig(ONE.w[0]*s.x[0]+ONE.w[1]*s.x[1]+ONE.b)>=.5)==(s.y==1)).length;
 $('#facts').textContent=`Scenes 1–6: one neuron trained on ${DS.tr.length} animals (w₁ = ${fmt(ONE.w[0])}, w₂ = ${fmt(ONE.w[1])}, b = ${fmt(ONE.b)}) · ${oneAcc} of ${DS.te.length} unseen animals correct. Scene 7: a separate 2–3–1 network (9 weights + 4 biases) · ${testRight} of ${DS.te.length} correct. Computed at full precision, rounded on screen.`;
 const CAT=[.9,.8],DOG=[.2,.25];
-const OPEN=3;  // cinematic opening title
+const OPEN=3,NET_END_T=7;  // cinematic opening title
 const SC=[{n:'Numbers',t:5},{n:'Weights',t:5},{n:'Combine',t:5},{n:'Sigmoid',t:5},{n:'Decision',t:4},{n:'Experiment',t:12},{n:'Network',t:10}];  // scene 7 = 7 s network + 3 s closing
 let acc0=OPEN;SC.forEach(s=>{s.t0=acc0;acc0+=s.t});const STORY_LEN=acc0;
 
@@ -369,15 +389,17 @@ const q3=v=>Math.round(v*1000)/1000;
 const AMB=()=>{const a=performance.now()/1000*.42;return[a%1.5,(a+.75)%1.5]};  // gentle travelling signals while a scene holds
 function introRender(Tt){const it=$('#intro');it.style.opacity=1;const out=Tt>2.55?1-cl01((Tt-2.55)/.45):1;
   [...it.children].forEach((d,i)=>{const a=cl01((Tt-[.1,.55,1.15][i])/.6);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*18}px)`;d.style.letterSpacing=i<2?`${(1-ease(a))*.12+.01}em`:''});
-  $('.svgbox').style.opacity=0;$('#cap').style.visibility='hidden';setEq('&nbsp;');$('#exp').style.visibility='hidden';$$('#scenes span').forEach(b=>b.classList.remove('on'))}
+  $('.svgbox').style.opacity=0;head(-1);fb('');$('#outro').style.opacity=0;setEq('&nbsp;');$('#exp').style.display='none';$$('#scenes span').forEach(b=>b.classList.remove('on'))}
 function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
-  $('#intro').style.opacity=0;$('#cap').style.visibility='visible';
+  $('#intro').style.opacity=0;
   const k=SC.findIndex((s,i)=>Tt<s.t0+s.t||i==SC.length-1),u=Tt-SC[k].t0;
+  const fin=k==6&&u>=NET_END_T;   // final statement
+  $('#outro').style.opacity=fin?cl01((u-NET_END_T)/.6):0;head(fin?-1:k);if(k!=5)fb('');if(fin){$('.svgbox').style.opacity=1-cl01((u-NET_END_T)/.4);setEq('&nbsp;');$('#exp').style.display='none';return}
   $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));if(k!=5)lastCat=null;
   vis(g1,k==0?1:0);vis(g2,k>=1&&k<=5?1:0);
   const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k<6){netSvg.style.opacity=0;sv.style.opacity=1;sv.style.transform='';netSvg.style.transform='';net7=false}
-  $('#exp').style.visibility=k==5?'visible':'hidden';
+  $('#exp').style.display=k==5?'flex':'none';
   inp.forEach((I,i)=>{I.c.setAttribute('stroke',k==5&&i==0?'#f2c21a':'#7fd88a');I.c.setAttribute('stroke-width',k==5&&i==0?4:2);I.c.setAttribute('opacity',k==5&&i==1?.55:1);
     I.lab.textContent=k==5?['x₁ ears · CHANGING','x₂ muzzle · fixed'][i]:['x₁ · pointed ears','x₂ · short muzzle'][i];I.lab.setAttribute('fill',k==5&&i==0?'#f2c21a':'#c4c4ca')});
   vis(bnd,k==5);
@@ -386,57 +408,48 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
     const st=u<1.4?-1:u<2.2?Math.min(2,Math.floor((u-1.4)/.27)):3,hr=st<0?'img/cat-hd.webp':st<3?(PXL[st]||'img/cat-hd.webp'):null;
     if(hr&&photo.getAttribute('href')!==hr)photo.setAttribute('href',hr);
     vis(photo,u<2.2?1:0);vis(gPix,u>=2.2?1:0);setPix(u<2.8?'rgb':'gray');vis(hl,u>=2.8&&u<3.7?1:0);vis(gMat,u>=2.8&&u<3.7?1:0);vis(gX,u>=3.7?1:0);
-    if(u<1.4){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>a high-resolution photo <span class="m">(illustration, not part of the dataset)</span></div>')}
+    if(u<1.4){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>a high-resolution photo <span class="m">(illustration only, not part of the dataset)</span></div>')}
     else if(u<2.8){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>32 × 32 = <span class="y">1,024</span> pixels</div>')}
     else if(u<3.7){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>each pixel → a number from 0 (black) to 255 (white)</div>')}
-    else{caption('Everything begins','with numbers.','our simplified model uses 2 predefined, illustrative features');setEq(`<div>x<sub>1</sub> = ${T('0.90','i')} &nbsp; x<sub>2</sub> = ${T('0.80','i')}</div>`)}
+    else{setEq(`<div class="m" style="font-size:.8em">For our simplified model, we represent an animal using two numerical features: pointed ears and a short muzzle.</div><div>x<sub>1</sub> = ${T('0.90','i')} &nbsp; x<sub>2</sub> = ${T('0.80','i')} &nbsp;<span class="m" style="font-size:.75em">→ the inputs</span></div>`)}
   }
   else if(k==1){const d1=cl01((u-.6)/1.6),d2=cl01((u-2.3)/1.6),hold=d2>=1;
     neuron({...base,inp:u/.5,dots:hold?AMB():[d1,d2],amb:hold,prod:[d1>=1,d2>=1],bias:0,z:0,sig:null,out:0});nS.setAttribute('fill','#8d8d93');
     caption('Some numbers','matter more.','A weight determines how strongly an input influences the result.');
-    setEq(`<div>${d1>0?`x<sub>1</sub>w<sub>1</sub> = ${T('0.90','i')} × ${T(fmp(W[0]),'w')}${d1>=1?` ${EQ(.9*R(W[0]),.9*W[0])} `+T(fmt(.9*W[0]),'p'):''}`:'&nbsp;'}${d2>0?` &nbsp;&nbsp; x<sub>2</sub>w<sub>2</sub> = ${T('0.80','i')} × ${T(fmp(W[1]),'w')}${d2>=1?` ${EQ(.8*R(W[1]),.8*W[1])} `+T(fmt(.8*W[1]),'p'):''}`:''}</div>`)}
+    setEq(`<div>${d1>0?`x<sub>1</sub>w<sub>1</sub> = ${T('0.90','i')} × ${T(fmp(W[0]),'w')}${d1>=1?` ${EQ(.9*R(W[0]),.9*W[0])} `+T(fmt(.9*W[0]),'p'):''}`:'&nbsp;'}${d2>0?` &nbsp;&nbsp; x<sub>2</sub>w<sub>2</sub> = ${T('0.80','i')} × ${T(fmp(W[1]),'w')}${d2>=1?` ${EQ(.8*R(W[1]),.8*W[1])} `+T(fmt(.8*W[1]),'p'):''}`:''}</div>${d2>=1?'<div class="m" style="font-size:.75em">→ two weighted inputs, ready to be added</div>':''}`)}
   else if(k==2){const n=u<1.2?1:u<2.4?2:u<3.6?3:4;
     neuron({...base,bias:n>=3,z:n>=4,sig:null,out:0,dots:AMB(),amb:1});nS.setAttribute('fill','#8d8d93');
     caption('Mathematics','combines information.','The neuron multiplies, adds and produces a score.');
     const sym=['w<sub>1</sub>x<sub>1</sub>','w<sub>2</sub>x<sub>2</sub>','b'].map((s,i)=>NOW(s,i==n-1));
-    setEq(`<div class="m">z = ${sym.join(' + ')}</div>`+eqTerms(base,n))}
+    setEq(`<div class="m">z = ${sym.join(' + ')}</div>`+eqTerms(base,n)+(n>=4?'<div class="m" style="font-size:.75em">→ one score, sent to the sigmoid</div>':''))}
   else if(k==3){const kk=cl01((u-.3)/1.8),z=W[0]*CAT[0]+W[1]*CAT[1]+B;neuron({...base,sig:kk,out:0,dots:AMB(),amb:1});nS.setAttribute('fill','#f2c21a');
     caption('A score becomes','a prediction.','The sigmoid converts a score into a number between 0 and 1.');
-    setEq(eqTerms(base,5,u<2.3)+(u>=2.3?`<div>P(cat) = ${sig(z).toFixed(3)} = ${NOW(T((sig(z)*100).toFixed(1)+'%','c'),true)}</div>`:''))}
+    setEq(eqTerms(base,5,u<2.3)+(u>=2.3?`<div>P(cat) = ${sig(z).toFixed(3)} = ${NOW(T((sig(z)*100).toFixed(1)+'%','c'),true)} &nbsp;<span class="m" style="font-size:.75em">→ a probability, sent to the decision</span></div>`:''))}
   else if(k==4){const r=neuron({...base,dots:AMB(),amb:1});nS.setAttribute('fill','#f2c21a');
     caption('Mathematics','makes the decision.','CAT when the cat score is 50% or more · otherwise DOG');
-    setEq(`<div>P(cat) = ${T((r.p*100).toFixed(1)+'%','c')} ≥ 50% &nbsp;⇒&nbsp; ${NOW(T('CAT','c'),true)}</div><div class="m" style="font-size:.72em">Our model predicts CAT when the cat score reaches 50% or more. Otherwise, it predicts DOG.</div>`)}
+    setEq(`<div>P(cat) = ${T((r.p*100).toFixed(1)+'%','c')} ≥ 50% &nbsp;⇒&nbsp; ${NOW(T('CAT','c'),true)}</div><div class="m" style="font-size:.75em">rule: P(cat) ≥ 50% → CAT · P(cat) &lt; 50% → DOG</div>`)}
   else if(k==5){ // THE SIGNATURE EXPERIMENT
     const live=userX1!=null||!autoPlay,x1=userX1!=null?userX1:autoPlay?q3(x1At(u)):.9,x2=X2F;
     const r=neuron({...base,x:[x1,x2],y:null,dec:3,dots:AMB(),amb:1});nS.setAttribute('fill','#f2c21a');
     if(lastCat!=null&&r.cat!==lastCat)flipAt=performance.now();lastCat=r.cat;
     const flash=performance.now()-flipAt<2600;$('#sx1').value=x1;$('#ox1').textContent=x1.toFixed(3);
-    if(live){if(flash)caption('The decision','just changed.',`you crossed x₁ ≈ ${X1STAR.toFixed(3)} · there z = 0 and P(cat) = 50%`);
-      else if(userX1==null)caption('Can a single number','change the decision?','move the x₁ slider · x₂ is fixed at 0.50 · weights and bias never change');
-      else caption('Can you find the number','that changes the answer?',`x₁ = ${x1.toFixed(3)} → P(cat) = ${(r.p*100).toFixed(1)}% → ${r.cat?'CAT':'DOG'}`)}
-    else if(u<1.5)caption('Can a single number','change the decision?','only x₁ changes · x₂ fixed at 0.50 · same weights and bias');
-    else if(u<7){if(!r.cat&&u<6.8)caption('The decision','just changed.',`x₁ crossed ${X1STAR.toFixed(3)} · z = 0 · P(cat) = 50% · the decision boundary`);
-      else caption('Can a single number','change the decision?','only x₁ is falling · watch the score, the curve and the answer');}
-    else if(u<9.5)caption('One input changed. The weights stayed the same.','The decision changed.','x₁ went from 0.90 to 0.10 · w₁, w₂, b and x₂ never moved');
-    else caption('Can you find the number','that changes the answer?','move the x₁ slider below · everything else stays fixed');
-    $('#cap').classList.toggle('sm',!live&&u>=7&&u<9.5);
+    if(flash)fb('THE DECISION JUST CHANGED.',1);
+    else if(live)fb(userX1==null?'move the x₁ slider · x₂ = 0.50, weights and bias are fixed':`x₁ = ${x1.toFixed(3)} → P(cat) = ${(r.p*100).toFixed(1)}% → ${r.cat?'CAT':'DOG'}`);
+    else fb(u<7?'only x₁ changes · x₂ = 0.50, weights and bias are fixed':u<9.5?'one input changed · the weights stayed the same · the decision changed':'can you find the number that changes the answer?');
     const zs=R(W[0])*x1+R(W[1])*x2+R(B);
     let h=`<div>z = ${T(fmp(W[0]),'w')}×${NOW(T(x1.toFixed(3),'i'),true)} + ${T(fmp(W[1]),'w')}×${T(x2.toFixed(2),'i')} + ${T(fmp(B),'z')} ${EQ(zs,r.z)} ${T(fmt(r.z),'z')} &nbsp;⇒&nbsp; P(cat) = ${T((r.p*100).toFixed(1)+'%',r.cat?'c':'d')}${r.cat?' ⇒ CAT':` ⇒ P(dog) = ${T(((1-r.p)*100).toFixed(1)+'%','d')} ⇒ DOG`}</div>`;
     if(showMath){const sh=-(R(W[1])*X2F+R(B))/R(W[0]);h+=`<div class="m">boundary: z = 0 ⇔ x<sub>1</sub> = −(w<sub>2</sub>x<sub>2</sub> + b) / w<sub>1</sub> = −(${fmt(W[1])}×0.50 + (${fmt(B)})) / ${fmt(W[0])} ${EQ(sh,X1STAR,3)} <span class="y">${X1STAR.toFixed(3)}</span></div>`}
     else if(!live&&u>=3.2&&u<7)h+=`<div class="m">decision boundary: P(cat) = 50% when x<sub>1</sub> ≈ <span class="y">${X1STAR.toFixed(3)}</span></div>`;
     setEq(h)}
   else{ // scene 7: zoom out from one neuron to the separate, trained 2-3-1 network
-    $('#cap').classList.add('sm');
+    fb('a separate, larger trained network (2 → 3 → 1) · the same operations: multiply, add, σ');
     const e=ease(Math.min(1,u/1.5));sv.style.opacity=1-e;sv.style.transform=`scale(${1-.6*e})`;
     netSvg.style.opacity=e;netSvg.style.transform=`scale(${2.4-1.4*e})`;
     if(!net7){net7=true;E.forEach(q=>{q.dot.setAttribute('opacity',0);q.num.setAttribute('opacity',0);q.back.setAttribute('opacity',0)})}
     const pt=u<1.5?-.01:Math.min(TEND-.01,(u-1.5)*2.8);predRender(EX[0],pt);
     if(pt>=TEND-.02){const a=performance.now()/1000;E.forEach(q=>{const ph=(a*.6+(q.L==2?.7:0))%1.7;const d=moveDot(q,ph,1.1,true);q.dot.setAttribute('opacity',d.on?.75:0)})}
-    if(u<2.4)caption('From one neuron','to a network.','a separate trained 2 → 3 → 1 model · same operations: multiply, add, σ');
-    else if(u<4.7)caption('Many neurons repeat','the same mathematical operations.','every circle multiplies, adds a bias and applies the sigmoid');
-    else if(u<7)caption('During training, AI adjusts','its weights to reduce errors.',`this network was trained on ${DS.tr.length} animals · ${testRight} of ${DS.te.length} unseen animals correct`);
-    else{caption('Artificial intelligence is not magic.','It is mathematics in action.','');setEq('<div>INPUT &nbsp;→&nbsp; <span class="y">MATHEMATICS</span> &nbsp;→&nbsp; OUTPUT</div>')}}
-  if(k<5)$('#cap').classList.remove('sm')}
+  }
+}
 
 /* ---------- presenter controls ---------- */
 const $$=s=>[...document.querySelectorAll(s)];
@@ -444,7 +457,8 @@ $('#scenes').innerHTML=SC.map((s,i)=>`<span role="button" tabindex="0" data-sc="
 const sceneOf=t=>Math.max(0,SC.findIndex((s,i)=>t<s.t0+s.t||i==SC.length-1));
 sv.style.transformOrigin='51.7% 50%';netSvg.style.transformOrigin='70.8% 55.9%';
 /* short laptop screens: give the caption more headroom above the diagrams */
-const fitVB=()=>{const v=innerWidth>860&&innerHeight<860?'0 -110 1200 870':'0 -20 1200 760';[sv,netSvg].forEach(e=>e.setAttribute('viewBox',v))};fitVB();addEventListener('resize',fitVB);
+const fitVB=()=>{sv.setAttribute('viewBox','0 100 1200 655');netSvg.setAttribute('viewBox','0 20 1200 720')};  // the headline now sits above the diagrams
+fitVB();
 /* steps: 0 = opening title · 1–7 = the seven scenes · 8 = closing message.
    Manual mode (default): a cur animates once, then holds until the presenter moves on. */
 const LAST=8,NET_END=7;   // scene 7 = 7 s network, then the closing message
@@ -462,7 +476,7 @@ function setAuto(on){if(on===autoPlay)return;
 function syncUI(){$('#next').textContent=!autoPlay&&cur>=LAST?'↺ RESTART':'NEXT →';$('#prev').disabled=!autoPlay&&cur==0}
 function frame(now){const dt=last==null?0:Math.min(.1,(now-last)/1000);last=now;
   if(autoPlay){sT+=dt;if(sT>=STORY_LEN){sT=0;net7=false;lastCat=null}const[s]=stepFromT(sT);if(s!==cur){cur=s;syncUI()}}
-  else{lt+=dt;sT=mapT(cur,lt)}
+  else{lt+=dt*.8;sT=mapT(cur,lt)}   // presenter mode: 25 % slower
   storyRender(sT);requestAnimationFrame(frame)}
 const tap=(el,f)=>el.addEventListener('click',()=>{f();el.blur()});
 tap($('#next'),()=>{if(autoPlay)setAuto(false);next()});
