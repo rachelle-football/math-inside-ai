@@ -45,6 +45,14 @@ svg#story{z-index:1;pointer-events:none}
 .fb{position:absolute;z-index:3;left:clamp(8px,2vw,40px);top:0;pointer-events:none;max-width:44%}
 .fb span{display:inline-block;font:500 clamp(12px,1vw,16px)/1.4 var(--sans);letter-spacing:.01em;padding:8px 14px;border-radius:14px;border:1px solid #4a4a52;color:#f2f0ea;background:rgba(0,0,0,.85)}
 .tests{display:inline-flex;gap:8px}.btn.tb{color:var(--yel);border-color:rgba(242,194,26,.55)}
+.s1{display:none;position:absolute;inset:0;z-index:3;grid-template-columns:auto auto minmax(0,1.15fr) auto minmax(0,1fr);align-items:center;gap:0 clamp(8px,1.3vw,26px);padding:2px 2.5%;font:400 clamp(13px,2.05vh,23px)/1.35 var(--sans);color:#f2f0ea;pointer-events:none}
+.s1 .c1{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}.s1 .pic{position:relative;height:84%;aspect-ratio:1}.s1 .pic img,.s1 .pic svg{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.s1 .pc{font:500 .78em var(--sans);color:#b9b9c0;margin-top:.3em}.s1 .ar{font:400 clamp(26px,5vh,56px) var(--cap);color:var(--yel)}
+.s1 .h{font:400 clamp(18px,3.3vh,40px)/1.05 var(--cap);text-transform:uppercase;color:#fff;margin-bottom:.35em}.s1 .h b{color:var(--yel);font-weight:400}
+.s1 table{border-collapse:collapse;font:500 clamp(12px,2.05vh,24px)/1.22 var(--num);color:#fff}.s1 td{text-align:right;padding:0 .5em 0 0}
+.s1 .sq{font-size:.74em;color:#b9b9c0;margin:.15em 0 .3em}.s1 .mx{font:italic 400 1.5em/1.2 var(--math);color:#fff}.s1 .mx b{color:var(--yel);font-weight:400}
+.s1 p{margin:.25em 0}.s1 p b{color:var(--yel)}.s1 .who{display:flex;align-items:center;gap:.6em;margin-top:.45em;font-size:.76em;color:#c9c9cf;line-height:1.3}.s1 .who b{color:#fff}.s1 .who img{width:3.6em;height:3.6em;border-radius:50%;border:2px solid var(--yel);object-fit:cover;flex:none}
+.s1 .xv{margin:.35em 0;font-weight:600;color:#fff}.s1 .x{font:italic 400 1.55em var(--math);color:var(--in);margin-right:.2em;white-space:nowrap}.s1 .as{color:var(--yel);font-size:.8em;font-weight:500;margin-top:.3em}
 .mpanel{display:none;position:absolute;z-index:5;inset:0;overflow:hidden;padding:clamp(6px,1.2vh,16px) 4%;font:400 clamp(15px,2.35vh,27px)/1.35 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center;opacity:0;flex-direction:column;align-items:center;justify-content:center}
 .mpanel .pt{font:600 clamp(11px,1.5vh,15px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--yel);margin-bottom:.5em}
 .mpanel .pl{margin:.28em 0}.mpanel .mx{font:italic 400 1.12em var(--math);color:#fff}
@@ -131,7 +139,13 @@ svg#story{z-index:1;pointer-events:none}
 
 <section class="stage">
   <div class="cap" id="cap"><div class="lab"></div><div class="hd"></div><div class="s"></div></div>
-  <div class="svgbox"><div class="fb" id="fb"></div><div class="mpanel" id="mpanel"></div><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
+  <div class="svgbox"><div class="fb" id="fb"></div><div class="s1" id="s1" aria-label="Scene 1: the picture, its numbers and the two inputs">
+   <div class="c1"><div class="pic"><img id="s1img" alt="The cat as 32 × 32 grey pixels"><svg viewBox="0 0 504 504" aria-hidden="true"><rect x="204.75" y="189" width="94.5" height="94.5" fill="none" stroke="#f2c21a" stroke-width="5"/><g fill="none" stroke="#7fd88a" stroke-width="5" stroke-dasharray="12 7"><rect x="92" y="103" width="116" height="124" rx="16"/><rect x="298" y="103" width="116" height="124" rx="16"/><ellipse cx="258" cy="347" rx="74" ry="54"/></g><g style="font:italic 600 44px 'STIX Two Text',Georgia,serif;fill:#7fd88a;paint-order:stroke;stroke:#000;stroke-width:8px;text-anchor:middle"><text x="150" y="92">x₁</text><text x="356" y="92">x₁</text><text x="258" y="452">x₂</text></g></svg></div><div class="pc">32 × 32 grey pixels</div></div>
+   <div class="ar">→</div>
+   <div class="c2"><div class="h">A computer does not see a cat.<br>It sees <b>numbers.</b></div><table id="s1m"></table><div class="sq">yellow square = these 36 numbers</div><div class="mx">32 × 32 = <b>1,024</b> pixels</div><p>Each pixel becomes one number from 0 (black) to 255 (white): a <b>matrix</b> of numbers.</p><div class="who"><img src="img/p-cayley.webp" alt="Portrait of Arthur Cayley"><div><b>Arthur Cayley · 1858</b><br>Wrote the first theory of matrix algebra, building on Sylvester and others.</div></div></div>
+   <div class="ar">→</div>
+   <div class="c3"><p>For this demonstration, we use two example scores between 0 and 1:</p><div class="xv"><span class="x">x<sub>1</sub> = 0.90</span> — How pointed are the ears?</div><div class="xv"><span class="x">x<sub>2</sub> = 0.80</span> — How short is the muzzle?</div><p>The neuron uses these two numbers to calculate the probability that the animal is a cat.</p><div class="as">These values are assumed for demonstration purposes.</div></div>
+  </div><div class="mpanel" id="mpanel"></div><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
   <div class="outro" id="outro"><div class="seq"><div>A <b>picture</b> became <b>numbers</b>.</div><div><b>Numbers</b> became a <b>score</b>.</div><div>A <b>score</b> became a <b>probability</b>.</div><div>A <b>probability</b> became a <b>decision</b>.</div></div><div class="concl"><div>A <b>tiny change</b> in the input can reverse a prediction when it crosses a <b>mathematical boundary</b>.</div></div><div class="concl c2"><div>We didn’t need to ask the AI when its decision would change.<br><b>We solved an equation and found out.</b></div></div><div class="fin"><div class="i1">AI gets the credit.</div><div class="i2">Math does the work.</div><div class="i3">Artificial intelligence is not magic. It is mathematics in action.</div></div></div>
   <div class="intro" id="intro" aria-live="polite"><div class="i1">AI gets the credit.</div><div class="i2">Math does the work.</div><div class="iq">Can we <b>predict</b> an AI’s decision <b>before</b> it calculates it?</div><div class="i3">How mathematical equations turn inputs into intelligent decisions.</div></div>
   <div id="exp" class="exp"><span class="sl">x₁ pointed ears <input type="range" id="sx1" min="0" max="1" step="0.001" aria-label="x1 pointed ears"><output id="ox1"></output></span><span class="tests" id="tests"><button class="btn sm tb" data-t="lo"></button><button class="btn sm tb" data-t="hi"></button></span><span class="fix">x₂ = 0.50 · fixed</span><button class="btn sm" id="showmath" aria-pressed="false">Show the mathematics</button></div>
@@ -307,7 +321,7 @@ const ONE=(()=>{let w=[0,0],b=0;const D=DS.tr;for(let e=0;e<TRAIN.epochs;e++){le
 const oneAcc=DS.te.filter(s=>(sig(ONE.w[0]*s.x[0]+ONE.w[1]*s.x[1]+ONE.b)>=.5)==(s.y==1)).length;
 const CAT=[.9,.8],DOG=[.2,.25];
 const OPEN=4,NET_END_T=7,XS=7;   // XS: scene 1 switches from the pixel matrix to x₁, x₂  // cinematic opening title
-const SC=[{n:'Numbers',t:8.5},{n:'Weights',t:5},{n:'Combine',t:5},{n:'Sigmoid',t:5},{n:'Decision',t:4},{n:'Experiment',t:12},{n:'Network',t:22.5}];  // scene 7 = 7 s network + 15.5 s closing story
+const SC=[{n:'Numbers',t:5},{n:'Weights',t:5},{n:'Combine',t:5},{n:'Sigmoid',t:5},{n:'Decision',t:4},{n:'Experiment',t:12},{n:'Network',t:22.5}];  // scene 7 = 7 s network + 15.5 s closing story
 let acc0=OPEN;SC.forEach(s=>{s.t0=acc0;acc0+=s.t});const STORY_LEN=acc0;
 
 const sv=document.getElementById('story');
@@ -345,7 +359,9 @@ S('text',{x:690,y:552,style:'font:500 19px Inter,system-ui,sans-serif;fill:#f2c2
 (()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,32,32);const d=x.getImageData(0,0,32,32).data;
   for(let i=0;i<1024;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2],g=Math.round(.299*R+.587*G+.114*B);
     pxR.push({e:S('rect',{x:PX.x+(i%32)*PS,y:PX.y+(i/32|0)*PS,width:PS+.1,height:PS+.1,fill:`rgb(${R},${G},${B})`},gPix),c:`rgb(${R},${G},${B})`,g:`rgb(${g},${g},${g})`,v:g})}
-  for(let r=0;r<6;r++)for(let c2=0;c2<6;c2++)matT[r*6+c2].textContent=pxR[(12+r)*32+13+c2].v};im.src='img/cat-hd.webp'})();
+  for(let r=0;r<6;r++)for(let c2=0;c2<6;c2++)matT[r*6+c2].textContent=pxR[(12+r)*32+13+c2].v;
+  {const g=x.getImageData(0,0,32,32);for(let i=0;i<1024;i++){const v=pxR[i].v;g.data[i*4]=g.data[i*4+1]=g.data[i*4+2]=v}x.putImageData(g,0,0);const b=document.createElement('canvas');b.width=b.height=448;const bx=b.getContext('2d');bx.imageSmoothingEnabled=false;bx.drawImage(c,0,0,448,448);$('#s1img').src=b.toDataURL('image/png');
+   $('#s1m').innerHTML=[0,1,2,3,4,5].map(r=>'<tr>'+[0,1,2,3,4,5].map(c2=>`<td>${pxR[(12+r)*32+13+c2].v}</td>`).join('')+'</tr>').join('')}};im.src='img/cat-hd.webp'})();   // scene 1 (static): grey pixel picture + the yellow square's numbers
 const PXL=[];(()=>{const im=new Image();im.onload=()=>{[96,64,48].forEach(n=>{const a=document.createElement('canvas');a.width=a.height=n;const ax=a.getContext('2d');ax.imageSmoothingQuality='high';ax.drawImage(im,0,0,n,n);const b=document.createElement('canvas');b.width=b.height=448;const bx=b.getContext('2d');bx.imageSmoothingEnabled=false;bx.drawImage(a,0,0,448,448);PXL.push(b.toDataURL('image/png'))})};im.src='img/cat-hd.webp'})();
 let pixMode='';const setPix=m=>{if(m===pixMode||!pxR.length)return;pixMode=m;pxR.forEach(p=>p.e.setAttribute('fill',m=='gray'?p.g:p.c))};
 
@@ -463,7 +479,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));
   $('#outro').style.opacity=fin?1:0;if(fin){const v=u-NET_END_T,out=1-cl01((v-4.6)/.5);$$('#outro .seq div').forEach((d,i)=>{const a=cl01((v-.3-.9*i)/.5);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*14}px)`});$('#outro .concl').style.opacity=cl01((v-5)/.6)*(1-cl01((v-8.4)/.5));$('#outro .c2').style.opacity=cl01((v-8.9)/.6)*(1-cl01((v-12.4)/.5));$('#outro .fin').style.opacity=cl01((v-12.9)/.6)}head(fin?-1:k);if(k!=5)fb('');if(fin){$('.svgbox').style.opacity=1-cl01((u-NET_END_T)/.4);setEq('&nbsp;');$('#exp').style.display='none';return}
   if(k!=5)lastCat=null;
-  vis(g1,k==0?1:0);vis(g2,k>=1&&k<=5?1:0);
+  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'grid':'none';   // scene 1 = one static screen (HTML)
   const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k!=2){biasT.setAttribute('fill','#9fb2ff');biasT.style.fontSize='27px'}
   if(k!=5){panel('');viewAt=null;viewKind=''}
@@ -474,14 +490,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   vis(bnd,k==5);
   const W=ONE.w,B=ONE.b,base={x:CAT,w:W,b:B,y:1,inp:1,dots:[0,0],prod:[1,1],bias:1,z:1,sig:1,out:1};
   if(k==0){
-    const st=u<1?-1:u<1.6?Math.min(2,Math.floor((u-1)/.2)):3,hr=st<0?'img/cat-hd.webp':st<3?(PXL[st]||'img/cat-hd.webp'):null;
-    if(hr&&photo.getAttribute('href')!==hr)photo.setAttribute('href',hr);
-    if(u>=XS&&photo.getAttribute('href')!=='img/cat-hd.webp')photo.setAttribute('href','img/cat-hd.webp');   // clear photo again for the x₁ / x₂ markers
-    vis(photo,u<1.6||u>=XS?1:0);vis(gPix,u>=1.6&&u<XS?1:0);vis(gMk,u>=XS?1:0);setPix(u<2?'rgb':'gray');vis(hl,u>=2&&u<XS?1:0);vis(gMat,u>=2&&u<XS?1:0);vis(gX,u>=XS?1:0);
-    if(u<1){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>a high-resolution photo <span class="m">(illustration only, not part of the dataset)</span></div>')}
-    else if(u<2){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>32 × 32 = <span class="y">1,024</span> pixels</div>')}
-    else if(u<XS){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>each colour pixel = 3 numbers (red, green, blue) · here shown as one grey value from 0 to 255</div>')}
-    else{setEq(`<div>x<sub>1</sub> = ${T('0.90','i')} &nbsp; x<sub>2</sub> = ${T('0.80','i')} &nbsp;<span class="note">→ the inputs</span></div>`)}
+    setEq(`<div>x<sub>1</sub> = ${T('0.90','i')} &nbsp; x<sub>2</sub> = ${T('0.80','i')} &nbsp;<span class="note">→ the inputs</span></div>`)
   }
   else if(k==1){const d1=cl01((u-.6)/1.6),d2=cl01((u-2.3)/1.6),hold=d2>=1;
     neuron({...base,inp:u/.5,dots:hold?AMB():[d1,d2],amb:hold,prod:[d1>=1,d2>=1],bias:0,z:0,sig:null,out:0});nS.setAttribute('fill','#8d8d93');
