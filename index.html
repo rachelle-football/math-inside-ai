@@ -313,7 +313,7 @@ let acc0=OPEN;SC.forEach(s=>{s.t0=acc0;acc0+=s.t});const STORY_LEN=acc0;
 const sv=document.getElementById('story');
 sv.innerHTML=`<defs><filter id="sglow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="slg" filterUnits="userSpaceOnUse" x="-50" y="-50" width="1300" height="860"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<clipPath id="thumbClip"><rect x="955" y="118" width="170" height="170" rx="12"/></clipPath></defs>`;
+<clipPath id="cayClip"><circle cx="724" cy="670" r="34"/></clipPath><clipPath id="thumbClip"><rect x="955" y="118" width="170" height="170" rx="12"/></clipPath></defs>`;
 const S=(tag,a={},p=sv,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
 const vis=(e,on)=>e.setAttribute('opacity',on===true?1:on===false?0:on);
 
@@ -323,11 +323,15 @@ const PX={x:130,y:115,s:504};
 const photo=S('image',{href:'img/cat-hd.webp',x:PX.x,y:PX.y,width:PX.s,height:PX.s,preserveAspectRatio:'none',style:'image-rendering:auto'},g1);
 const gPix=S('g',{opacity:0},g1),pxR=[];const gMat=S('g',{opacity:0},g1),matT=[];
 const PS=PX.s/32;const hl=S('rect',{x:PX.x+13*PS,y:PX.y+12*PS,width:6*PS,height:6*PS,fill:'none',stroke:'#f2c21a','stroke-width':3,opacity:0},g1);
-for(let r=0;r<6;r++)for(let c=0;c<6;c++)matT.push(S('text',{x:800+c*66,y:215+r*48,class:'nval','font-size':27,'text-anchor':'end',style:'font:500 27px JetBrains Mono,monospace'},gMat,''));
-S('text',{x:690,y:165,class:'ncap',style:'text-anchor:start;font-size:18px'},gMat,'yellow square = these numbers');
-{const t=S('text',{x:690,y:540,style:'font:italic 400 42px STIX Two Text,Georgia,serif;fill:#fff'},gMat,'32 × 32 = ');S('tspan',{fill:'#f2c21a'},t,'1,024');S('tspan',{},t,' pixels');
- S('text',{x:690,y:582,style:'font:400 24px Inter,system-ui,sans-serif;fill:#f2f0ea'},gMat,'Each pixel becomes one number from');
- const u=S('text',{x:690,y:614,style:'font:400 24px Inter,system-ui,sans-serif;fill:#f2f0ea'},gMat,'0 (black) to 255 (white): a ');S('tspan',{fill:'#f2c21a','font-weight':700},u,'matrix');S('tspan',{},u,' of numbers.')}
+for(let r=0;r<6;r++)for(let c=0;c<6;c++)matT.push(S('text',{x:790+c*64,y:262+r*40,class:'nval','font-size':26,'text-anchor':'end',style:'font:500 26px JetBrains Mono,monospace'},gMat,''));
+{S('text',{x:684,y:150,style:'font:400 38px Anton,Impact,sans-serif;fill:#fff'},gMat,'A COMPUTER DOES NOT SEE A CAT.');const h=S('text',{x:684,y:196,style:'font:400 38px Anton,Impact,sans-serif;fill:#fff'},gMat,'IT SEES ');S('tspan',{fill:'#f2c21a'},h,'NUMBERS.');
+ S('text',{x:690,y:496,style:'font:500 16px Inter,system-ui,sans-serif;fill:#b9b9c0'},gMat,'yellow square = these 36 numbers');
+ const t=S('text',{x:690,y:546,style:'font:italic 400 40px STIX Two Text,Georgia,serif;fill:#fff'},gMat,'32 × 32 = ');S('tspan',{fill:'#f2c21a'},t,'1,024');S('tspan',{},t,' pixels');
+ S('text',{x:690,y:584,style:'font:400 22px Inter,system-ui,sans-serif;fill:#f2f0ea'},gMat,'Each pixel becomes one number from');
+ const u=S('text',{x:690,y:613,style:'font:400 22px Inter,system-ui,sans-serif;fill:#f2f0ea'},gMat,'0 (black) to 255 (white): a ');S('tspan',{fill:'#f2c21a','font-weight':700},u,'matrix');S('tspan',{},u,' of numbers.');
+ S('image',{href:'img/p-cayley.webp',x:690,y:636,width:68,height:68,'clip-path':'url(#cayClip)',preserveAspectRatio:'xMidYMid slice'},gMat);S('circle',{cx:724,cy:670,r:34,fill:'none',stroke:'#f2c21a','stroke-width':2.5},gMat);
+ S('text',{x:772,y:661,style:'font:700 19px Inter,system-ui,sans-serif;fill:#fff'},gMat,'Arthur Cayley · 1858');
+ S('text',{x:772,y:685,style:'font:400 16px Inter,system-ui,sans-serif;fill:#c9c9cf'},gMat,'Wrote the first theory of matrix algebra,');S('text',{x:772,y:705,style:'font:400 16px Inter,system-ui,sans-serif;fill:#c9c9cf'},gMat,'building on Sylvester and others.')}
 const gX=S('g',{opacity:0},g1);
 const gMk=S('g',{opacity:0},g1),MK='fill:none;stroke:#7fd88a;stroke-width:4;stroke-dasharray:10 6',ML='font:italic 600 38px STIX Two Text,Georgia,serif;fill:#7fd88a;paint-order:stroke;stroke:#000;stroke-width:7px;text-anchor:middle';
 S('rect',{x:222,y:218,width:116,height:124,rx:16,style:MK},gMk);S('rect',{x:428,y:218,width:116,height:124,rx:16,style:MK},gMk);
@@ -470,12 +474,12 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   vis(bnd,k==5);
   const W=ONE.w,B=ONE.b,base={x:CAT,w:W,b:B,y:1,inp:1,dots:[0,0],prod:[1,1],bias:1,z:1,sig:1,out:1};
   if(k==0){
-    const st=u<1.4?-1:u<2.2?Math.min(2,Math.floor((u-1.4)/.27)):3,hr=st<0?'img/cat-hd.webp':st<3?(PXL[st]||'img/cat-hd.webp'):null;
+    const st=u<1?-1:u<1.6?Math.min(2,Math.floor((u-1)/.2)):3,hr=st<0?'img/cat-hd.webp':st<3?(PXL[st]||'img/cat-hd.webp'):null;
     if(hr&&photo.getAttribute('href')!==hr)photo.setAttribute('href',hr);
     if(u>=XS&&photo.getAttribute('href')!=='img/cat-hd.webp')photo.setAttribute('href','img/cat-hd.webp');   // clear photo again for the x₁ / x₂ markers
-    vis(photo,u<2.2||u>=XS?1:0);vis(gPix,u>=2.2&&u<XS?1:0);vis(gMk,u>=XS?1:0);setPix(u<2.8?'rgb':'gray');vis(hl,u>=2.8&&u<XS?1:0);vis(gMat,u>=2.8&&u<XS?1:0);vis(gX,u>=XS?1:0);
-    if(u<1.4){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>a high-resolution photo <span class="m">(illustration only, not part of the dataset)</span></div>')}
-    else if(u<2.8){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>32 × 32 = <span class="y">1,024</span> pixels</div>')}
+    vis(photo,u<1.6||u>=XS?1:0);vis(gPix,u>=1.6&&u<XS?1:0);vis(gMk,u>=XS?1:0);setPix(u<2?'rgb':'gray');vis(hl,u>=2&&u<XS?1:0);vis(gMat,u>=2&&u<XS?1:0);vis(gX,u>=XS?1:0);
+    if(u<1){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>a high-resolution photo <span class="m">(illustration only, not part of the dataset)</span></div>')}
+    else if(u<2){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>32 × 32 = <span class="y">1,024</span> pixels</div>')}
     else if(u<XS){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>each colour pixel = 3 numbers (red, green, blue) · here shown as one grey value from 0 to 255</div>')}
     else{setEq(`<div>x<sub>1</sub> = ${T('0.90','i')} &nbsp; x<sub>2</sub> = ${T('0.80','i')} &nbsp;<span class="note">→ the inputs</span></div>`)}
   }
