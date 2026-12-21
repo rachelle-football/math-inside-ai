@@ -47,11 +47,11 @@ svg#story{z-index:1;pointer-events:none}
 .tests{display:inline-flex;gap:8px}.btn.tb{color:var(--yel);border-color:rgba(242,194,26,.55)}
 .s1{display:none;position:absolute;inset:0;z-index:3;container-type:size;flex-direction:column;align-items:center;justify-content:center;padding:2px 3%;font:400 clamp(13px,2.05vh,23px)/1.3 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center}
 .s1 .cards{display:flex;justify-content:center;gap:clamp(18px,4vw,80px)}.s1 .card{margin:0;display:flex;flex-direction:column;align-items:center}
-.s1 .card img{display:block;height:clamp(100px,min(31vh,calc(100cqh - 11em)),440px);width:auto;aspect-ratio:3/2;border-radius:14px;border:1.5px solid #2a2a30}
+.s1 .card img{display:block;height:clamp(100px,min(31vh,calc(100cqh - 12.4em)),440px);width:auto;aspect-ratio:3/2;border-radius:14px}
 .s1 figcaption{display:flex;flex-direction:column;align-items:center;margin-top:.45em}.s1 .ft{font:700 .85em var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}
-.s1 .x{font:italic 400 1.75em/1.15 var(--math);color:var(--in)}.s1 .sc{font-size:.78em;color:#c9c9cf}
+.s1 .x{font:italic 400 2.2em/1.12 var(--math);color:var(--in)}.s1 .sc{font-size:.95em;color:#e8e6e0}
 .s1 .tw{font:400 clamp(20px,3.4vh,42px)/1.1 var(--cap);text-transform:uppercase;color:#fff;margin-top:.7em}.s1 .tw b{color:var(--yel);font-weight:400}.s1 .il{font-size:.78em;color:#b9b9c0;margin-top:.35em}
-.cap .hd .pre{display:block;font-size:.5em;letter-spacing:.06em;color:#d9d7d0;margin-bottom:.1em}
+.cap .hd .pre{display:block;font-size:.7em;letter-spacing:.05em;color:#f2f0ea;margin-bottom:.05em}
 .mpanel{display:none;position:absolute;z-index:5;inset:0;overflow:hidden;padding:clamp(6px,1.2vh,16px) 4%;font:400 clamp(15px,2.35vh,27px)/1.35 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center;opacity:0;flex-direction:column;align-items:center;justify-content:center}
 .mpanel .pt{font:600 clamp(11px,1.5vh,15px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--yel);margin-bottom:.5em}
 .mpanel .pl{margin:.28em 0}.mpanel .mx{font:italic 400 1.12em var(--math);color:#fff}
@@ -239,7 +239,7 @@ const W=(net,e)=>e.L==1?net.W1[e.j][e.i]:net.W2[e.i];
 let capKey='';
 function caption(){}   // scene statements are static (see HEADS)
 const HEADS=[
- ['Scene 1 · Inputs','Numerical representation','<span class="pre">Cat or dog?</span>You see <b>features</b>. AI sees <b>numbers</b>.','For our simplified model, we describe an animal using two numerical inputs.'],
+ ['Scene 1 · Inputs','Numerical representation','<span class="pre">Cat or dog?</span>You see <b>features</b>. AI sees <b>numbers</b>.','We give each feature a score between 0 and 1. These scores become the inputs of our artificial neuron.'],
  ['Scene 2 · Weights','Multiplication','Each input is <b>multiplied</b> by a <b>weight</b>.','The weight determines how strongly each input influences the decision.'],
  ['Scene 3 · Combine','Algebra &amp; addition','<b>Multiply</b>. <b>Add</b>. Produce a <b>score</b>.','The neuron adds the weighted inputs and a bias to calculate one score.'],
  ['Scene 4 · Sigmoid','Functions &amp; probability','An equation turns the <b>score</b> into a <b>probability</b>.','The sigmoid function converts the score into a number between 0% and 100%.'],
@@ -476,7 +476,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));
   $('#outro').style.opacity=fin?1:0;if(fin){const v=u-NET_END_T,out=1-cl01((v-4.6)/.5);$$('#outro .seq div').forEach((d,i)=>{const a=cl01((v-.3-.9*i)/.5);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*14}px)`});$('#outro .concl').style.opacity=cl01((v-5)/.6)*(1-cl01((v-8.4)/.5));$('#outro .c2').style.opacity=cl01((v-8.9)/.6)*(1-cl01((v-12.4)/.5));$('#outro .fin').style.opacity=cl01((v-12.9)/.6)}head(fin?-1:k);if(k!=5)fb('');if(fin){$('.svgbox').style.opacity=1-cl01((u-NET_END_T)/.4);setEq('&nbsp;');$('#exp').style.display='none';return}
   if(k!=5)lastCat=null;
-  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';   // scene 1 = one static screen (HTML)
+  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
   const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k!=2){biasT.setAttribute('fill','#9fb2ff');biasT.style.fontSize='27px'}
   if(k!=5){panel('');viewAt=null;viewKind=''}
