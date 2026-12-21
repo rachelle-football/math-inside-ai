@@ -39,7 +39,7 @@ svg#story{z-index:1;pointer-events:none}
 .cap{position:relative;z-index:2;pointer-events:none;text-align:center;padding:2px 12px 0;flex:none}
 .cap .lab{font:600 clamp(11px,1.25vh,15px) var(--sans);letter-spacing:.24em;color:#a9a9b0;text-transform:uppercase;text-align:left;padding-left:clamp(4px,1.5vw,30px)}
 .cap .hd{font:400 clamp(34px,min(7.4vh,5.6vw),86px)/1 var(--cap);text-transform:uppercase;letter-spacing:.01em;color:#fff;margin-top:0}
-.cap .md{font:500 clamp(16px,2.95vh,34px)/1.25 var(--sans);color:#fff;margin-top:.25em}
+.cap .md:empty{display:none}.cap .md{font:500 clamp(16px,2.95vh,34px)/1.25 var(--sans);color:#fff;margin-top:.25em}
 .cap .lab .mt{color:var(--yel);letter-spacing:.14em}
 .cap .hd b{color:var(--yel);font-weight:400}
 .cap .s{font:400 clamp(13px,2vh,23px)/1.35 var(--sans);color:#d9d7d0;margin:.3em auto 0;max-width:62em}
@@ -47,8 +47,9 @@ svg#story{z-index:1;pointer-events:none}
 .fb span{display:inline-block;font:500 clamp(12px,1vw,16px)/1.4 var(--sans);letter-spacing:.01em;padding:8px 14px;border-radius:14px;border:1px solid #4a4a52;color:#f2f0ea;background:rgba(0,0,0,.85)}
 .tests{display:inline-flex;gap:8px}.btn.tb{color:var(--yel);border-color:rgba(242,194,26,.55)}
 .s1{display:none;position:absolute;inset:0;z-index:3;container-type:size;flex-direction:column;align-items:center;justify-content:center;padding:2px 3%;font:400 clamp(13px,2.05vh,23px)/1.3 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center}
+.s1 .row{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3.5vw,70px);width:100%}.s1 .lt{flex:0 1 25em;text-align:left;max-width:30%}.s1 .lth{font:400 clamp(22px,min(4.2vh,3vw),48px)/1.05 var(--cap);text-transform:uppercase;color:#fff;margin-bottom:.45em}.s1 .lth b{color:var(--yel);font-weight:400}.s1 .lt p{margin:.5em 0 0;font-size:.95em;line-height:1.45;color:#d9d7d0}.s1 .lt p.l1{color:#fff;font-weight:600}
 .s1 .cards{display:flex;justify-content:center;gap:clamp(18px,4vw,80px)}.s1 .card{margin:0;display:flex;flex-direction:column;align-items:center}
-.s1 .card img{display:block;height:clamp(100px,min(31vh,calc(100cqh - 12.4em)),440px);width:auto;aspect-ratio:3/2;border-radius:14px}
+.s1 .card img{display:block;height:clamp(100px,min(31vh,calc(100cqh - 12.4em),16.5cqw),440px);width:auto;aspect-ratio:3/2;border-radius:14px}
 .s1 .card img.fade{border-radius:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 88%,transparent 100%),linear-gradient(to left,transparent 0,#000 24%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 88%,transparent 100%),linear-gradient(to left,transparent 0,#000 24%,#000 90%,transparent 100%);mask-composite:intersect}   /* soft fade to black on all edges, strongest on the cut top and right */
 .s1 figcaption{display:flex;flex-direction:column;align-items:center;margin-top:.45em}.s1 .ft{font:700 .85em var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}
 .s1 .x{font:italic 400 2.2em/1.12 var(--math);color:var(--in)}.s1 .sc{font-size:.95em;color:#e8e6e0;display:flex;align-items:center;gap:.55em;margin-top:.15em}.s1 .tr{position:relative;display:inline-block;width:6.5em;height:2px;background:#8d8d93}.s1 .dt{position:absolute;top:50%;width:.7em;height:.7em;border-radius:50%;background:var(--in);transform:translate(-50%,-50%)}
@@ -140,8 +141,9 @@ svg#story{z-index:1;pointer-events:none}
 <section class="stage">
   <div class="cap" id="cap"><div class="lab"></div><div class="hd"></div><div class="md"></div><div class="s"></div></div>
   <div class="svgbox"><div class="fb" id="fb"></div><div class="s1" id="s1" aria-label="Scene 1: two features become two numbers">
+   <div class="row"><div class="lt"><div class="lth">You see <b>features</b>.<br>AI sees <b>numbers</b>.</div><p class="l1">From the first pixel to the final prediction, mathematics is at work.</p><p>Every image is made of pixels. Their colours are represented by numbers. Machine learning uses mathematical equations to learn patterns and make predictions.</p><p>In our simplified model, we represent two features using scores between 0 and 1.</p></div>
    <div class="cards"><figure class="card"><img src="img/ear-hd.webp" alt="Close-up of a cat's pointed ear" width="900" height="600"><figcaption><span class="ft">Pointed ears</span><span class="x">x<sub>1</sub> = 0.90</span><span class="sc">0 Rounded <span class="tr"><span class="dt" style="left:90%"></span></span> 1 Pointed</span></figcaption></figure>
-   <figure class="card"><img class="fade" src="img/muzzle-hd.webp" alt="Close-up of a cat's short muzzle" width="900" height="600"><figcaption><span class="ft">Short muzzle</span><span class="x">x<sub>2</sub> = 0.80</span><span class="sc">0 Long <span class="tr"><span class="dt" style="left:80%"></span></span> 1 Short</span></figcaption></figure></div>
+   <figure class="card"><img class="fade" src="img/muzzle-hd.webp" alt="Close-up of a cat's short muzzle" width="900" height="600"><figcaption><span class="ft">Short muzzle</span><span class="x">x<sub>2</sub> = 0.80</span><span class="sc">0 Long <span class="tr"><span class="dt" style="left:80%"></span></span> 1 Short</span></figcaption></figure></div></div>
    <div class="tw">Two features. Two numbers. <b>One prediction.</b></div>
    <div class="il">These are illustrative scores chosen for this demonstration.</div>
   </div><div class="mpanel" id="mpanel"></div><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
@@ -240,7 +242,7 @@ const W=(net,e)=>e.L==1?net.W1[e.j][e.i]:net.W2[e.i];
 let capKey='';
 function caption(){}   // scene statements are static (see HEADS)
 const HEADS=[   // [small label, hero title, medium line, explanation]
- ['01 — Inputs','Cat or <b>dog?</b>','You see features. AI sees numbers.','We give each feature a score between 0 and 1.'],
+ ['01 — Inputs','Cat or <b>dog?</b>','','We give each feature a score between 0 and 1.'],
  ['02 — Weights','Which feature matters <b>more?</b>','Each input is multiplied by a weight.','The weight decides how strongly each input influences the decision.'],
  ['03 — Combine','One <b>score.</b>','Multiply. Add. Produce a score.','The neuron adds the weighted inputs and a bias to calculate one score.'],
  ['04 — Sigmoid','How <b>sure</b> is it?','An equation turns the score into a probability.','The sigmoid function converts the score into a number between 0% and 100%.'],
