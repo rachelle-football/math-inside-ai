@@ -24,7 +24,7 @@ a{color:inherit}
 .pages a:hover:not(.on){color:var(--ink);border-color:#4a4a52}
 /* stage = ~75% of the first screen */
 .stage{position:relative;height:calc(100dvh - 150px);min-height:540px;margin:6px max(1.5vw,8px) 0;display:flex;flex-direction:column}
-.svgbox{position:relative;flex:1;min-height:0;overflow:hidden}
+.svgbox{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size}
 svg#net,svg#story{position:absolute;inset:0;width:100%;height:100%;display:block}
 svg#story{z-index:1;pointer-events:none}
 #scenes{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
@@ -37,11 +37,12 @@ svg#story{z-index:1;pointer-events:none}
 #scenes span{font:600 12px var(--mono);letter-spacing:.05em;padding:8px 11px;border-radius:999px;border:1.5px solid #3a3a42;background:none;color:#c4c4ca;cursor:pointer;text-transform:uppercase}
 #scenes span.on{color:#000;background:var(--yel);border-color:var(--yel)}
 .cap{position:relative;z-index:2;pointer-events:none;text-align:center;padding:2px 12px 0;flex:none}
-.cap .lab{font:600 clamp(11px,.85vw,14px) var(--sans);letter-spacing:.22em;color:#9a9aa2;text-transform:uppercase}
-.cap .hd{font:400 clamp(30px,3.35vw,64px)/1.04 var(--cap);text-transform:uppercase;letter-spacing:.01em;color:#fff;margin-top:4px}
+.cap .lab{font:600 clamp(11px,1.25vh,15px) var(--sans);letter-spacing:.24em;color:#a9a9b0;text-transform:uppercase;text-align:left;padding-left:clamp(4px,1.5vw,30px)}
+.cap .hd{font:400 clamp(34px,min(7.4vh,5.6vw),86px)/1 var(--cap);text-transform:uppercase;letter-spacing:.01em;color:#fff;margin-top:0}
+.cap .md{font:500 clamp(16px,2.95vh,34px)/1.25 var(--sans);color:#fff;margin-top:.25em}
 .cap .lab .mt{color:var(--yel);letter-spacing:.14em}
 .cap .hd b{color:var(--yel);font-weight:400}
-.cap .s{font:400 clamp(16px,1.38vw,26px)/1.35 var(--sans);color:#f2f0ea;margin:6px auto 0;max-width:62em}
+.cap .s{font:400 clamp(13px,2vh,23px)/1.35 var(--sans);color:#d9d7d0;margin:.3em auto 0;max-width:62em}
 .fb{position:absolute;z-index:3;left:clamp(8px,2vw,40px);top:0;pointer-events:none;max-width:44%}
 .fb span{display:inline-block;font:500 clamp(12px,1vw,16px)/1.4 var(--sans);letter-spacing:.01em;padding:8px 14px;border-radius:14px;border:1px solid #4a4a52;color:#f2f0ea;background:rgba(0,0,0,.85)}
 .tests{display:inline-flex;gap:8px}.btn.tb{color:var(--yel);border-color:rgba(242,194,26,.55)}
@@ -49,10 +50,9 @@ svg#story{z-index:1;pointer-events:none}
 .s1 .cards{display:flex;justify-content:center;gap:clamp(18px,4vw,80px)}.s1 .card{margin:0;display:flex;flex-direction:column;align-items:center}
 .s1 .card img{display:block;height:clamp(100px,min(31vh,calc(100cqh - 12.4em)),440px);width:auto;aspect-ratio:3/2;border-radius:14px}
 .s1 figcaption{display:flex;flex-direction:column;align-items:center;margin-top:.45em}.s1 .ft{font:700 .85em var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}
-.s1 .x{font:italic 400 2.2em/1.12 var(--math);color:var(--in)}.s1 .sc{font-size:.95em;color:#e8e6e0}
+.s1 .x{font:italic 400 2.2em/1.12 var(--math);color:var(--in)}.s1 .sc{font-size:.95em;color:#e8e6e0;display:flex;align-items:center;gap:.55em;margin-top:.15em}.s1 .tr{position:relative;display:inline-block;width:6.5em;height:2px;background:#8d8d93}.s1 .dt{position:absolute;top:50%;width:.7em;height:.7em;border-radius:50%;background:var(--in);transform:translate(-50%,-50%)}
 .s1 .tw{font:400 clamp(20px,3.4vh,42px)/1.1 var(--cap);text-transform:uppercase;color:#fff;margin-top:.7em}.s1 .tw b{color:var(--yel);font-weight:400}.s1 .il{font-size:.78em;color:#b9b9c0;margin-top:.35em}
-.cap .hd .pre{display:block;font-size:.7em;letter-spacing:.05em;color:#f2f0ea;margin-bottom:.05em}
-.mpanel{display:none;position:absolute;z-index:5;inset:0;overflow:hidden;padding:clamp(6px,1.2vh,16px) 4%;font:400 clamp(15px,2.35vh,27px)/1.35 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center;opacity:0;flex-direction:column;align-items:center;justify-content:center}
+.mpanel{display:none;position:absolute;z-index:5;inset:0;overflow:hidden;padding:clamp(6px,1.2vh,16px) 4%;font:400 clamp(13px,min(2.35vh,4.7cqh),27px)/1.35 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center;opacity:0;flex-direction:column;align-items:center;justify-content:center}
 .mpanel .pt{font:600 clamp(11px,1.5vh,15px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--yel);margin-bottom:.5em}
 .mpanel .pl{margin:.28em 0}.mpanel .mx{font:italic 400 1.12em var(--math);color:#fff}
 .mpanel .pr{margin-top:.6em;font:600 .8em var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--yel)}.mpanel .pr b{display:block;font:400 2.1em/1.1 var(--cap);letter-spacing:.02em;color:#fff;margin-top:.15em}
@@ -60,7 +60,7 @@ svg#story{z-index:1;pointer-events:none}
 .mpanel td{font:600 1em var(--sans);text-align:left;padding:.18em 1.1em;border-top:1px solid #2a2a30}.mpanel td.c{color:var(--cat)}.mpanel td.d{color:var(--dog)}.mpanel td small{font-weight:400;color:#c9c9cf;font-size:.75em}
 .mpanel .big{font:400 clamp(30px,5.6vh,68px)/1.04 var(--cap);text-transform:uppercase;color:#fff;margin:.2em 0 .25em}.mpanel .big b{color:var(--yel);font-weight:400}
 .mpanel .sm{font-size:.82em;color:#e4e2dc;margin-top:.3em}
-.mpanel .pq{font:400 clamp(22px,3.6vh,46px)/1.1 var(--cap);text-transform:uppercase;color:#fff;margin-bottom:.45em}.mpanel .c{color:var(--cat)}.mpanel .d{color:var(--dog)}.mpanel .bd{font:600 .8em var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d9d7d0;margin-bottom:.25em}.mpanel .bd b{color:var(--yel);letter-spacing:.04em}.mpanel .nl{display:block;flex:0 0 auto;height:12.5vh;width:auto;max-width:80vw;margin:.1em auto .2em;font-family:var(--sans)}.mpanel .b2{font-size:clamp(28px,5vh,64px);margin:.05em 0 .15em}.mpanel td.y{color:var(--yel);font-weight:700}.mpanel td.n{color:#c9c9cf;font-weight:700}
+.mpanel .pq{font:400 clamp(19px,min(3.6vh,7cqh),46px)/1.1 var(--cap);text-transform:uppercase;color:#fff;margin-bottom:.45em}.mpanel .c{color:var(--cat)}.mpanel .d{color:var(--dog)}.mpanel .bd{font:600 .8em var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d9d7d0;margin-bottom:.25em}.mpanel .bd b{color:var(--yel);letter-spacing:.04em}.mpanel .nl{display:block;flex:0 0 auto;height:min(12.5vh,23cqh);width:auto;max-width:80vw;margin:.1em auto .2em;font-family:var(--sans)}.mpanel .b2{font-size:clamp(22px,min(5vh,9.5cqh),64px);margin:.05em 0 .15em}.mpanel td.y{color:var(--yel);font-weight:700}.mpanel td.n{color:#c9c9cf;font-weight:700}
 .fb.tr{left:auto;right:clamp(8px,2vw,40px);text-align:right;max-width:34%}
 .fb span em{display:block;font-style:normal;font-size:.78em;letter-spacing:.16em;color:var(--yel);margin-bottom:3px}.fb span b{color:var(--yel);font-weight:700}
 .fb span.hot{color:#000;background:var(--yel);border-color:var(--yel);font-size:clamp(14px,1.3vw,22px)}
@@ -137,10 +137,10 @@ svg#story{z-index:1;pointer-events:none}
 </header>
 
 <section class="stage">
-  <div class="cap" id="cap"><div class="lab"></div><div class="hd"></div><div class="s"></div></div>
+  <div class="cap" id="cap"><div class="lab"></div><div class="hd"></div><div class="md"></div><div class="s"></div></div>
   <div class="svgbox"><div class="fb" id="fb"></div><div class="s1" id="s1" aria-label="Scene 1: two features become two numbers">
-   <div class="cards"><figure class="card"><img src="img/ear-hd.webp" alt="Close-up of a cat's pointed ear" width="900" height="600"><figcaption><span class="ft">Pointed ears</span><span class="x">x<sub>1</sub> = 0.90</span><span class="sc">0 = Rounded · 1 = Very pointed</span></figcaption></figure>
-   <figure class="card"><img src="img/muzzle-hd.webp" alt="Close-up of a cat's short muzzle" width="900" height="600"><figcaption><span class="ft">Short muzzle</span><span class="x">x<sub>2</sub> = 0.80</span><span class="sc">0 = Long · 1 = Very short</span></figcaption></figure></div>
+   <div class="cards"><figure class="card"><img src="img/ear-hd.webp" alt="Close-up of a cat's pointed ear" width="900" height="600"><figcaption><span class="ft">Pointed ears</span><span class="x">x<sub>1</sub> = 0.90</span><span class="sc">0 Rounded <span class="tr"><span class="dt" style="left:90%"></span></span> 1 Pointed</span></figcaption></figure>
+   <figure class="card"><img src="img/muzzle-hd.webp" alt="Close-up of a cat's short muzzle" width="900" height="600"><figcaption><span class="ft">Short muzzle</span><span class="x">x<sub>2</sub> = 0.80</span><span class="sc">0 Long <span class="tr"><span class="dt" style="left:80%"></span></span> 1 Short</span></figcaption></figure></div>
    <div class="tw">Two features. Two numbers. <b>One prediction.</b></div>
    <div class="il">These are illustrative scores chosen for this demonstration.</div>
   </div><div class="mpanel" id="mpanel"></div><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
@@ -238,16 +238,16 @@ const W=(net,e)=>e.L==1?net.W1[e.j][e.i]:net.W2[e.i];
 
 let capKey='';
 function caption(){}   // scene statements are static (see HEADS)
-const HEADS=[
- ['Scene 1 · Inputs','Numerical representation','<span class="pre">Cat or dog?</span>You see <b>features</b>. AI sees <b>numbers</b>.','We give each feature a score between 0 and 1. These scores become the inputs of our artificial neuron.'],
- ['Scene 2 · Weights','Multiplication','Each input is <b>multiplied</b> by a <b>weight</b>.','The weight determines how strongly each input influences the decision.'],
- ['Scene 3 · Combine','Algebra &amp; addition','<b>Multiply</b>. <b>Add</b>. Produce a <b>score</b>.','The neuron adds the weighted inputs and a bias to calculate one score.'],
- ['Scene 4 · Sigmoid','Functions &amp; probability','An equation turns the <b>score</b> into a <b>probability</b>.','The sigmoid function converts the score into a number between 0% and 100%.'],
- ['Scene 5 · Decision','Inequalities','A mathematical <b>threshold</b> determines the <b>answer</b>.','If the probability of a cat is at least 50%, the model predicts CAT. Otherwise, it predicts DOG.'],
- ['Scene 6 · Experiment','Solving equations','Can a <b>single number</b> change the <b>decision</b>?','Change one input. Watch the score, probability and prediction change.'],
- ['Scene 7 · Neural network','Linear algebra','One neuron <b>calculates</b>. Many neurons <b>work together</b>.','Each neuron repeats the same mathematical operations, passing its result to the next layer.']];
+const HEADS=[   // [small label, hero title, medium line, explanation]
+ ['01 — Inputs','Cat or <b>dog?</b>','You see features. AI sees numbers.','We give each feature a score between 0 and 1.'],
+ ['02 — Weights','Which feature matters <b>more?</b>','Each input is multiplied by a weight.','The weight decides how strongly each input influences the decision.'],
+ ['03 — Combine','One <b>score.</b>','Multiply. Add. Produce a score.','The neuron adds the weighted inputs and a bias to calculate one score.'],
+ ['04 — Sigmoid','How <b>sure</b> is it?','An equation turns the score into a probability.','The sigmoid function converts the score into a number between 0% and 100%.'],
+ ['05 — Decision','Where is the <b>line?</b>','A mathematical threshold determines the answer.','At least 50% cat → CAT. Otherwise → DOG.'],
+ ['06 — Experiment','Can one <b>number</b> change the decision?','Mathematics predicts exactly where it changes.','Change one input. Watch the score, probability and prediction change.'],
+ ['07 — Network','Many neurons. <b>One answer.</b>','One neuron calculates. Many neurons work together.','Each neuron repeats the same operations and passes its result on.']];
 let headK=-1;function head(k){if(k===headK)return;headK=k;const c=$('#cap');if(k<0){c.style.visibility='hidden';return}c.style.visibility='visible';
-  c.querySelector('.lab').innerHTML=`${HEADS[k][0]} <span class="mt">· ${HEADS[k][1]}</span>`;c.querySelector('.hd').innerHTML=HEADS[k][2];c.querySelector('.s').textContent=HEADS[k][3]}
+  c.querySelector('.lab').innerHTML=HEADS[k][0];c.querySelector('.hd').innerHTML=HEADS[k][1];c.querySelector('.md').textContent=HEADS[k][2];c.querySelector('.s').textContent=HEADS[k][3]}
 let fbKey='';function fb(t,hot,pos){const k=(hot?'1':'0')+(pos||'')+t;if(k===fbKey)return;fbKey=k;$('#fb').className='fb'+(pos?' '+pos:'');$('#fb').innerHTML=t?`<span class="${hot?'hot':''}">${t}</span>`:''}
 function edgeStyle(net,act){E.forEach((e,k)=>{const w=W(net,e);e.line.setAttribute('stroke',w>=0?COL.pos:COL.neg);
   e.line.setAttribute('stroke-width',Math.min(7.5,1.4+Math.abs(w)*.65)+(act[k]?1.5:0));e.line.setAttribute('stroke-opacity',act[k]?1:.62)})}
@@ -466,13 +466,14 @@ const S6=(()=>{const a=Math.min(.85,X1STAR+.05),b=Math.max(.15,X1STAR-.05);retur
 const x1At=u=>{for(let i=1;i<S6.length;i++)if(u<=S6[i][0]){const[t0,v0]=S6[i-1],[t1,v1]=S6[i];return v0+(v1-v0)*(u-t0)/(t1-t0)}return .1};
 const q3=v=>Math.round(v*1000)/1000;
 const AMB=()=>{const a=performance.now()/1000*.42;return[a%1.5,(a+.75)%1.5]};  // gentle travelling signals while a scene holds
-function introRender(Tt){const it=$('#intro');it.style.opacity=1;const out=Tt>3.55?1-cl01((Tt-3.55)/.45):1;
+function introRender(Tt){$('.motto').style.visibility='visible';const it=$('#intro');it.style.opacity=1;const out=Tt>3.55?1-cl01((Tt-3.55)/.45):1;
   [...it.children].forEach((d,i)=>{const a=cl01((Tt-[.1,.55,1.2,1.9][i])/.6);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*18}px)`;d.style.letterSpacing=i<2?`${(1-ease(a))*.12+.01}em`:''});
   $('.svgbox').style.opacity=0;head(-1);fb('');$('#outro').style.opacity=0;setEq('&nbsp;');$('#exp').style.display='none';$$('#scenes span').forEach(b=>b.classList.remove('on'))}
 function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   $('#intro').style.opacity=0;
   const k=SC.findIndex((s,i)=>Tt<s.t0+s.t||i==SC.length-1),u=Tt-SC[k].t0;
   const fin=k==6&&u>=NET_END_T;   // final statement
+  $('.motto').style.visibility=fin?'visible':'hidden';   // motto only in the opening and the closing
   $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));
   $('#outro').style.opacity=fin?1:0;if(fin){const v=u-NET_END_T,out=1-cl01((v-4.6)/.5);$$('#outro .seq div').forEach((d,i)=>{const a=cl01((v-.3-.9*i)/.5);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*14}px)`});$('#outro .concl').style.opacity=cl01((v-5)/.6)*(1-cl01((v-8.4)/.5));$('#outro .c2').style.opacity=cl01((v-8.9)/.6)*(1-cl01((v-12.4)/.5));$('#outro .fin').style.opacity=cl01((v-12.9)/.6)}head(fin?-1:k);if(k!=5)fb('');if(fin){$('.svgbox').style.opacity=1-cl01((u-NET_END_T)/.4);setEq('&nbsp;');$('#exp').style.display='none';return}
   if(k!=5)lastCat=null;
