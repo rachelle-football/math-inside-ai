@@ -39,7 +39,7 @@ svg#story{z-index:1;pointer-events:none}
 .cap{position:relative;z-index:2;pointer-events:none;text-align:center;padding:2px 12px 0;flex:none}
 .cap .lab{font:600 clamp(11px,1.25vh,15px) var(--sans);letter-spacing:.24em;color:#a9a9b0;text-transform:uppercase;text-align:left;padding-left:clamp(4px,1.5vw,30px)}
 .cap .hd{font:400 clamp(34px,min(7.4vh,5.6vw),86px)/1 var(--cap);text-transform:uppercase;letter-spacing:.01em;color:#fff;margin-top:0}
-.cap .md:empty{display:none}.cap .md{font:500 clamp(16px,2.95vh,34px)/1.25 var(--sans);color:#fff;margin-top:.25em}
+.cap .md:empty,.cap .s:empty{display:none}.cap .md{font:500 clamp(16px,2.95vh,34px)/1.25 var(--sans);color:#fff;margin-top:.25em}
 .cap .lab .mt{color:var(--yel);letter-spacing:.14em}
 .cap .hd b{color:var(--yel);font-weight:400}
 .cap .s{font:400 clamp(13px,2vh,23px)/1.35 var(--sans);color:#d9d7d0;margin:.3em auto 0;max-width:62em}
@@ -241,7 +241,7 @@ const W=(net,e)=>e.L==1?net.W1[e.j][e.i]:net.W2[e.i];
 let capKey='';
 function caption(){}   // scene statements are static (see HEADS)
 const HEADS=[   // [small label, hero title, medium line, explanation]
- ['01 — Inputs','Cat or <b>dog?</b>','','We give each feature a score between 0 and 1.'],
+ ['01 — Inputs','Cat or <b>dog?</b>','',''],
  ['02 — Weights','Which feature matters <b>more?</b>','Each input is multiplied by a weight.','The weight decides how strongly each input influences the decision.'],
  ['03 — Combine','One <b>score.</b>','Multiply. Add. Produce a score.','The neuron adds the weighted inputs and a bias to calculate one score.'],
  ['04 — Sigmoid','How <b>sure</b> is it?','An equation turns the score into a probability.','The sigmoid function converts the score into a number between 0% and 100%.'],
