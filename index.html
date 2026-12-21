@@ -330,10 +330,11 @@ const gMk=S('g',{opacity:0},g1),MK='fill:none;stroke:#7fd88a;stroke-width:4;stro
 S('rect',{x:222,y:218,width:116,height:124,rx:16,style:MK},gMk);S('rect',{x:428,y:218,width:116,height:124,rx:16,style:MK},gMk);
 S('text',{x:280,y:204,style:ML},gMk,'x₁');S('text',{x:486,y:204,style:ML},gMk,'x₁');
 S('ellipse',{cx:388,cy:462,rx:74,ry:54,style:MK},gMk);S('text',{x:388,y:560,style:ML},gMk,'x₂');   // where the two features are on the animal
-S('text',{x:700,y:290,class:'nsub',style:'text-anchor:start;font-size:20px;font-style:normal;font-family:Inter,system-ui,sans-serif'},gX,'our simplified model uses 2 numbers:');
-const x1T=S('text',{x:700,y:355,style:'font:italic 400 44px STIX Two Text,Georgia,serif;fill:#7fd88a'},gX,'x₁ = 0.90  pointed ears');
-const x2T=S('text',{x:700,y:415,style:'font:italic 400 44px STIX Two Text,Georgia,serif;fill:#7fd88a'},gX,'x₂ = 0.80  short muzzle');
-S('text',{x:700,y:470,style:'font:500 18px Inter,system-ui,sans-serif;fill:#f2c21a'},gX,'predefined illustrative features,');S('text',{x:700,y:496,style:'font:500 18px Inter,system-ui,sans-serif;fill:#f2c21a'},gX,'not measured from this photo');
+S('text',{x:690,y:250,style:'font:400 26px Inter,system-ui,sans-serif;fill:#f2f0ea'},gX,'For this demonstration, we use two');S('text',{x:690,y:284,style:'font:400 26px Inter,system-ui,sans-serif;fill:#f2f0ea'},gX,'example scores between 0 and 1:');
+const x1T=S('text',{x:690,y:352,style:'font:italic 400 44px STIX Two Text,Georgia,serif;fill:#7fd88a'},gX,'x₁ = 0.90');S('text',{x:878,y:349,style:'font:600 25px Inter,system-ui,sans-serif;fill:#fff'},gX,'— How pointed are the ears?');
+const x2T=S('text',{x:690,y:416,style:'font:italic 400 44px STIX Two Text,Georgia,serif;fill:#7fd88a'},gX,'x₂ = 0.80');S('text',{x:878,y:413,style:'font:600 25px Inter,system-ui,sans-serif;fill:#fff'},gX,'— How short is the muzzle?');
+S('text',{x:690,y:476,style:'font:400 26px Inter,system-ui,sans-serif;fill:#f2f0ea'},gX,'The neuron uses these two numbers to');S('text',{x:690,y:510,style:'font:400 26px Inter,system-ui,sans-serif;fill:#f2f0ea'},gX,'calculate the probability that the animal is a cat.');
+S('text',{x:690,y:552,style:'font:500 19px Inter,system-ui,sans-serif;fill:#f2c21a'},gX,'These values are assumed for demonstration purposes.');
 (()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,32,32);const d=x.getImageData(0,0,32,32).data;
   for(let i=0;i<1024;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2],g=Math.round(.299*R+.587*G+.114*B);
     pxR.push({e:S('rect',{x:PX.x+(i%32)*PS,y:PX.y+(i/32|0)*PS,width:PS+.1,height:PS+.1,fill:`rgb(${R},${G},${B})`},gPix),c:`rgb(${R},${G},${B})`,g:`rgb(${g},${g},${g})`,v:g})}
@@ -472,7 +473,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
     if(u<1.4){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>a high-resolution photo <span class="m">(illustration only, not part of the dataset)</span></div>')}
     else if(u<2.8){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>32 × 32 = <span class="y">1,024</span> pixels</div>')}
     else if(u<3.7){caption('Everything begins','with numbers.','A computer represents an image using numbers.');setEq('<div>each colour pixel = 3 numbers (red, green, blue) · here shown as one grey value from 0 to 255</div>')}
-    else{setEq(`<div class="note">For our simplified model, we represent an animal using two numerical features: pointed ears and a short muzzle. These two values are given to the model, they are <b>not extracted automatically</b> from the photo.</div><div>x<sub>1</sub> = ${T('0.90','i')} &nbsp; x<sub>2</sub> = ${T('0.80','i')} &nbsp;<span class="note">→ the inputs</span></div>`)}
+    else{setEq(`<div>x<sub>1</sub> = ${T('0.90','i')} &nbsp; x<sub>2</sub> = ${T('0.80','i')} &nbsp;<span class="note">→ the inputs</span></div>`)}
   }
   else if(k==1){const d1=cl01((u-.6)/1.6),d2=cl01((u-2.3)/1.6),hold=d2>=1;
     neuron({...base,inp:u/.5,dots:hold?AMB():[d1,d2],amb:hold,prod:[d1>=1,d2>=1],bias:0,z:0,sig:null,out:0});nS.setAttribute('fill','#8d8d93');
