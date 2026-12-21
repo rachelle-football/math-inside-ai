@@ -44,14 +44,15 @@ svg#story{z-index:1;pointer-events:none}
 .fb{position:absolute;z-index:3;left:clamp(8px,2vw,40px);top:0;pointer-events:none;max-width:44%}
 .fb span{display:inline-block;font:500 clamp(12px,1vw,16px)/1.4 var(--sans);letter-spacing:.01em;padding:8px 14px;border-radius:14px;border:1px solid #4a4a52;color:#f2f0ea;background:rgba(0,0,0,.85)}
 .tests{display:inline-flex;gap:8px}.btn.tb{color:var(--yel);border-color:rgba(242,194,26,.55)}
-.mpanel{display:none;position:absolute;z-index:5;left:clamp(8px,1.5vw,30px);top:2%;bottom:2%;width:min(46%,640px);overflow:hidden;background:rgba(0,0,0,.94);border:1px solid rgba(242,194,26,.45);border-radius:16px;padding:clamp(10px,1.6vh,20px) clamp(12px,1.4vw,24px);font:400 clamp(13px,1.95vh,20px)/1.38 var(--sans);color:#f2f0ea;pointer-events:none}
-.mpanel .pt{font:600 clamp(10px,1.3vh,13px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--yel);margin-bottom:.5em}
+.mpanel{display:none;position:absolute;z-index:5;inset:0;overflow:hidden;padding:clamp(6px,1.2vh,16px) 4%;font:400 clamp(15px,2.35vh,27px)/1.35 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center;opacity:0;flex-direction:column;align-items:center;justify-content:center}
+.mpanel .pt{font:600 clamp(11px,1.5vh,15px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--yel);margin-bottom:.5em}
 .mpanel .pl{margin:.28em 0}.mpanel .mx{font:italic 400 1.12em var(--math);color:#fff}
 .mpanel .pr{margin-top:.6em;font:600 .8em var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--yel)}.mpanel .pr b{display:block;font:400 2.1em/1.1 var(--cap);letter-spacing:.02em;color:#fff;margin-top:.15em}
-.mpanel table{border-collapse:collapse;width:100%;margin:.2em 0 .5em}.mpanel th{font:600 .72em var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#b9b9c0;text-align:left;padding:.2em .4em}
-.mpanel td{font:600 1em var(--sans);padding:.25em .4em;border-top:1px solid #2a2a30}.mpanel td.c{color:var(--cat)}.mpanel td.d{color:var(--dog)}.mpanel td small{font-weight:400;color:#c9c9cf;font-size:.75em}
-.mpanel .big{font:400 clamp(20px,3.4vh,36px)/1.05 var(--cap);text-transform:uppercase;color:#fff;margin:.2em 0 .25em}.mpanel .big b{color:var(--yel);font-weight:400}
-.mpanel .sm{font-size:.78em;color:#c9c9cf;margin-top:.4em}
+.mpanel table{border-collapse:collapse;margin:.2em auto .5em;font-size:1.15em}.mpanel th{font:600 .62em var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d0d0d6;text-align:left;padding:.25em 1.1em}
+.mpanel td{font:600 1em var(--sans);text-align:left;padding:.3em 1.1em;border-top:1px solid #2a2a30}.mpanel td.c{color:var(--cat)}.mpanel td.d{color:var(--dog)}.mpanel td small{font-weight:400;color:#c9c9cf;font-size:.75em}
+.mpanel .big{font:400 clamp(30px,5.6vh,68px)/1.04 var(--cap);text-transform:uppercase;color:#fff;margin:.2em 0 .25em}.mpanel .big b{color:var(--yel);font-weight:400}
+.mpanel .sm{font-size:.82em;color:#e4e2dc;margin-top:.3em}
+.mpanel .pq{font:400 clamp(24px,4.2vh,50px)/1.1 var(--cap);text-transform:uppercase;color:#fff;margin-bottom:.45em}.mpanel td.y{color:var(--yel);font-weight:700}.mpanel td.n{color:#c9c9cf;font-weight:700}
 .fb.tr{left:auto;right:clamp(8px,2vw,40px);text-align:right;max-width:34%}
 .fb span em{display:block;font-style:normal;font-size:.78em;letter-spacing:.16em;color:var(--yel);margin-bottom:3px}.fb span b{color:var(--yel);font-weight:700}
 .fb span.hot{color:#000;background:var(--yel);border-color:var(--yel);font-size:clamp(14px,1.3vw,22px)}
@@ -381,19 +382,19 @@ const along=(pts,k)=>{const seg=[];let L=0;for(let i=1;i<pts.length;i++){const l
 /* draw the neuron. o = {x,w,b,y, inp(0..1), dots:[k1,k2], prod:[bool,bool], bias, z, sig(0..1 travel), out, glowW} */
 function neuron(o){const z=o.w[0]*o.x[0]+o.w[1]*o.x[1]+o.b,p=sig(z),cat=p>=.5,pc=cat?'#3ddc84':'#ff5a5a';
   inp.forEach((I,i)=>{vis(I.c,1);I.v.textContent=o.inp>0?(o.x[i]*Math.min(1,o.inp)).toFixed(o.dec&&i==0?o.dec:2):'';
-    I.wt.textContent=`w${'₁₂'[i]} = ${fmt(o.w[i])}`;I.wt.setAttribute('fill',o.glowW?'#3ddc84':'#f2705f');
-    I.pr.textContent=o.prod[i]?`w${'₁₂'[i]}x${'₁₂'[i]} = ${fmt(o.w[i]*o.x[i])}`:'';
+    I.wt.textContent=o.prec?`w${'₁₂'[i]} ≈ ${fz(o.w[i],4)}`:`w${'₁₂'[i]} = ${fmt(o.w[i])}`;I.wt.setAttribute('fill',o.glowW?'#3ddc84':'#f2705f');
+    I.pr.textContent=o.prod[i]?(o.prec?`w${'₁₂'[i]}x${'₁₂'[i]} ≈ ${fz(o.w[i]*o.x[i],4)}`:`w${'₁₂'[i]}x${'₁₂'[i]} = ${fmt(o.w[i]*o.x[i])}`):'';
     const k=o.dots[i],on=k>0&&k<1;vis(I.dot,on);vis(I.dn,on&&!o.amb);if(on){const[px,py]=along(I.path,ease(k));I.dot.setAttribute('cx',px);I.dot.setAttribute('cy',py);I.dn.setAttribute('x',px);I.dn.setAttribute('y',py-18);I.dn.textContent=ease(k)<.62?o.x[i].toFixed(2):fmt(o.w[i]*o.x[i])}
     I.a.setAttribute('stroke-width',Math.min(9,1.5+Math.abs(o.w[i])*.8));I.a.setAttribute('stroke',o.w[i]>=0?'#c9b458':'#f2705f');I.a.setAttribute('stroke-opacity',on||o.prod[i]?1:.45)});
-  biasT.textContent=`b = ${fmt(o.b)}`;biasT.setAttribute('opacity',o.bias?1:.45);
-  nZ.textContent=o.z?`z = ${fmt(z)}`:'';nHalo.setAttribute('opacity',o.z?.45:0);nC.setAttribute('stroke',o.z?'#6f8cff':'#4f6fe0');
+  biasT.textContent=o.prec?`b ≈ ${fz(o.b,4)}`:`b = ${fmt(o.b)}`;biasT.setAttribute('opacity',o.bias?1:.45);
+  nZ.textContent=o.z?(o.prec?`z ≈ ${fz(z,4)}`:`z = ${fmt(z)}`):'';nHalo.setAttribute('opacity',o.z?.45:0);nC.setAttribute('stroke',o.z?'#6f8cff':'#4f6fe0');
   const k=o.sig;vis(gSg,k!=null?1:0);
   if(k!=null){const zz=-8+(Math.max(-8,Math.min(8,z))+8)*ease(Math.min(1,k));sgP2.setAttribute('cx',zx2(zz));sgP2.setAttribute('cy',sy2(sig(zz)));
     sgV2.setAttribute('x1',zx2(zz));sgV2.setAttribute('x2',zx2(zz));sgV2.setAttribute('y1',sgy0);sgV2.setAttribute('y2',sy2(sig(zz)));
     sgH2.setAttribute('x1',zx2(0));sgH2.setAttribute('x2',zx2(zz));sgH2.setAttribute('y1',sy2(sig(zz)));sgH2.setAttribute('y2',sy2(sig(zz)));
-    sgL2.setAttribute('x',zx2(zz)+12);sgL2.setAttribute('y',sy2(sig(zz))-12);sgL2.textContent=k>=1?`z = ${fmt(z)} → ${sig(z).toFixed(3)}`:''}
-  const out=o.out;outS.textContent=out?`σ(z) = ${p.toFixed(3)}`:'';outL.setAttribute('stroke',out?pc:'#2c3c88');
-  outP.textContent=out?((cat?p:1-p)*100).toFixed(Math.abs(p-.5)<.005?2:1)+'%':'';outP.setAttribute('fill',pc);
+    sgL2.setAttribute('x',zx2(zz)+12);sgL2.setAttribute('y',sy2(sig(zz))-12);sgL2.textContent=k>=1?(o.prec?`z ≈ ${fz(z,4)} → ${(p*100).toFixed(3)}%`:`z = ${fmt(z)} → ${sig(z).toFixed(3)}`):''}
+  const out=o.out;outS.textContent=out?(o.prec?`P(cat) ≈ ${(p*100).toFixed(3)}%`:`σ(z) = ${p.toFixed(3)}`):'';outL.setAttribute('stroke',out?pc:'#2c3c88');
+  outP.textContent=out?(o.prec?'≈'+((cat?p:1-p)*100).toFixed(3):((cat?p:1-p)*100).toFixed(1))+'%':'';outP.setAttribute('fill',pc);
   outC.textContent=out?(cat?'CAT':'DOG'):'';outC.setAttribute('fill',pc);
   outR.textContent=out&&o.y!=null?`real: ${o.y?'cat':'dog'} · ${cat==(o.y==1)?'✓ correct':'✗ wrong'}`:'';outR.setAttribute('fill',cat==(o.y==1)?'#3ddc84':'#ff5a5a');
   vis(thumb,out?1:0);vis(thumbB,out?1:0);if(out){const h=cat?'img/cat-hd.webp':'img/dog-hd.webp';if(thumb.getAttribute('href')!==h)thumb.setAttribute('href',h);thumbB.setAttribute('stroke',pc)}
@@ -403,7 +404,7 @@ function eqTerms(o,n,hot=true){const p=[o.w[0]*o.x[0],o.w[1]*o.x[1]],z=p[0]+p[1]
   let s=`<div>z = ${t.slice(0,Math.min(n,3)).join(' + ')}`;if(n>=4)s+=NOW(` ${EQ(zs,z)} ${T(fmt(z),'z')}`,hot&&n==4);if(n>=5)s+=NOW(` &nbsp;⇒&nbsp; σ(${fmt(z)}) ${SGQ(z,sig(z))} ${T(sig(z).toFixed(3),sig(z)>=.5?'c':'d')}`,hot);return s+'</div>'}
 
 /* --- the story timeline: ONE continuous story, INPUT → MATHEMATICS → OUTPUT --- */
-let found=false,tested={},proofSeen=false,testV=null,testAt=0;
+let found=false,tested={},proofSeen=false,testV=null,testAt=0,viewAt=null,viewKind='';
 let sT=0,net7=false,userX1=null,showMath=false,flipAt=-1e9,lastCat=null;const netSvg=document.getElementById('net');
 const X2F=.5;                                  // scene 6: x₂ is frozen at 0.50
 const X1STAR=-(ONE.w[1]*X2F+ONE.b)/ONE.w[0];   // decision boundary, full precision (z = 0 ⇔ P = 50%)
@@ -412,7 +413,7 @@ const fx=(v,d)=>v<0?`(−${Math.abs(v).toFixed(d)})`:v.toFixed(d),fz=(v,d)=>(v<0
 const mathSays=x=>x>=X1STAR?'CAT':'DOG';                                  // prediction from the algebra (z ≥ 0 ⇔ x₁ ≥ boundary, since w₁ > 0)
 const modelSays=x=>sig(ONE.w[0]*x+ONE.w[1]*X2F+ONE.b)>=.5?'CAT':'DOG';     // the neuron's own forward calculation
 const TL=(()=>{let a=Math.floor(X1STAR*1000)/1000;if(modelSays(a)!=='DOG')a=+(a-.001).toFixed(3);return a})(),TH=+(TL+.001).toFixed(3);   // two slider steps on opposite sides
-let panelKey='';function panel(kind){const el=$('#mpanel');if(kind===panelKey)return;panelKey=kind;el.style.display=kind?'block':'none';if(!kind)return;
+let panelKey='';function panel(kind){const el=$('#mpanel');if(kind===panelKey)return;panelKey=kind;el.style.display=kind?'flex':'none';if(!kind)return;
   const W=ONE.w,B=ONE.b,d=4,sh=-(R(W[1],d)*X2F+R(B,d))/R(W[0],d);
   if(kind=='proof')el.innerHTML=`<div class="pt">The prediction</div>
    <div class="pl">At the decision boundary: <span class="mx">P(cat) = 50% &nbsp;⇒&nbsp; z = 0</span></div>
@@ -421,11 +422,10 @@ let panelKey='';function panel(kind){const el=$('#mpanel');if(kind===panelKey)re
    <div class="pl">Solving for x<sub>1</sub>: <span class="mx">x<sub>1</sub> = −(w<sub>2</sub> × 0.50 + b) / w<sub>1</sub></span></div>
    <div class="pl"><span class="mx">x<sub>1</sub> = −(${R(W[1],d).toFixed(d)} × 0.50 + (−${Math.abs(R(B,d)).toFixed(d)})) / ${R(W[0],d).toFixed(d)} ${EQ(sh,X1STAR,5)} ${X1STAR.toFixed(5)}</span></div>
    <div class="pr">Predicted decision boundary<b>x<sub>1</sub> ≈ ${X1STAR.toFixed(3)}</b></div>`;
-  else{const row=x=>{const t=tested[x];return`<tr><td>${x.toFixed(3)}</td><td class="${t.math=='CAT'?'c':'d'}">${t.math}</td><td class="${t.model=='CAT'?'c':'d'}">${t.model} <small>P(cat) ≈ ${(t.p*100).toFixed(3)}%</small></td></tr>`};
-    el.innerHTML=`<div class="pt">Verification</div><table><tr><th>Input x<sub>1</sub></th><th>Math predicts</th><th>Model result</th></tr>${row(TL)}${row(TH)}</table>
-   <div class="big">0.001 difference.<br><b>A different decision.</b></div>
-   <div class="pl">Mathematics predicted where the AI’s decision would change.</div>
-   <div class="sm">Such a tiny change flips the answer only because both inputs sit right next to the boundary (x<sub>1</sub> ≈ ${X1STAR.toFixed(5)}). 0.001 is the slider’s smallest step, not the smallest possible change, and most 0.001 changes do not flip anything. This checks our algebra against the same model’s own calculation, not its real-world accuracy.</div>`}}
+  else{const row=(a,b)=>{const ch=modelSays(a)!==modelSays(b);return`<tr><td>${a.toFixed(3)}</td><td>${b.toFixed(3)}</td><td>${(b-a).toFixed(3)}</td><td class="${ch?'y':'n'}">${ch?'YES':'NO'}</td></tr>`};
+    el.innerHTML=`<div class="pq">Does 0.001 always change the decision?</div><table><tr><th>Before</th><th>After</th><th>Difference</th><th>Decision changed?</th></tr>${row(TL,TH)}${row(.9,.901)}</table>
+   <div class="big">Same change.<br><b>Different outcome.</b></div>
+   <div class="pl">What matters is whether we cross the mathematical boundary.</div>`}}
 const S6=(()=>{const a=Math.min(.85,X1STAR+.05),b=Math.max(.15,X1STAR-.05);return[[0,.9],[1.5,.9],[3.2,a],[5.8,b],[7,.1],[99,.1]]})();  // slows down around the boundary
 const x1At=u=>{for(let i=1;i<S6.length;i++)if(u<=S6[i][0]){const[t0,v0]=S6[i-1],[t1,v1]=S6[i];return v0+(v1-v0)*(u-t0)/(t1-t0)}return .1};
 const q3=v=>Math.round(v*1000)/1000;
@@ -443,6 +443,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   vis(g1,k==0?1:0);vis(g2,k>=1&&k<=5?1:0);
   const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k!=2){biasT.setAttribute('fill','#9fb2ff');biasT.style.fontSize='27px'}
+  if(k!=5){panel('');viewAt=null;viewKind=''}
   if(k<6){netSvg.style.filter='';E.forEach(q=>q.tx.setAttribute('opacity',1));netSvg.style.opacity=0;sv.style.opacity=1;sv.style.transform='';netSvg.style.transform='';net7=false}
   $('#exp').style.display=k==5?'flex':'none';
   inp.forEach((I,i)=>{I.c.setAttribute('stroke',k==5&&i==0?'#f2c21a':'#7fd88a');I.c.setAttribute('stroke-width',k==5&&i==0?4:2);I.c.setAttribute('opacity',k==5&&i==1?.55:1);
@@ -477,25 +478,28 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   else if(k==5){ // THE SIGNATURE EXPERIMENT
     const live=userX1!=null||!autoPlay,x1=userX1!=null?userX1:autoPlay?q3(x1At(u)):.9,x2=X2F;
     const pend=testV!=null&&userX1===testV&&performance.now()-testAt<1500;   // show the math prediction first
-    const r=neuron({...base,x:[x1,x2],y:null,dec:3,dots:AMB(),amb:1,out:pend?0:1});nS.setAttribute('fill','#f2c21a');
+    const nb=Math.abs(W[0]*x1+W[1]*x2+B)<.05,wd=nb?4:2,zd=nb?4:2,pd=nb?3:1;   // near the boundary: the same extra decimals everywhere
+    const r=neuron({...base,x:[x1,x2],y:null,dec:3,dots:AMB(),amb:1,out:pend?0:1,z:pend?0:1,sig:pend?null:1,prec:nb});nS.setAttribute('fill','#f2c21a');
     if(lastCat!=null&&r.cat!==lastCat)flipAt=performance.now();lastCat=r.cat;
     const flash=performance.now()-flipAt<2600;$('#sx1').value=x1;$('#ox1').textContent=x1.toFixed(3);
     if(lastCat!=null&&flipAt>0)found=true;
     if(!pend&&testV!=null&&userX1===testV&&!tested[testV])tested[testV]={math:mathSays(testV),model:r.cat?'CAT':'DOG',p:r.p};
     const stage=!live?'auto':tested[TL]&&tested[TH]?'C':(proofSeen||tested[TL]||tested[TH])?'B':'A';
-    fb(flash&&!pend&&!showMath&&stage!='C'?'THE DECISION JUST CHANGED.':'',1);
-    const nb=Math.abs(r.z)<.05,wd=nb?4:2,zd=nb?4:2,pd=nb?3:1;                // near the boundary: more decimals
+    const view=showMath?'proof':(stage=='C'&&userX1===testV&&!pend)?'verify':'';
+    if(view){if(viewAt==null||viewKind!==view){viewAt=performance.now();viewKind=view}}else{viewAt=null;viewKind=''}
+    const vf=viewAt==null?0:cl01((performance.now()-viewAt)/600);sv.style.opacity=1-vf;
+    fb(flash&&!pend&&!view?'THE DECISION JUST CHANGED.':'',1);
     const zs=R(W[0],wd)*x1+R(W[1],wd)*x2+R(B,wd);
     const eqLine=`<div>z = ${T(fx(W[0],wd),'w')}×${NOW(T(x1.toFixed(3),'i'),true)} + ${T(fx(W[1],wd),'w')}×${T(x2.toFixed(2),'i')} + ${T(fx(B,wd),'z')} ${EQ(zs,r.z,zd)} ${T(fz(r.z,zd),'z')} &nbsp;⇒&nbsp; P(cat) ${Math.abs(r.p*100-R(r.p*100,pd))>1e-9?'≈':'='} ${T((r.p*100).toFixed(pd)+'%',r.cat?'c':'d')}${r.cat?' ⇒ CAT':` ⇒ P(dog) ≈ ${T(((1-r.p)*100).toFixed(pd)+'%','d')} ⇒ DOG`}</div>`;
     const top={A:`<b>Research question: can mathematics predict exactly where the AI’s decision will change?</b> Before moving the slider, let’s predict where the decision will change (x<sub>2</sub> = 0.50 fixed, only x<sub>1</sub> moves).`,
       B:`<b>WILL A CHANGE OF 0.001 BE ENOUGH?</b> Math predicts DOG below x<sub>1</sub> ≈ ${X1STAR.toFixed(5)} and CAT from there on. Test ${TL.toFixed(3)} and ${TH.toFixed(3)}.`,
-      C:`<b>Mathematics predicted where the AI’s decision would change.</b> Both tests agree with the prediction.`,
+      C:`Both tests done. Move the slider to explore again.`,
       auto:`Now, let’s fix one input and change the other (x<sub>2</sub> = 0.50, only x<sub>1</sub> moves). <b>Research question: can mathematics predict exactly where the AI’s decision will change?</b>`}[stage];
     let h=`<div class="note">${top}</div>`+(pend?`<div>Math predicts: x<sub>1</sub> = ${T(testV.toFixed(3),'i')} ${testV>=X1STAR?'≥':'<'} ${X1STAR.toFixed(5)} &nbsp;⇒&nbsp; ${T(mathSays(testV),mathSays(testV)=='CAT'?'c':'d')} <span class="note">· now the model calculates…</span></div>`:eqLine);
     if(stage=='auto'&&u>=3.2)h+=`<div class="note"><b>Turning point: x<sub>1</sub> ≈ ${X1STAR.toFixed(3)}</b> · below it DOG, above it CAT.</div>`;
-    setEq(h);
+    setEq(view?'&nbsp;':h);
     $('#tests').style.display=live?'inline-flex':'none';
-    panel(showMath?'proof':stage=='C'?'verify':'')}
+    panel(view);$('#mpanel').style.opacity=viewAt==null?0:cl01((performance.now()-viewAt-250)/600)}
   else{ // scene 7: zoom out from one neuron to the separate, trained 2-3-1 network
     sv.style.opacity=0;sv.style.transform='';fb('A separate, larger trained network (2 → 3 → 1).<br>Every circle repeats: multiply, add, sigmoid.',0,'tr');
     netSvg.style.opacity=1;netSvg.style.transform='';
