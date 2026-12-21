@@ -46,15 +46,27 @@ svg#story{z-index:1;pointer-events:none}
 .fb{position:absolute;z-index:3;left:clamp(8px,2vw,40px);top:0;pointer-events:none;max-width:44%}
 .fb span{display:inline-block;font:500 clamp(12px,1vw,16px)/1.4 var(--sans);letter-spacing:.01em;padding:8px 14px;border-radius:14px;border:1px solid #4a4a52;color:#f2f0ea;background:rgba(0,0,0,.85)}
 .tests{display:inline-flex;gap:8px}.btn.tb{color:var(--yel);border-color:rgba(242,194,26,.55)}
-.s1{display:none;position:absolute;inset:0;z-index:3;container-type:size;flex-direction:column;align-items:center;justify-content:center;padding:2px 3%;font:400 clamp(13px,2.05vh,23px)/1.3 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center}
-.s1 .row{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3.5vw,70px);width:100%}.s1 .lt{flex:0 1 25em;text-align:left;max-width:30%}.s1 .lth{font:400 clamp(22px,min(4.2vh,3vw),48px)/1.05 var(--cap);text-transform:uppercase;color:#fff;margin-bottom:.45em}.s1 .lth b{color:var(--yel);font-weight:400}.s1 .lt p{margin:.5em 0 0;font-size:.95em;line-height:1.45;color:#d9d7d0}.s1 .lt p.l1{color:#fff;font-weight:600}
-.s1 .rt{display:flex;flex-direction:column;align-items:center}
-.s1 .cards{display:flex;justify-content:center;gap:clamp(18px,4vw,80px)}.s1 .card{margin:0;display:flex;flex-direction:column;align-items:center}
-.s1 .card img{display:block;height:clamp(100px,min(31vh,calc(100cqh - 12.4em),16.5cqw),440px);width:auto;aspect-ratio:3/2;border-radius:14px}
-.s1 .card img.fade{border-radius:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 88%,transparent 100%),linear-gradient(to left,transparent 0,#000 24%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 88%,transparent 100%),linear-gradient(to left,transparent 0,#000 24%,#000 90%,transparent 100%);mask-composite:intersect}   /* soft fade to black on all edges, strongest on the cut top and right */
-.s1 figcaption{display:flex;flex-direction:column;align-items:center;margin-top:.45em}.s1 .ft{font:700 .85em var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}
-.s1 .x{font:italic 400 2.2em/1.12 var(--math);color:var(--in)}.s1 .sc{font-size:.95em;color:#e8e6e0;display:flex;align-items:center;gap:.55em;margin-top:.15em}.s1 .tr{position:relative;display:inline-block;width:6.5em;height:2px;background:#8d8d93}.s1 .dt{position:absolute;top:50%;width:.7em;height:.7em;border-radius:50%;background:var(--in);transform:translate(-50%,-50%)}
-.s1 .tw{font:400 clamp(20px,3.4vh,42px)/1.1 var(--cap);text-transform:uppercase;color:#fff;margin-top:.7em}.s1 .tw b{color:var(--yel);font-weight:400}.s1 .il{font-size:.78em;color:#b9b9c0;margin-top:.35em}
+.s1{display:none;position:absolute;inset:0;z-index:3;container-type:size;flex-direction:row;align-items:center;justify-content:center;gap:clamp(18px,3vw,64px);padding:2px 2.5%;font:400 clamp(13px,min(2.05vh,1.3vw),23px)/1.35 var(--sans);color:#f2f0ea;pointer-events:none}
+.s1 .lt{flex:0 1 22em;max-width:29%;text-align:left}.s1 section+section{margin-top:1.3em;padding-top:1.1em;border-top:1px solid #26262a}
+.s1 h3{font:700 .78em var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--yel);margin:0 0 .5em}
+.s1 .lt p{margin:.45em 0 0;font-size:.98em;line-height:1.5;color:#e4e2dc}.s1 .lt b{color:var(--yel);font-weight:600}
+.s1 .cr{color:#ff5a5a;font-weight:600}.s1 .cg{color:#3ddc84;font-weight:600}.s1 .cb{color:#5b8cff;font-weight:600}
+.s1 .rt{display:flex;flex-direction:column;align-items:center}.s1 .cards{display:flex;gap:clamp(16px,3vw,60px)}
+.s1 .card{margin:0;display:flex;flex-direction:column;align-items:center}
+.s1 .pic{position:relative;height:clamp(110px,min(calc(100cqh - 11.8em),17.5cqw),460px);aspect-ratio:3/2;pointer-events:auto;cursor:crosshair}
+.s1 .pic img{display:block;width:100%;height:100%;border-radius:12px;user-select:none;-webkit-user-drag:none}
+.s1 .pic img.fade{border-radius:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 88%,transparent 100%),linear-gradient(to left,transparent 0,#000 24%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 88%,transparent 100%),linear-gradient(to left,transparent 0,#000 24%,#000 90%,transparent 100%);mask-composite:intersect}
+.s1 .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.s1 .ov line{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.85}
+.s1 .mk{position:absolute;width:12px;height:12px;border:2px solid var(--yel);transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 0 1px #000}
+.s1 .mag{position:absolute;top:5%;width:27%;aspect-ratio:1;image-rendering:pixelated;border:2px solid #fff;background:#000;pointer-events:none}.s1 .mag.tr2{right:3%}.s1 .mag.tl2{left:3%}
+.s1 .rgb{display:flex;gap:1.1em;margin-top:.45em;font:600 1em var(--num)}.s1 .rgb .r{color:#ff5a5a}.s1 .rgb .g{color:#3ddc84}.s1 .rgb .bl{color:#5b8cff}.s1 .rgb b{display:inline-block;min-width:2.1em;text-align:right;font-weight:700}
+.s1 .ftb{display:flex;flex-direction:column;align-items:center;margin-top:.55em;padding-top:.5em;border-top:1px solid #2a2a30;min-width:72%}
+.s1 .ft{font:700 .82em var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}.s1 .x{font:italic 400 2.1em/1.1 var(--math);color:var(--in)}
+.s1 .sc{font-size:.88em;color:#e8e6e0;display:flex;align-items:center;gap:.55em}.s1 .tr{position:relative;display:inline-block;width:7em;height:2px;background:#8d8d93}.s1 .dt{position:absolute;top:50%;width:.7em;height:.7em;border-radius:50%;background:var(--in);transform:translate(-50%,-50%)}
+.s1 .nt{display:grid;justify-items:center;margin-top:.7em;font-size:.85em;color:#c9c9cf;text-align:center}.s1 .nt>span{grid-area:1/1;white-space:nowrap}
+.s1 .tw{font:400 clamp(20px,min(3.3vh,2.3vw),40px)/1.1 var(--cap);text-transform:uppercase;color:#fff;margin-top:.45em}.s1 .tw b{color:var(--yel);font-weight:400}
+.s1 .rv{opacity:0;transition:opacity .6s}.s1.rev .rv{opacity:1}.s1.rev .hint{opacity:0}.s1 .hint{transition:opacity .4s}
+.cap .hd .pre{display:block;font:600 .3em var(--sans);letter-spacing:.32em;color:#d9d7d0;margin-bottom:.45em}
 .mpanel{display:none;position:absolute;z-index:5;inset:0;overflow:hidden;padding:clamp(6px,1.2vh,16px) 4%;font:400 clamp(13px,min(2.35vh,4.7cqh),27px)/1.35 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center;opacity:0;flex-direction:column;align-items:center;justify-content:center}
 .mpanel .pt{font:600 clamp(11px,1.5vh,15px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--yel);margin-bottom:.5em}
 .mpanel .pl{margin:.28em 0}.mpanel .mx{font:italic 400 1.12em var(--math);color:#fff}
@@ -141,10 +153,18 @@ svg#story{z-index:1;pointer-events:none}
 
 <section class="stage">
   <div class="cap" id="cap"><div class="lab"></div><div class="hd"></div><div class="md"></div><div class="s"></div></div>
-  <div class="svgbox"><div class="fb" id="fb"></div><div class="s1" id="s1" aria-label="Scene 1: two features become two numbers">
-   <div class="row"><div class="lt"><div class="lth">You see <b>features</b>.<br>AI sees <b>numbers</b>.</div><p class="l1">From the first pixel to the final prediction, mathematics is at work.</p><p>Every image is made of pixels. Their colours are represented by numbers. Machine learning uses mathematical equations to learn patterns and make predictions.</p><p>In our simplified model, we represent two features using scores between 0 and 1.</p></div>
-   <div class="rt"><div class="cards"><figure class="card"><img src="img/ear-hd.webp" alt="Close-up of a cat's pointed ear" width="900" height="600"><figcaption><span class="ft">Pointed ears</span><span class="x">x<sub>1</sub> = 0.90</span><span class="sc">0 Rounded <span class="tr"><span class="dt" style="left:90%"></span></span> 1 Pointed</span></figcaption></figure>
-   <figure class="card"><img class="fade" src="img/muzzle-hd.webp" alt="Close-up of a cat's short muzzle" width="900" height="600"><figcaption><span class="ft">Short muzzle</span><span class="x">x<sub>2</sub> = 0.80</span><span class="sc">0 Long <span class="tr"><span class="dt" style="left:80%"></span></span> 1 Short</span></figcaption></figure></div><div class="tw">Two features. Two numbers. <b>One prediction.</b></div></div></div>
+  <div class="svgbox"><div class="fb" id="fb"></div><div class="s1" id="s1" aria-label="Scene 1: images become numbers, numbers become features">
+   <div class="lt"><section><h3>01 — Images become numbers</h3><p>Every digital image is made of <b>pixels</b>. Each pixel’s colour is represented by <b>three numbers</b> — <span class="cr">Red</span>, <span class="cg">Green</span> and <span class="cb">Blue</span> (<b>RGB</b>) — ranging from <b>0 to 255</b>.</p></section>
+   <section class="rv"><h3>02 — Numbers become features</h3><p>Through <b>mathematical operations</b>, neural networks learn to recognise <b>patterns</b>, edges and shapes in these numbers.</p><p>For our simplified model, we represent <b>two features</b> using illustrative <b>scores between 0 and 1</b>.</p></section></div>
+   <div class="rt"><div class="cards">
+    <figure class="card" data-k="0"><div class="pic" title="Click to inspect any pixel"><img src="img/ear-hd.webp" alt="Close-up of a cat's pointed ear" width="540" height="360"><svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line/></svg><div class="mk"></div><canvas class="mag tr2" width="90" height="90" aria-label="Magnified pixels"></canvas></div>
+     <div class="rgb" aria-live="polite"><span class="r">R <b>–</b></span><span class="g">G <b>–</b></span><span class="bl">B <b>–</b></span></div>
+     <div class="ftb rv"><span class="ft">Pointed ears</span><span class="x">x<sub>1</sub> = 0.90</span><span class="sc">0 Rounded <span class="tr"><span class="dt" style="left:90%"></span></span> 1 Very pointed</span></div></figure>
+    <figure class="card" data-k="1"><div class="pic" title="Click to inspect any pixel"><img class="fade" src="img/muzzle-hd.webp" alt="Close-up of a cat's short muzzle" width="540" height="360"><svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line/></svg><div class="mk"></div><canvas class="mag tl2" width="90" height="90" aria-label="Magnified pixels"></canvas></div>
+     <div class="rgb" aria-live="polite"><span class="r">R <b>–</b></span><span class="g">G <b>–</b></span><span class="bl">B <b>–</b></span></div>
+     <div class="ftb rv"><span class="ft">Short muzzle</span><span class="x">x<sub>2</sub> = 0.80</span><span class="sc">0 Long <span class="tr"><span class="dt" style="left:80%"></span></span> 1 Very short</span></div></figure></div>
+    <div class="nt"><span class="hint">Click any photo to inspect a pixel.</span><span class="rv">These feature scores are chosen for our demonstration.</span></div>
+    <div class="tw rv">Two features. Two numbers. <b>One prediction.</b></div></div>
   </div><div class="mpanel" id="mpanel"></div><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
   <div class="outro" id="outro"><div class="seq"><div>A <b>picture</b> became <b>numbers</b>.</div><div><b>Numbers</b> became a <b>score</b>.</div><div>A <b>score</b> became a <b>probability</b>.</div><div>A <b>probability</b> became a <b>decision</b>.</div></div><div class="concl"><div>A <b>tiny change</b> in the input can reverse a prediction when it crosses a <b>mathematical boundary</b>.</div></div><div class="concl c2"><div>We didn’t need to ask the AI when its decision would change.<br><b>We solved an equation and found out.</b></div></div><div class="fin"><div class="i1">AI gets the credit.</div><div class="i2">Math does the work.</div><div class="i3">Artificial intelligence is not magic. It is mathematics in action.</div></div></div>
   <div class="intro" id="intro" aria-live="polite"><div class="i1">AI gets the credit.</div><div class="i2">Math does the work.</div><div class="iq">Can we <b>predict</b> an AI’s decision <b>before</b> it calculates it?</div><div class="i3">How mathematical equations turn inputs into intelligent decisions.</div></div>
@@ -164,6 +184,23 @@ svg#story{z-index:1;pointer-events:none}
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 {let it;const wake=()=>{document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>document.body.classList.add('idle'),2500)};['mousemove','mousedown','touchstart'].forEach(e=>addEventListener(e,wake,{passive:true}));wake()}   // presentation mode: controls dim while the student talks
+/* scene 1: real pixel inspector — RGB values are read from the actual image files */
+{const DEF=[[.43,.58],[.47,.26]];
+ document.querySelectorAll('#s1 .card').forEach((card,k)=>{const img=card.querySelector('img'),mk=card.querySelector('.mk'),mag=card.querySelector('.mag'),ln=card.querySelector('.ov line'),vals=card.querySelectorAll('.rgb b');let data=null,W=0,H=0;
+  const pick=(fx,fy)=>{if(!data)return;const px=Math.min(W-1,Math.max(0,Math.floor(fx*W))),py=Math.min(H-1,Math.max(0,Math.floor(fy*H))),o=(py*W+px)*4;
+   vals[0].textContent=data[o];vals[1].textContent=data[o+1];vals[2].textContent=data[o+2];
+   mk.style.left=fx*100+'%';mk.style.top=fy*100+'%';
+   const c=mag.getContext('2d'),N=9,S=10;c.fillStyle='#000';c.fillRect(0,0,90,90);
+   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=px+i-4,y=py+j-4;if(x<0||y<0||x>=W||y>=H)continue;const q=(y*W+x)*4;c.fillStyle=`rgb(${data[q]},${data[q+1]},${data[q+2]})`;c.fillRect(i*S,j*S,S,S)}
+   c.strokeStyle='#f2c21a';c.lineWidth=2;c.strokeRect(4*S+1,4*S+1,S-2,S-2);
+   const m=mag.getBoundingClientRect(),p=img.getBoundingClientRect(),right=mag.classList.contains('tr2');
+   const ex=((right?m.left:m.right)-p.left)/p.width*100,ey=(m.bottom-p.top)/p.height*100;
+   ln.setAttribute('x1',fx*100);ln.setAttribute('y1',fy*100);ln.setAttribute('x2',ex);ln.setAttribute('y2',ey)};
+  let last=DEF[k];
+  const load=()=>{const c=document.createElement('canvas');W=c.width=img.naturalWidth;H=c.height=img.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);data=x.getImageData(0,0,W,H).data;pick(...last)};
+  if(img.complete&&img.naturalWidth)load();else img.addEventListener('load',load);
+  card.querySelector('.pic').addEventListener('click',e=>{const r=img.getBoundingClientRect();last=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];pick(...last)});
+  addEventListener('resize',()=>pick(...last));new ResizeObserver(()=>pick(...last)).observe(img)})}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const f2=v=>fmt(v,2),p2=v=>fmp(v,2);
 /* every value is computed at full precision; '≈' is shown when the rounded numbers on screen do not add up exactly */
@@ -241,7 +278,7 @@ const W=(net,e)=>e.L==1?net.W1[e.j][e.i]:net.W2[e.i];
 let capKey='';
 function caption(){}   // scene statements are static (see HEADS)
 const HEADS=[   // [small label, hero title, medium line, explanation]
- ['01 — Inputs','Cat or <b>dog?</b>','',''],
+ ['01 — Inputs','<span class="pre">Cat or dog?</span>You see <b>features</b>. AI sees <b>numbers</b>.','From the first pixel to the final prediction, mathematics is at work.',''],
  ['02 — Weights','Which feature matters <b>more?</b>','Each input is multiplied by a weight.','The weight decides how strongly each input influences the decision.'],
  ['03 — Combine','One <b>score.</b>','Multiply. Add. Produce a score.','The neuron adds the weighted inputs and a bias to calculate one score.'],
  ['04 — Sigmoid','How <b>sure</b> is it?','An equation turns the score into a probability.','The sigmoid function converts the score into a number between 0% and 100%.'],
@@ -479,7 +516,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));
   $('#outro').style.opacity=fin?1:0;if(fin){const v=u-NET_END_T,out=1-cl01((v-4.6)/.5);$$('#outro .seq div').forEach((d,i)=>{const a=cl01((v-.3-.9*i)/.5);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*14}px)`});$('#outro .concl').style.opacity=cl01((v-5)/.6)*(1-cl01((v-8.4)/.5));$('#outro .c2').style.opacity=cl01((v-8.9)/.6)*(1-cl01((v-12.4)/.5));$('#outro .fin').style.opacity=cl01((v-12.9)/.6)}head(fin?-1:k);if(k!=5)fb('');if(fin){$('.svgbox').style.opacity=1-cl01((u-NET_END_T)/.4);setEq('&nbsp;');$('#exp').style.display='none';return}
   if(k!=5)lastCat=null;
-  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
+  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';if(k==0)$('#s1').classList.toggle('rev',autoPlay?u>=2.5:s1Rev);$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
   const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k!=2){biasT.setAttribute('fill','#9fb2ff');biasT.style.fontSize='27px'}
   if(k!=5){panel('');viewAt=null;viewKind=''}
@@ -553,12 +590,12 @@ fitVB();
 /* steps: 0 = opening title · 1–7 = the seven scenes · 8 = closing message.
    Manual mode (default): a cur animates once, then holds until the presenter moves on. */
 const LAST=8,NET_END=7;   // scene 7 = 7 s network, then the closing message
-let autoPlay=false,cur=0,lt=0;
+let autoPlay=false,cur=0,lt=0,s1Rev=false;   // s1Rev: scene 1 second click reveals features x₁, x₂
 const stepDur=s=>s==0?3.5:s==8?15.5:s==7?NET_END:SC[s-1].t;
 const mapT=(s,l)=>{const L=Math.min(l,stepDur(s)-.001);return s==0?L:s==8?SC[6].t0+NET_END+L:SC[s-1].t0+L};
 const resetSceneState=()=>{userX1=null;lastCat=null;flipAt=-1e9;found=false;tested={};proofSeen=false;testV=null;showMath=false;$('#showmath').setAttribute('aria-pressed',false);$('#showmath').textContent='Show the mathematics'};
-function go(s){cur=(s+LAST+1)%(LAST+1);lt=0;resetSceneState();if(cur<7)net7=false;sT=mapT(cur,0);syncUI()}
-const next=()=>go(cur>=LAST?0:cur+1), prev=()=>go(Math.max(0,cur-1)), replay=()=>go(cur);
+function go(s){const from=cur;cur=(s+LAST+1)%(LAST+1);s1Rev=cur==1&&from==2;lt=0;resetSceneState();if(cur<7)net7=false;sT=mapT(cur,0);syncUI()}
+const next=()=>{if(cur==1&&!s1Rev){s1Rev=true;return}go(cur>=LAST?0:cur+1)}, prev=()=>go(Math.max(0,cur-1)), replay=()=>go(cur);
 function stepFromT(t){if(t<OPEN)return[0,t];const k=sceneOf(t),u=t-SC[k].t0;return k==6&&u>=NET_END?[8,u-NET_END]:[k+1,u]}
 function setAuto(on){if(on===autoPlay)return;
   if(on){autoPlay=true;userX1=null;sT=mapT(cur,lt)}
