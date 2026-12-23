@@ -145,6 +145,15 @@ svg#story{z-index:1;pointer-events:none}
   .top{flex-wrap:wrap}
 }
 @media (max-width:520px){.pages a span{display:none}}
+/* scene 2 operation badges: pop in, then breathe + ripple */
+.bdg .bod,.bdg .rip{transform-box:fill-box;transform-origin:center}
+.bdg .bod{filter:drop-shadow(0 0 10px var(--c))}
+.bdg.on .bod{animation:bpop .7s cubic-bezier(.3,1.9,.5,1) both,bbeat 1.6s .7s ease-in-out infinite}
+.bdg .rip{opacity:0}.bdg.on .rip{animation:brip 1.6s .5s ease-out infinite}.bdg.on .rip.r2{animation-delay:1.3s}
+@keyframes bpop{0%{transform:scale(0) rotate(-90deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes bbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes brip{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bdg.on .bod,.bdg.on .rip{animation:none}}
 </style>
 </head>
 <body>
@@ -425,11 +434,12 @@ const nSum=S('text',{x:NE.x-25,y:NE.y-28,style:'font:italic 400 24px STIX Two Te
 const nZ=S('text',{x:NE.x-25,y:NE.y+26,style:'font:400 34px STIX Two Text,Georgia,serif;fill:#9fb2ff;text-anchor:middle'},g2,'');
 const nS=S('text',{x:NE.x+78,y:NE.y+10,style:'font:italic 400 32px STIX Two Text,Georgia,serif;fill:#8d8d93;text-anchor:middle'},g2,'σ');
 /* scene 2 only: make the operations visible — × on each weighted edge, Σ (+) where they meet */
-const g2m=S('g',{opacity:0},g2);const BADGE='font:700 34px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central';
-const mulB=inp.map(I=>{const x=KX+(I.ex-KX)*.5,y=I.y+(I.ey-I.y)*.5,g=S('g',{opacity:0},g2m);S('circle',{cx:x,cy:y,r:21,fill:'#000',stroke:'#f5a33c','stroke-width':2.5},g);S('text',{x,y:y+1,style:BADGE,fill:'#f5a33c'},g,'×');return g});
-const addB=S('g',{opacity:0},g2m);{const x=NE.x-40,y=NE.y+22;S('circle',{cx:x,cy:y,r:23,fill:'#000',stroke:'#9fb2ff','stroke-width':2.5},addB);S('text',{x,y:y+1,style:BADGE,fill:'#9fb2ff'},addB,'+');
- S('text',{x,y:y+42,style:'font:600 14px Inter,system-ui,sans-serif;letter-spacing:.12em;text-anchor:middle',fill:'#9fb2ff'},addB,'ADD')}
-{const t=S('text',{x:KX+(inp[0].ex-KX)*.5,y:inp[0].y-62,style:'font:600 15px Inter,system-ui,sans-serif;letter-spacing:.12em;text-anchor:middle',fill:'#f5a33c'},g2m,'MULTIPLY');mulB.push(null)}
+const g2m=S('g',{opacity:0},g2);const BADGE='font:800 44px Inter,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central';
+const badge=(x,y,c,sym,par)=>{const g=S('g',{opacity:0},par),a=S('g',{class:'bdg',style:`--c:${c}`},g);S('circle',{class:'rip',cx:x,cy:y,r:27,fill:'none',stroke:c,'stroke-width':3},a);S('circle',{class:'rip r2',cx:x,cy:y,r:27,fill:'none',stroke:c,'stroke-width':3},a);const b=S('g',{class:'bod'},a);S('circle',{cx:x,cy:y,r:27,fill:c},b);S('text',{x,y:y+1,style:BADGE,fill:'#000'},b,sym);return g};
+const mulB=inp.map(I=>badge(KX+(I.ex-KX)*.5,I.y+(I.ey-I.y)*.5,'#f5a33c','×',g2m));
+const addB=badge(NE.x-40,NE.y+20,'#9fb2ff','+',g2m);{const x=NE.x-40,y=NE.y+20;
+ S('text',{x,y:y+48,style:'font:700 15px Inter,system-ui,sans-serif;letter-spacing:.12em;text-anchor:middle',fill:'#9fb2ff'},addB,'ADD')}
+S('text',{x:KX+(inp[0].ex-KX)*.5,y:inp[0].y-68,style:'font:700 16px Inter,system-ui,sans-serif;letter-spacing:.14em;text-anchor:middle',fill:'#f5a33c'},g2m,'MULTIPLY');
 const outL=S('line',{x1:NE.x+NE.r,y1:NE.y,x2:905,y2:NE.y,stroke:'#2c3c88','stroke-width':2.5},g2);
 const outD=S('circle',{cx:905,cy:NE.y,r:7,fill:'#8c7cf0',filter:'url(#sglow)'},g2);
 const outS=S('text',{x:735,y:NE.y-18,class:'wt',style:'font-size:21px;text-anchor:start',fill:'#f2f0ea'},g2,'');
@@ -522,7 +532,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));
   $('#outro').style.opacity=fin?1:0;if(fin){const v=u-NET_END_T,out=1-cl01((v-4.6)/.5);$$('#outro .seq div').forEach((d,i)=>{const a=cl01((v-.3-.9*i)/.5);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*14}px)`});$('#outro .concl').style.opacity=cl01((v-5)/.6)*(1-cl01((v-8.4)/.5));$('#outro .c2').style.opacity=cl01((v-8.9)/.6)*(1-cl01((v-12.4)/.5));$('#outro .fin').style.opacity=cl01((v-12.9)/.6)}head(fin?-1:k);if(k!=5)fb('');if(fin){$('.svgbox').style.opacity=1-cl01((u-NET_END_T)/.4);setEq('&nbsp;');$('#exp').style.display='none';return}
   if(k!=5)lastCat=null;
-  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';if(k!=1)vis(g2m,0);{const vb=k==1?'40 150 950 420':'0 100 1200 655';if(sv.getAttribute('viewBox')!==vb)sv.setAttribute('viewBox',vb)}inp.forEach((I,i)=>{I.pr.style.fontSize=k==1?'31px':'27px';I.pr.setAttribute('transform',k==1?`translate(0,${i?-14:16})`:'');I.wt.setAttribute('transform',k==1?`translate(0,${i?14:-16})`:'')});$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
+  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';if(k!=1){vis(g2m,0);g2m.querySelectorAll('.bdg').forEach(e=>e.classList.remove('on'))}{const vb=k==1?'40 150 950 420':'0 100 1200 655';if(sv.getAttribute('viewBox')!==vb)sv.setAttribute('viewBox',vb)}inp.forEach((I,i)=>{I.pr.style.fontSize=k==1?'31px':'27px';I.pr.setAttribute('transform',k==1?`translate(0,${i?-14:16})`:'');I.wt.setAttribute('transform',k==1?`translate(0,${i?14:-16})`:'')});$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
   const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k!=2){biasT.setAttribute('fill','#9fb2ff');biasT.style.fontSize='27px'}
   if(k!=5){panel('');viewAt=null;viewKind=''}
@@ -535,7 +545,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   if(k==0){
     setEq('&nbsp;')
   }
-  else if(k==1){const d1=cl01((u-.6)/1.6),d2=cl01((u-2.3)/1.6),hold=d2>=1;vis(g2m,1);vis(mulB[0],cl01(d1*4));vis(mulB[1],cl01(d2*4));vis(addB,hold?1:.25);
+  else if(k==1){const d1=cl01((u-.6)/1.6),d2=cl01((u-2.3)/1.6),hold=d2>=1;vis(g2m,1);vis(mulB[0],cl01(d1*4));vis(mulB[1],cl01(d2*4));vis(addB,hold?1:0);[[mulB[0],d1>0],[mulB[1],d2>0],[addB,hold]].forEach(([g,on])=>g.firstChild.classList.toggle('on',on));
     neuron({...base,inp:u/.5,dots:hold?AMB():[d1,d2],amb:hold,prod:[d1>=1,d2>=1],bias:0,z:0,sig:null,out:0});nS.setAttribute('fill','#8d8d93');
     caption('Some numbers','matter more.','A weight determines how strongly an input influences the result.');
     setEq(`<div class="note">The model <b>learned these weights from training examples</b>: w<sub>1</sub> = ${fmt(W[0])} and w<sub>2</sub> = ${fmt(W[1])} came from ${DS.tr.length} labelled animals.</div><div>${d1>0?`x<sub>1</sub>w<sub>1</sub> = ${T('0.90','i')} × ${T(fmp(W[0]),'w')}${d1>=1?` ${EQ(.9*R(W[0]),.9*W[0])} `+T(fmt(.9*W[0]),'p'):''}`:'&nbsp;'}${d2>0?` &nbsp;&nbsp; x<sub>2</sub>w<sub>2</sub> = ${T('0.80','i')} × ${T(fmp(W[1]),'w')}${d2>=1?` ${EQ(.8*R(W[1]),.8*W[1])} `+T(fmt(.8*W[1]),'p'):''}`:''}</div>${d2>=1?`<div class="note">→ next, the neuron <b>adds</b> them: ${T(fmt(.9*W[0]),'p')} + ${T(fmt(.8*W[1]),'p')} + b</div>`:''}`)}
