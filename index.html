@@ -67,7 +67,7 @@ svg#story{z-index:1;pointer-events:none}
 .s1 .nt{display:grid;justify-items:center;margin-top:.7em;font-size:.85em;color:#c9c9cf;text-align:center}.s1 .nt>span{grid-area:1/1;white-space:nowrap}
 .s1 .cq{font:400 clamp(22px,min(3.6vh,2.5vw),44px)/1.1 var(--cap);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-top:.5em}.s1 .cq b{color:var(--yel);font-weight:400}
 .s1 .tw{font:400 clamp(20px,min(3.3vh,2.3vw),40px)/1.1 var(--cap);text-transform:uppercase;color:#fff;margin-top:.45em}.s1 .tw b{color:var(--yel);font-weight:400}
-.s1 .rv{opacity:0;transition:opacity .6s}.s1.rev .rv{opacity:1}.s1.rev .hint{opacity:0}.s1 .hint{transition:opacity .4s}
+
 .cap .hd .pre{display:block;font:600 .3em var(--sans);letter-spacing:.32em;color:#d9d7d0;margin-bottom:.45em}
 .mpanel{display:none;position:absolute;z-index:5;inset:0;overflow:hidden;padding:clamp(6px,1.2vh,16px) 4%;font:400 clamp(13px,min(2.35vh,4.7cqh),27px)/1.35 var(--sans);color:#f2f0ea;pointer-events:none;text-align:center;opacity:0;flex-direction:column;align-items:center;justify-content:center}
 .mpanel .pt{font:600 clamp(11px,1.5vh,15px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--yel);margin-bottom:.5em}
@@ -155,7 +155,7 @@ svg#story{z-index:1;pointer-events:none}
 
 <section class="stage">
   <div class="cap" id="cap"><div class="lab"></div><div class="hd"></div><div class="md"></div><div class="s"></div></div>
-  <div class="svgbox"><div class="fb" id="fb"></div><div class="s1" id="s1" aria-label="Scene 1: images become numbers, numbers become features">
+  <div class="svgbox"><div class="fb" id="fb"></div><div class="s1 rev" id="s1" aria-label="Scene 1: images become numbers, numbers become features">
    <div class="lt"><section><h3>Images become numbers</h3><p>Every digital image is made of <b>pixels</b>. Each pixel’s colour is represented by <b>three numbers</b> — <span class="cr">Red</span>, <span class="cg">Green</span> and <span class="cb">Blue</span> (<b>RGB</b>) — ranging from <b>0 to 255</b>.</p></section>
    <section class="rv"><h3>Numbers become features</h3><p>Through <b>mathematical operations</b>, neural networks learn to recognise <b>patterns</b>, edges and shapes in these numbers.</p><p>For our simplified model, we represent <b>two features</b> using illustrative <b>scores between 0 and 1</b>.</p></section></div>
    <div class="rt"><div class="cards">
@@ -519,7 +519,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   $$('#scenes span').forEach((b,i)=>b.classList.toggle('on',i==k));
   $('#outro').style.opacity=fin?1:0;if(fin){const v=u-NET_END_T,out=1-cl01((v-4.6)/.5);$$('#outro .seq div').forEach((d,i)=>{const a=cl01((v-.3-.9*i)/.5);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*14}px)`});$('#outro .concl').style.opacity=cl01((v-5)/.6)*(1-cl01((v-8.4)/.5));$('#outro .c2').style.opacity=cl01((v-8.9)/.6)*(1-cl01((v-12.4)/.5));$('#outro .fin').style.opacity=cl01((v-12.9)/.6)}head(fin?-1:k);if(k!=5)fb('');if(fin){$('.svgbox').style.opacity=1-cl01((u-NET_END_T)/.4);setEq('&nbsp;');$('#exp').style.display='none';return}
   if(k!=5)lastCat=null;
-  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';if(k==0)$('#s1').classList.toggle('rev',autoPlay?u>=2.5:s1Rev);$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
+  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
   const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k!=2){biasT.setAttribute('fill','#9fb2ff');biasT.style.fontSize='27px'}
   if(k!=5){panel('');viewAt=null;viewKind=''}
@@ -598,7 +598,7 @@ const stepDur=s=>s==0?3.5:s==8?15.5:s==7?NET_END:SC[s-1].t;
 const mapT=(s,l)=>{const L=Math.min(l,stepDur(s)-.001);return s==0?L:s==8?SC[6].t0+NET_END+L:SC[s-1].t0+L};
 const resetSceneState=()=>{userX1=null;lastCat=null;flipAt=-1e9;found=false;tested={};proofSeen=false;testV=null;showMath=false;$('#showmath').setAttribute('aria-pressed',false);$('#showmath').textContent='Show the mathematics'};
 function go(s){const from=cur;cur=(s+LAST+1)%(LAST+1);s1Rev=cur==1&&from==2;lt=0;resetSceneState();if(cur<7)net7=false;sT=mapT(cur,0);syncUI()}
-const next=()=>{if(cur==1&&!s1Rev){s1Rev=true;return}go(cur>=LAST?0:cur+1)}, prev=()=>go(Math.max(0,cur-1)), replay=()=>go(cur);
+const next=()=>go(cur>=LAST?0:cur+1), prev=()=>go(Math.max(0,cur-1)), replay=()=>go(cur);
 function stepFromT(t){if(t<OPEN)return[0,t];const k=sceneOf(t),u=t-SC[k].t0;return k==6&&u>=NET_END?[8,u-NET_END]:[k+1,u]}
 function setAuto(on){if(on===autoPlay)return;
   if(on){autoPlay=true;userX1=null;sT=mapT(cur,lt)}
