@@ -37,6 +37,7 @@ svg#story{z-index:1;pointer-events:none}
 #scenes span{font:600 12px var(--mono);letter-spacing:.05em;padding:8px 11px;border-radius:999px;border:1.5px solid #3a3a42;background:none;color:#c4c4ca;cursor:pointer;text-transform:uppercase}
 #scenes span.on{color:#000;background:var(--yel);border-color:var(--yel)}
 .cap{position:relative;z-index:2;pointer-events:none;text-align:center;padding:2px 12px 0;flex:none}
+.cap .lab,.brand{display:none!important}   /* no brand or scene label above the scenes */
 .cap .lab{font:600 clamp(11px,1.25vh,15px) var(--sans);letter-spacing:.24em;color:#a9a9b0;text-transform:uppercase;text-align:left;padding-left:clamp(4px,1.5vw,30px)}
 .cap .hd{font:400 clamp(34px,min(7.4vh,5.6vw),86px)/1 var(--cap);text-transform:uppercase;letter-spacing:.01em;color:#fff;margin-top:0}
 .cap .md:empty,.cap .s:empty{display:none}.cap .md{font:500 clamp(16px,2.95vh,34px)/1.25 var(--sans);color:#fff;margin-top:.25em}
