@@ -289,12 +289,12 @@ let capKey='';
 function caption(){}   // scene statements are static (see HEADS)
 const HEADS=[   // [small label, hero title, medium line, explanation]
  ['01 — Inputs','You see <b>features</b>. AI sees <b>numbers</b>.','From the first pixel to the final prediction, mathematics is at work.',''],
- ['02 — Calculate','From numbers to a <b>probability</b>','Multiply, add, then the sigmoid turns the score into a percentage.',''],
+ ['02 — Calculate','From numbers to a <b>probability</b>','Multiply, add, turn the score into a percentage, then decide.',''],
  ['03 — Combine','One <b>score.</b>','Multiply. Add. Produce a score.','The neuron adds the weighted inputs and a bias to calculate one score.'],
  ['04 — Sigmoid','How <b>sure</b> is it?','An equation turns the score into a probability.','The sigmoid function converts the score into a number between 0% and 100%.'],
  ['03 — Decision','Where is the <b>line?</b>','A mathematical threshold determines the answer.','At least 50% cat → CAT. Otherwise → DOG.'],
- ['04 — Experiment','Can one <b>number</b> change the decision?','Mathematics predicts exactly where it changes.','Change one input. Watch the score, probability and prediction change.'],
- ['05 — Network','Many neurons. <b>One answer.</b>','One neuron calculates. Many neurons work together.','Each neuron repeats the same operations and passes its result on.']];
+ ['03 — Experiment','Can one <b>number</b> change the decision?','Mathematics predicts exactly where it changes.','Change one input. Watch the score, probability and prediction change.'],
+ ['04 — Network','Many neurons. <b>One answer.</b>','One neuron calculates. Many neurons work together.','Each neuron repeats the same operations and passes its result on.']];
 let headK=-1;function head(k){if(k===headK)return;headK=k;const c=$('#cap');if(k<0){c.style.visibility='hidden';return}c.style.visibility='visible';
   c.querySelector('.lab').innerHTML=HEADS[k][0];c.querySelector('.hd').innerHTML=HEADS[k][1];c.querySelector('.md').textContent=HEADS[k][2];c.querySelector('.s').textContent=HEADS[k][3]}
 let fbKey='';function fb(t,hot,pos){const k=(hot?'1':'0')+(pos||'')+t;if(k===fbKey)return;fbKey=k;$('#fb').className='fb'+(pos?' '+pos:'');$('#fb').innerHTML=t?`<span class="${hot?'hot':''}">${t}</span>`:''}
@@ -368,7 +368,7 @@ const ONE=(()=>{let w=[0,0],b=0;const D=DS.tr;for(let e=0;e<TRAIN.epochs;e++){le
 const oneAcc=DS.te.filter(s=>(sig(ONE.w[0]*s.x[0]+ONE.w[1]*s.x[1]+ONE.b)>=.5)==(s.y==1)).length;
 const CAT=[.9,.8],DOG=[.2,.25];
 const OPEN=4,NET_END_T=7,XS=7;   // XS: scene 1 switches from the pixel matrix to x₁, x₂  // cinematic opening title
-const SC=[{n:'Inputs',t:5},{n:'Calculate',t:11},{n:'Combine',t:0},{n:'Sigmoid',t:0},{n:'Decision',t:4},{n:'Experiment',t:12},{n:'Network',t:22.5}];  // scene 7 = 7 s network + 15.5 s closing story
+const SC=[{n:'Inputs',t:5},{n:'Calculate',t:15},{n:'Combine',t:0},{n:'Sigmoid',t:0},{n:'Decision',t:0},{n:'Experiment',t:12},{n:'Network',t:22.5}];  // scene 7 = 7 s network + 15.5 s closing story
 let acc0=OPEN;SC.forEach(s=>{s.t0=acc0;acc0+=s.t});const STORY_LEN=acc0;
 
 const sv=document.getElementById('story');
@@ -534,7 +534,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   $$('#scenes span').forEach(b=>b.classList.toggle('on',+b.dataset.sc==k));
   $('#outro').style.opacity=fin?1:0;if(fin){const v=u-NET_END_T,out=1-cl01((v-4.6)/.5);$$('#outro .seq div').forEach((d,i)=>{const a=cl01((v-.3-.9*i)/.5);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*14}px)`});$('#outro .concl').style.opacity=cl01((v-5)/.6)*(1-cl01((v-8.4)/.5));$('#outro .c2').style.opacity=cl01((v-8.9)/.6)*(1-cl01((v-12.4)/.5));$('#outro .fin').style.opacity=cl01((v-12.9)/.6)}head(fin?-1:k);if(k!=5)fb('');if(fin){$('.svgbox').style.opacity=1-cl01((u-NET_END_T)/.4);setEq('&nbsp;');$('#exp').style.display='none';return}
   if(k!=5)lastCat=null;
-  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';if(k!=1){vis(g2m,0);g2m.querySelectorAll('.bdg').forEach(e=>e.classList.remove('on'))}{const ar=sv.clientWidth/sv.clientHeight,side=k==1&&ar>=2.4,gs=ar>=4?.9:.62,f=k==1?ease(cl01((u-7.3)/.9)):0,Z=[40,150,950,420],F=side?[5,150,Math.round(975+840*gs+105),420]:[60,150,1000,605],vb=k==1?Z.map((v,i)=>(v+(F[i]-v)*f).toFixed(1)).join(' '):'0 100 1200 655';if(sv.getAttribute('viewBox')!==vb)sv.setAttribute('viewBox',vb)}inp.forEach((I,i)=>{I.pr.style.fontSize=k==1?'31px':'27px';I.pr.setAttribute('transform',k==1?`translate(0,${i?-14:16})`:'');I.wt.setAttribute('transform',k==1?`translate(0,${i?14:-16})`:'')});$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
+  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';if(k!=1){vis(g2m,0);g2m.querySelectorAll('.bdg').forEach(e=>e.classList.remove('on'))}{const ar=sv.clientWidth/sv.clientHeight,side=k==1&&ar>=2.4,gs=ar>=4?.9:.62,f=k==1?ease(cl01((u-7.3)/.9)):0,Z=[40,150,950,420],F=side?[5,150,Math.round(975+840*gs+105),420]:[60,150,1000,605],D=side?[F[0],100,F[2],475]:[0,100,1200,655],g=k==1?ease(cl01((u-11)/.9)):0,vb=k==1?Z.map((v,i)=>{const a=v+(F[i]-v)*f;return (a+(D[i]-a)*g).toFixed(1)}).join(' '):'0 100 1200 655';if(sv.getAttribute('viewBox')!==vb)sv.setAttribute('viewBox',vb)}inp.forEach((I,i)=>{I.pr.style.fontSize=k==1?'31px':'27px';I.pr.setAttribute('transform',k==1?`translate(0,${i?-14:16})`:'');I.wt.setAttribute('transform',k==1?`translate(0,${i?14:-16})`:'')});$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
   const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k!=2){biasT.setAttribute('fill','#9fb2ff');biasT.style.fontSize='27px'}
   if(k!=5){panel('');viewAt=null;viewKind=''}
@@ -549,14 +549,15 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
     setEq('&nbsp;')
   }
   else if(k==1){   // one page: MULTIPLY (0–4.2 s) → ADD + bias (4.2–7.3 s) → SIGMOID (7.3–11 s)
-    const d1=cl01((u-.6)/1.6),d2=cl01((u-2.3)/1.6),mulDone=u>=4.2,n=u<4.9?2:u<5.9?3:4,addOn=mulDone&&n<4,sOn=u>=7.3,kk=cl01((u-7.5)/1.8),z=W[0]*CAT[0]+W[1]*CAT[1]+B,pOn=u>=9.4;
+    const d1=cl01((u-.6)/1.6),d2=cl01((u-2.3)/1.6),mulDone=u>=4.2,n=u<4.9?2:u<5.9?3:4,addOn=mulDone&&n<4,sOn=u>=7.3,kk=cl01((u-7.5)/1.8),z=W[0]*CAT[0]+W[1]*CAT[1]+B,pOn=u>=9.4,dOn=u>=11,side=sv.clientWidth/sv.clientHeight>=2.4;
     vis(g2m,1);vis(mulB[0],cl01(d1*4));vis(mulB[1],cl01(d2*4));vis(addB,addOn?1:0);vis(sigB,sOn?1:0);
     [[mulB[0],d1>0],[mulB[1],d2>0],[addB,addOn],[sigB,sOn]].forEach(([g,on])=>g.firstChild.classList.toggle('on',on));
-    neuron({...base,inp:u/.5,dots:d2>=1?AMB():[d1,d2],amb:d2>=1,prod:[d1>=1,d2>=1],bias:mulDone&&n>=3,z:mulDone&&n>=4,sig:sOn?kk:null,out:0});nS.setAttribute('fill',sOn?'#f2c21a':'#8d8d93');
+    neuron({...base,inp:u/.5,dots:d2>=1?AMB():[d1,d2],amb:d2>=1,prod:[d1>=1,d2>=1],bias:mulDone&&n>=3,z:mulDone&&n>=4,sig:sOn&&!(dOn&&side)?kk:null,out:dOn?1:0});nS.setAttribute('fill',sOn?'#f2c21a':'#8d8d93');
     biasT.setAttribute('fill',mulDone&&n==3?'#f2c21a':'#9fb2ff');biasT.style.fontSize=mulDone&&n==3?'36px':'27px';
     const prod=`<div>${d1>0?`x<sub>1</sub>w<sub>1</sub> = ${T('0.90','i')} × ${T(fmp(W[0]),'w')}${d1>=1?` ${EQ(.9*R(W[0]),.9*W[0])} `+T(fmt(.9*W[0]),'p'):''}`:'&nbsp;'}${d2>0?` &nbsp;&nbsp; x<sub>2</sub>w<sub>2</sub> = ${T('0.80','i')} × ${T(fmp(W[1]),'w')}${d2>=1?` ${EQ(.8*R(W[1]),.8*W[1])} `+T(fmt(.8*W[1]),'p'):''}`:''}</div>`;
     if(!mulDone)setEq(`<div class="note"><b>① Multiply.</b> The model <b>learned these weights from training examples</b>: w<sub>1</sub> = ${fmt(W[0])} and w<sub>2</sub> = ${fmt(W[1])} came from ${DS.tr.length} labelled animals.</div>`+prod);
     else if(!sOn)setEq(`<div class="note"><b>② Add.</b> The neuron adds the two products and the bias b = ${fmt(B)} (also learned) to get one score z.</div>`+prod+eqTerms(base,n));
+    else if(dOn)setEq(`<div class="note"><b>④ Decide.</b> A threshold turns the probability into an answer: at least 50% → CAT, otherwise → DOG.</div>`+eqTerms(base,5,false)+`<div>P(cat) = ${T((sig(z)*100).toFixed(1)+'%','c')} ≥ 50% &nbsp;⇒&nbsp; ${NOW(T('CAT','c'),true)}</div>`);
     else setEq(`<div class="note"><b>③ Sigmoid.</b> σ(z) = 1 / (1 + e<sup>−z</sup>) turns the score into a probability between 0 and 1.</div>`+eqTerms(base,pOn?5:4,false)+(pOn?`<div>P(cat) = ${sig(z).toFixed(3)} = ${NOW(T((sig(z)*100).toFixed(1)+'%','c'),true)} &nbsp;<span class="note">→ a probability, sent to the decision</span></div>`:''))}
   else if(k==2){const n=u<1.2?1:u<2.4?2:u<3.6?3:4;
     neuron({...base,bias:n>=3,z:n>=4,sig:null,out:0,dots:AMB(),amb:1});nS.setAttribute('fill','#8d8d93');
@@ -615,22 +616,26 @@ fitVB();
 /* steps: 0 = opening title · 1–7 = the seven scenes · 8 = closing message.
    Manual mode (default): a cur animates once, then holds until the presenter moves on. */
 const LAST=8,NET_END=7;   // scene 7 = 7 s network, then the closing message
-let autoPlay=false,cur=0,lt=0,s1Rev=false;   // s1Rev: scene 1 second click reveals features x₁, x₂
+let autoPlay=false,cur=0,lt=0,s1Rev=false,sub=0;   // sub: stage inside the Calculate page (0 multiply · 1 add · 2 sigmoid · 3 decide)
+const STG=[0,4.2,7.3,11,15],CALC=2,stageOf=l=>l<STG[1]?0:l<STG[2]?1:l<STG[3]?2:3;   // s1Rev: scene 1 second click reveals features x₁, x₂
 const stepDur=s=>s==0?3.5:s==8?15.5:s==7?NET_END:SC[s-1].t;
 const mapT=(s,l)=>{const L=Math.min(l,stepDur(s)-.001);return s==0?L:s==8?SC[6].t0+NET_END+L:SC[s-1].t0+L};
 const resetSceneState=()=>{userX1=null;lastCat=null;flipAt=-1e9;found=false;tested={};proofSeen=false;testV=null;showMath=false;$('#showmath').setAttribute('aria-pressed',false);$('#showmath').textContent='Show the mathematics'};
-function go(s){const from=cur;cur=(s+LAST+1)%(LAST+1);s1Rev=cur==1&&from==2;lt=0;resetSceneState();if(cur<7)net7=false;sT=mapT(cur,0);syncUI()}
+function go(s){const from=cur;cur=(s+LAST+1)%(LAST+1);s1Rev=cur==1&&from==2;lt=0;sub=0;resetSceneState();if(cur<7)net7=false;sT=mapT(cur,0);syncUI()}
 const skip=n=>n>0&&n<LAST&&stepDur(n)<=0;   // merged scenes have zero length
-const next=()=>{let n=cur>=LAST?0:cur+1;while(skip(n))n++;go(n)}, prev=()=>{let n=Math.max(0,cur-1);while(skip(n))n--;go(n)}, replay=()=>go(cur);
+/* the Calculate page waits for NEXT between its four stages */
+const next=()=>{if(cur==CALC&&sub<3){sub++;lt=STG[sub];return}let n=cur>=LAST?0:cur+1;while(skip(n))n++;go(n)},
+      prev=()=>{if(cur==CALC&&sub>0){sub--;lt=STG[sub];return}const back=cur>CALC;let n=Math.max(0,cur-1);while(skip(n))n--;go(n);if(n==CALC&&back){sub=3;lt=STG[3]}},
+      replay=()=>{if(cur==CALC){resetSceneState();lt=STG[sub]}else go(cur)};
 function stepFromT(t){if(t<OPEN)return[0,t];const k=sceneOf(t),u=t-SC[k].t0;return k==6&&u>=NET_END?[8,u-NET_END]:[k+1,u]}
 function setAuto(on){if(on===autoPlay)return;
   if(on){autoPlay=true;userX1=null;sT=mapT(cur,lt)}
-  else{autoPlay=false;const[s,l]=stepFromT(sT);if(s==6&&userX1==null)userX1=q3(x1At(l));cur=s;lt=l}
+  else{autoPlay=false;const[s,l]=stepFromT(sT);if(s==6&&userX1==null)userX1=q3(x1At(l));cur=s;lt=l;sub=s==CALC?stageOf(l):0}
   $('#auto').checked=autoPlay;syncUI()}
 function syncUI(){$('#next').textContent=!autoPlay&&cur>=LAST?'↺ RESTART':'NEXT →';$('#prev').disabled=!autoPlay&&cur==0}
 function frame(now){const dt=last==null?0:Math.min(.1,(now-last)/1000);last=now;
   if(autoPlay){sT+=dt;if(sT>=STORY_LEN){sT=0;net7=false;lastCat=null}const[s]=stepFromT(sT);if(s!==cur){cur=s;syncUI()}}
-  else{lt+=dt*(cur==8?1:.8);sT=mapT(cur,lt)}   // presenter mode: 25 % slower
+  else{lt+=dt*(cur==8?1:.8);if(cur==CALC)lt=Math.min(lt,STG[sub+1]-.001);sT=mapT(cur,lt)}   // presenter mode: 25 % slower
   storyRender(sT);requestAnimationFrame(frame)}
 const tap=(el,f)=>el.addEventListener('click',()=>{f();el.blur()});
 tap($('#next'),()=>{if(autoPlay)setAuto(false);next()});
