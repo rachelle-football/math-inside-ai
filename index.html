@@ -72,6 +72,15 @@ main{display:grid;grid-template-columns:24fr 48fr 28fr;min-height:0;padding:0 1.
 
 /* centre: the mathematics */
 .c{padding-left:1.4rem;padding-right:1.4rem}
+/* the key result of the experiment */
+.win{position:absolute;left:1rem;right:1rem;top:.6rem;z-index:7;background:rgba(0,0,0,.94);border:2px solid var(--yel);border-radius:1rem;padding:1.3rem 1.6rem 1.2rem;text-align:center;box-shadow:0 0 4rem rgba(242,194,26,.25);animation:opin .5s ease}
+.win .wt1{font:400 3.3rem/1.02 var(--cap);text-transform:uppercase;letter-spacing:.01em}
+.win .wt2{font:italic 1.45rem/1.3 var(--math);color:#d9d7d0;margin-top:.6rem}
+.wtab{margin:1rem auto 0;border-collapse:collapse;font:600 1.35rem var(--sans)}
+.wtab th{font:700 .85rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:.3rem 1.4rem;border-bottom:1px solid var(--line)}
+.wtab td{padding:.45rem 1.4rem;font-family:var(--num)}
+.wtab .c{color:var(--cat)}.wtab .d{color:var(--dog)}
+.win .x{position:absolute;top:.4rem;right:.8rem;font-size:1.6rem;color:var(--mute)}
 #neuron{flex:1 1 auto;min-height:6rem;width:100%;display:block}
 #neuron text{font-family:var(--math)}
 .grp{transition:opacity .35s}
@@ -206,6 +215,12 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
   <!-- CENTRE · the mathematics -->
   <section class="col c" aria-labelledby="hC">
     <h2 id="hC" class="sr">The mathematics behind the decision</h2>
+    <div class="win" id="win" hidden role="status" aria-live="polite">
+      <button class="x" id="winX" aria-label="Close">×</button>
+      <div class="wt1">A change of just <span class="y">0.001</span> reversed the decision.</div>
+      <div class="wt2">The prediction changed precisely where mathematics predicted it would.</div>
+      <table class="wtab"><thead><tr><th>x₁ (input)</th><th>P(Cat)</th><th>Decision</th></tr></thead><tbody id="wbody"></tbody></table>
+    </div>
     <svg id="neuron" viewBox="0 0 1000 370" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Artificial neuron: two inputs are multiplied by two weights, added with the bias, passed through the sigmoid, giving the output"></svg>
     <div class="steps" id="steps" role="tablist" aria-label="The four operations">
       <button class="st" data-s="mult" style="--sc:var(--prod)"><b>01</b>Multiplication</button>
@@ -302,6 +317,7 @@ const D3=v=>(+v).toFixed(3),D2=v=>(+v).toFixed(2),R=Number;
 const neg=s=>s.replace('-','−');
 const xs=v=>st.exp?D3(v):D2(v);                    // inputs: 2 decimals for the demonstration, 3 while the slider moves
 function zs(z){let d=3,s;do{s=z.toFixed(d);d++}while(d<7&&(+s===0||(+s<0)!==(z<0)));return s}       // never shows 0.000 or a wrong sign
+function ss(P){let d=4,s;do{s=P.toFixed(d);d++}while(d<8&&((+s>=.5)!==(P>=.5)||+s===.5&&P!==.5));return s}   // sigmoid value, never a misleading 0.5000
 function ps(P){let d=2,s;do{s=(P*100).toFixed(d);d++}while(d<7&&((+s>=50)!==(P>=.5)));return s}    // never shows "50.00% < 50%"
 const w1s=D3(W1),w2s=D3(W2),bs=D3(B);
 
@@ -403,35 +419,39 @@ function render(){
   // neuron
   vIn[0].textContent=x1t;vIn[1].textContent=x2t;
   vProd[0].textContent='x₁w₁ ≈ '+neg(p1t);vProd[1].textContent='x₂w₂ ≈ '+neg(p2t);
-  vZ.textContent='z ≈ '+neg(zt);vS.textContent='σ(z) ≈ '+(r.P).toFixed(4);
+  vZ.textContent='z ≈ '+neg(zt);vS.textContent='σ(z) ≈ '+ss(r.P);
   vOut.textContent=Pt+'%';vOut.style.fill=cat?'#3ddc84':'#ff5a5a';vOutL.textContent=cat?'P(CAT) ≥ 50% → CAT':'P(CAT) < 50% → DOG';vOutL.style.fill=cat?'#3ddc84':'#ff5a5a';
   G.ineq.querySelector('circle').setAttribute('fill',cat?'#3ddc84':'#ff5a5a');
   dots[0].t.textContent=x1t;dots[1].t.textContent=x2t;dots[2].t.textContent=p1t;dots[3].t.textContent=p2t;dots[4].t.textContent='';dots[5].t.textContent=(r.P).toFixed(4);dots[6].t.textContent='';
   // formulas (KaTeX)
-  const eqP1=(+(R(x1t)*R(w1s)).toFixed(3)===+p1t)?'=':'\\approx',eqP2=(+(R(x2t)*R(w2s)).toFixed(3)===+p2t)?'=':'\\approx';
+  const exact=(a,b,c)=>Math.abs(+(R(a)*R(b)).toFixed(9)-R(c))<1e-12,eqP1=exact(x1t,w1s,p1t)?'=':'\\approx',eqP2=exact(x2t,w2s,p2t)?'=':'\\approx';
   M('m1a',`x_1w_1 = ${TC(C.in,x1t)} \\times ${TC(C.w,w1s)} ${eqP1} ${TC(C.p,p1t)}`);
   M('m1b',`x_2w_2 = ${TC(C.in,x2t)} \\times ${TC(C.w,w2s)} ${eqP2} ${TC(C.p,p2t)}`);
   M('m2a',`z = ${TC(C.p,'x_1w_1')} + ${TC(C.p,'x_2w_2')} + ${TC(C.b,'b')}`);
   const zFromShown=+(R(p1t)+R(p2t)+R(bs)).toFixed(3),eqZ=zFromShown===+zt?'=':'\\approx';
   M('m2b',`z \\approx ${TC(C.p,p1t)} + ${TC(C.p,p2t)} - ${TC(C.b,D3(-B))} ${eqZ} ${TC(C.z,zt)}`);
-  M('m3a',`P(\\text{cat}) = \\dfrac{1}{1+e^{-z}}`);
-  M('m3b',`= \\dfrac{1}{1+e^{-${r.z<0?`(${TC(C.z,zt)})`:TC(C.z,zt)}}} \\approx ${TC(cat?C.cat:C.dog,Pt+'\\%')}`);
+  M('m3a',`\\sigma(z) = \\dfrac{1}{1+e^{-z}}`);
+  M('m3b',`= \\dfrac{1}{1+e^{-${r.z<0?`(${TC(C.z,zt)})`:TC(C.z,zt)}}} \\approx ${TC(C.P,ss(r.P))}`);
   M('m4a',`P \\ge 50\\% \\Rightarrow \\text{CAT} \\qquad P < 50\\% \\Rightarrow \\text{DOG}`);
-  M('m4b',`${TC(cat?C.cat:C.dog,Pt+'\\%')} ${cat?'\\ge':'<'} 50\\% \\;\\Rightarrow\\; ${TC(cat?C.cat:C.dog,'\\textbf{'+(cat?'CAT':'DOG')+'}')}`);
+  M('m4b',`${TC(C.P,ss(r.P))} = ${TC(cat?C.cat:C.dog,Pt+'\\%')} ${cat?'\\ge':'<'} 50\\% \\;\\Rightarrow\\; ${TC(cat?C.cat:C.dog,'\\textbf{'+(cat?'CAT':'DOG')+'}')}`);
   // right
   const ci=ORD.indexOf(st.focus),hasP=ci>=2,hasD=ci>=3;
   $('#photo').classList.toggle('dog',hasD&&!cat);$('#photo').classList.toggle('wait',!hasD);$('#imCat').style.opacity=hasD&&cat?1:0;$('#imDog').style.opacity=hasD&&!cat?1:0;
-  $('#pk').textContent=!hasP?'P(CAT)':(hasD&&!cat)?'P(DOG) = 1 − P(CAT)':'P(CAT)';
-  $('#pct').textContent=!hasP?'?':((hasD&&!cat?Pdog:Pt)+'%');$('#pct').classList.toggle('dog',hasP&&(hasD?!cat:!cat));$('#pct').style.color=hasP?'':'#3a3a40';
+  $('#pk').textContent=!hasP?'σ(z)':!hasD?'σ(z)':!cat?'P(DOG) = 1 − P(CAT)':'P(CAT)';
+  $('#pct').textContent=!hasP?'?':!hasD?ss(r.P):((cat?Pt:Pdog)+'%');$('#pct').classList.toggle('dog',hasD&&!cat);$('#pct').style.color=!hasP?'#3a3a40':!hasD?'#c4b8ff':'';
   $('#dec').textContent=hasD?(cat?'CAT':'DOG'):(hasP?'Decide in step 04':'Waiting for the maths…');$('#dec').style.color=hasD?(cat?'var(--cat)':'var(--dog)'):'#55555c';$('#dec').style.fontSize=hasD?'':'1.2rem';
-  $('#both').innerHTML=!hasP?'Press <b>NEXT</b> in the middle: multiply, add, sigmoid, then decide.':`<b style="color:var(--cat)">P(Cat) ≈ ${Pt}%</b> &nbsp;·&nbsp; <b style="color:var(--dog)">P(Dog) ≈ ${Pdog}%</b><br>z ≈ ${neg(zt)} &nbsp;→&nbsp; ${cat?'above':'below'} the 50% threshold`;
+  $('#both').innerHTML=!hasP?'Press <b>NEXT</b> in the middle: multiply, add, sigmoid, then decide.':!hasD?`σ(z) ≈ ${ss(r.P)} &nbsp;·&nbsp; z ≈ ${neg(zt)}<br>The decision comes in step 04.`:`<b style="color:var(--cat)">P(Cat) ≈ ${Pt}%</b> &nbsp;·&nbsp; <b style="color:var(--dog)">P(Dog) ≈ ${Pdog}%</b><br>z ≈ ${neg(zt)} &nbsp;→&nbsp; ${cat?'above':'below'} the 50% threshold`;
   [gPt,gV,gH,gLab].forEach(e=>e.style.visibility=hasP?'visible':'hidden');
   // experiment controls
   const sl=$('#x1');if(+sl.value!==st.x1)sl.value=st.x1;sl.style.setProperty('--p',st.x1*100+'%');$('#x1v').textContent=D3(st.x1);
   $('#x2b').textContent=st.exp?'x₂ = 0.50 FIXED':'x₂ = 0.80';$('#x2b').classList.toggle('on',st.exp);
   $('#start').hidden=st.exp;
   renderProof(r);
+  // remember the two tests; when both are done, show the key result
+  if(st.exp)[TL,TH].forEach(t=>{if(Math.abs(st.x1-t)<1e-9)tested2[t]=r});
+  if(tested2[TL]&&tested2[TH]&&!winShown){winShown=true;$('#wbody').innerHTML=[TL,TH].map(t=>{const q=tested2[t];return `<tr><td>${D3(t)}</td><td class="${q.cat?'c':'d'}">${ps(q.P)}%</td><td class="${q.cat?'c':'d'}">${q.cat?'🟢 CAT':'🔴 DOG'}</td></tr>`}).join('');$('#win').hidden=false}
   window.__r=r}
+let tested2={},winShown=false;
 
 /* ===== the mathematics of the decision boundary (opens over the left column) ===== */
 $('#tests').innerHTML=[TL,TH].map(v=>`<button class="btn" data-t="${v}">Test ${D3(v)}</button>`).join('');
@@ -452,7 +472,8 @@ $('#x1').addEventListener('input',e=>{startExp();st.x1=+(+e.target.value).toFixe
 $('#showM').onclick=()=>{const p=$('#proof'),open=p.hidden;p.hidden=!open;$('#showM').setAttribute('aria-expanded',open);if(open)startExp();render()};
 $('#proofX').onclick=()=>{$('#proof').hidden=true;$('#showM').setAttribute('aria-expanded',false)};
 $('#tests').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;startExp();st.x1=+b.dataset.t;render()});
-function reset(){st.x1=DEF.x1;st.x2=DEF.x2;st.exp=false;setFocus('mult');$('#proof').hidden=true;$('#showM').setAttribute('aria-expanded',false);closePops();render()}
+$('#winX').onclick=()=>{$('#win').hidden=true};
+function reset(){tested2={};winShown=false;$('#win').hidden=true;st.x1=DEF.x1;st.x2=DEF.x2;st.exp=false;setFocus('mult');$('#proof').hidden=true;$('#showM').setAttribute('aria-expanded',false);closePops();render()}
 $('#reset').onclick=reset;
 // presenter: click any operation (any order) — highlight formula + neuron part + signal; nothing else changes
 /* centre only: one operation at a time — the neuron builds up (done = full, current = glowing, next = dim) */
@@ -465,7 +486,7 @@ function setFocus(op){op=op||'mult';st.focus=op;const ci=ORD.indexOf(op);
 const stepBy=d=>{closePops();setFocus(ORD[(ORD.indexOf(st.focus)+d+4)%4])};
 $('#nextOp').onclick=()=>stepBy(1);
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('.st');if(b){closePops();setFocus(b.dataset.s)}});
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(!$('#ovl').hidden){if(e.key==='Escape')closeNet();return}const k={1:'mult',2:'add',3:'exp',4:'ineq'}[e.key];if(k)setFocus(k);else if(e.key==='PageDown'||(e.key==='ArrowRight'&&e.target.type!=='range')){e.preventDefault();stepBy(1)}else if(e.key==='PageUp'||(e.key==='ArrowLeft'&&e.target.type!=='range')){e.preventDefault();stepBy(-1)}else if(e.key==='Escape'){closePops();$('#proof').hidden=true}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(!$('#ovl').hidden){if(e.key==='Escape')closeNet();return}const k={1:'mult',2:'add',3:'exp',4:'ineq'}[e.key];if(k)setFocus(k);else if(e.key==='PageDown'||(e.key==='ArrowRight'&&e.target.type!=='range')){e.preventDefault();stepBy(1)}else if(e.key==='PageUp'||(e.key==='ArrowLeft'&&e.target.type!=='range')){e.preventDefault();stepBy(-1)}else if(e.key==='Escape'){closePops();$('#proof').hidden=true;$('#win').hidden=true}});
 // scientists: small portraits reveal name + contribution
 const SCI={cauchy:['Augustin-Louis Cauchy · 1847','Proposed stepping “downhill” to solve equations: the idea of gradient descent. Our weights w₁ and w₂ were found this way, from 46 labelled animals.'],
   mp:['Warren McCulloch & Walter Pitts · 1943','First mathematical model of a neuron that combines its inputs.'],
@@ -520,7 +541,7 @@ function frame(now){
     gPt.setAttribute('cx',px);gPt.setAttribute('cy',py);gPt.setAttribute('fill',r.cat?'#f5a33c':'#ff8a5a');
     gV.setAttribute('x1',px);gV.setAttribute('x2',px);gV.setAttribute('y1',GY0);gV.setAttribute('y2',py);gH.setAttribute('x1',GX0);gH.setAttribute('x2',px);gH.setAttribute('y1',py);gH.setAttribute('y2',py);
     const right=px>GX1-150;gLab.setAttribute('x',right?px-12:px+12);gLab.setAttribute('y',r.cat?(py<GY1+40?py+24:py-12):Math.min(GY0-8,py+24));gLab.style.textAnchor=right?'end':'start';
-    gLab.textContent=`z ≈ ${neg(zs(r.z))} · P(Cat) ≈ ${ps(r.P)}%`;
+    gLab.textContent=ORD.indexOf(st.focus)<3?`z ≈ ${neg(zs(r.z))} · σ ≈ ${ss(r.P)}`:`z ≈ ${neg(zs(r.z))} · P(Cat) ≈ ${ps(r.P)}%`;
     if(netOn&&netParts){netValues();const v=RM?.999:((now-netT0)/1000/3.2)%1;netParts.E.forEach(e=>{const [a,b]=e.L==1?[.05,.45]:[.55,.95],on=v>=a&&v<=b;if(!on){e.dot.setAttribute('opacity',0);return}const k=(v-a)/(b-a);e.dot.setAttribute('transform',`translate(${lerp(e.x1,e.x2,k)},${lerp(e.y1,e.y2,k)})`);e.dot.setAttribute('opacity',Math.min(1,Math.min(k,1-k)*8))})}
   }
   requestAnimationFrame(frame)}
