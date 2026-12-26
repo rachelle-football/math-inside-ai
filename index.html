@@ -33,7 +33,7 @@ header .pages{grid-column:3;justify-self:end;display:flex;gap:.4rem;font:500 .95
 .hero p{font:italic 400 1.35rem/1.3 var(--math);color:#d9d7d0;margin-top:.3rem}
 
 /* ---------- workspace: three connected columns ---------- */
-main{display:grid;grid-template-columns:24fr 48fr 28fr;min-height:0;padding:0 1.2rem;gap:0}
+main{display:grid;grid-template-columns:27fr 45fr 28fr;min-height:0;padding:0 1.2rem;gap:0}
 .col{min-height:0;padding:.6rem 1.2rem .4rem;display:flex;flex-direction:column;position:relative}
 .col+.col{border-left:1px solid var(--line)}
 .col h2{font:400 1.45rem/1 var(--cap);letter-spacing:.06em;text-transform:uppercase;color:var(--yel);margin-bottom:.7rem;white-space:nowrap}
@@ -42,7 +42,11 @@ main{display:grid;grid-template-columns:24fr 48fr 28fr;min-height:0;padding:0 1.
 /* left: from pixels to numbers */
 .l .lead{font-size:1.05rem;line-height:1.4;color:#d9d7d0}
 .l .lead b{color:#fff;font-weight:600}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.8rem 0 .3rem}
+.pics{display:flex;flex-direction:column;gap:.75rem;margin:.75rem 0 .5rem}
+.prow{display:grid;grid-template-columns:58% minmax(0,1fr);gap:.8rem;align-items:center;margin:0}
+.prow figcaption{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.prow .cap{font:600 .8rem var(--sans);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.prow .feat{margin-top:.35rem}
 .pcard{display:flex;flex-direction:column;gap:.35rem;min-width:0}
 .pic{position:relative;aspect-ratio:3/2;cursor:crosshair;border-radius:.6rem;overflow:hidden;background:#111}
 .pic.static{cursor:default}.pic.static .mk,.pic.static .mag,.pic.static svg{display:none}
@@ -51,14 +55,14 @@ main{display:grid;grid-template-columns:24fr 48fr 28fr;min-height:0;padding:0 1.
 .pic .mag{position:absolute;top:6%;right:5%;width:34%;aspect-ratio:1;image-rendering:pixelated;border:2px solid #fff;background:#000;pointer-events:none}
 .pic svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .pcard .cap{font:600 .8rem var(--sans);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
-.rgb{display:flex;gap:.35rem;font:500 .9rem var(--num)}
+.rgb{display:flex;gap:.3rem;font:500 .85rem var(--num)}
 .rgb span{flex:1;text-align:center;padding:.2em 0;border-radius:.3em;background:#121214;color:#cfcfd4}
 .rgb .r b{color:#ff6b6b}.rgb .g b{color:#6bdc7a}.rgb .b b{color:#6b9bff}
 .rgb b{font-weight:700}
 .rgbnote{font:500 .82rem var(--sans);color:var(--mute);margin-top:.1rem}
 .feats{margin-top:auto;display:flex;flex-direction:column;gap:.55rem;padding-top:.6rem;border-top:1px solid var(--line)}
 .feat .fl{font:700 .9rem var(--sans);letter-spacing:.14em;color:#d9d7d0}
-.feat .fv{font:italic 400 3.1rem/1.05 var(--math);color:var(--in);white-space:nowrap}
+.feat .fv{font:italic 400 2.6rem/1.05 var(--math);color:var(--in);white-space:nowrap}
 .feat .fv sub{font-size:.55em}
 .feat .fx{font:700 .75rem var(--sans);letter-spacing:.14em;color:#000;background:var(--yel);border-radius:.3em;padding:.2em .5em;margin-left:.5em;vertical-align:middle;font-style:normal}
 .l .note{font-size:.85rem;line-height:1.35;color:var(--mute);margin-top:.5rem}
@@ -73,15 +77,15 @@ main{display:grid;grid-template-columns:24fr 48fr 28fr;min-height:0;padding:0 1.
 /* centre: the mathematics */
 .c{padding-left:1.4rem;padding-right:1.4rem}
 /* the key result of the experiment */
-.win{position:absolute;left:1rem;right:1rem;top:.6rem;z-index:7;background:rgba(0,0,0,.94);border:2px solid var(--yel);border-radius:1rem;padding:1.3rem 1.6rem 1.2rem;text-align:center;box-shadow:0 0 4rem rgba(242,194,26,.25);animation:opin .5s ease}
-.win .wt1{font:400 3.3rem/1.02 var(--cap);text-transform:uppercase;letter-spacing:.01em}
-.win .wt2{font:italic 1.45rem/1.3 var(--math);color:#d9d7d0;margin-top:.6rem}
-.wtab{margin:1rem auto 0;border-collapse:collapse;font:600 1.35rem var(--sans)}
-.wtab th{font:700 .85rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:.3rem 1.4rem;border-bottom:1px solid var(--line)}
-.wtab td{padding:.45rem 1.4rem;font-family:var(--num)}
+.win{position:relative;flex:none;margin-top:.6rem;background:#0b0a05;border:2px solid var(--yel);border-radius:1rem;padding:.8rem 1.4rem .8rem;text-align:center;box-shadow:0 0 4rem rgba(242,194,26,.25);animation:opin .5s ease}
+.win .wt1{font:400 2.5rem/1.02 var(--cap);text-transform:uppercase;letter-spacing:.01em}
+.win .wt2{font:italic 1.2rem/1.3 var(--math);color:#d9d7d0;margin-top:.3rem}
+.wtab{margin:.45rem auto 0;border-collapse:collapse;font:600 1.35rem var(--sans)}
+.wtab th{font:700 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:.15rem 1.4rem;border-bottom:1px solid var(--line)}
+.wtab td{padding:.15rem 1.4rem;font-family:var(--num)}
 .wtab .c{color:var(--cat)}.wtab .d{color:var(--dog)}
 .win .x{position:absolute;top:.4rem;right:.8rem;font-size:1.6rem;color:var(--mute)}
-#neuron{flex:1 1 auto;min-height:6rem;width:100%;display:block}
+#neuron{flex:0 1 auto;aspect-ratio:1036/375;min-height:6rem;width:100%;display:block}
 #neuron text{font-family:var(--math)}
 .grp{transition:opacity .35s}
 #neuron.f-mult .g-mult .lit,#neuron.f-add .g-add .lit,#neuron.f-exp .g-exp .lit,#neuron.f-ineq .g-ineq .lit{filter:url(#glow)}
@@ -192,17 +196,15 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
     <h2 id="hL">From pixels to numbers</h2>
     <p class="lead">Each pixel is represented by <b>three numbers</b>: <b style="color:#ff6b6b">Red</b>, <b style="color:#6bdc7a">Green</b> and <b style="color:#6b9bff">Blue</b>. Neural networks use mathematical operations to recognise <b>patterns</b> and <b>shapes</b>.</p>
     <div class="pics">
-      <figure class="pcard"><div class="pic" title="Click to inspect a pixel"><img src="img/ear-hd.webp" alt="Close-up of a cat's pointed ear" crossorigin="anonymous"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line stroke="#fff" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg><span class="mk"></span><canvas class="mag" width="90" height="90"></canvas></div>
-        <figcaption class="cap">Ear · pixel colour</figcaption><div class="rgb"><span class="r">R <b>–</b></span><span class="g">G <b>–</b></span><span class="b">B <b>–</b></span></div></figure>
-      <figure class="pcard" data-static="1"><div class="pic static"><img src="img/nose-hd.webp" alt="Close-up of a cat's nose with one pixel magnified" crossorigin="anonymous"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line stroke="#fff" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg><span class="mk"></span><canvas class="mag" width="90" height="90"></canvas></div>
-        <figcaption class="cap">Nose · pixel colour</figcaption><div class="rgb"><span class="r">R <b>–</b></span><span class="g">G <b>–</b></span><span class="b">B <b>–</b></span></div></figure>
+      <figure class="prow"><div class="pic" title="Click to inspect a pixel"><img src="img/ear-hd.webp" alt="Close-up of a cat's pointed ear" crossorigin="anonymous"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line stroke="#fff" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg><span class="mk"></span><canvas class="mag" width="90" height="90"></canvas></div>
+        <figcaption><div class="cap">Ear · one pixel</div><div class="rgb"><span class="r">R <b>–</b></span><span class="g">G <b>–</b></span><span class="b">B <b>–</b></span></div>
+          <div class="feat"><div class="fl">POINTED EARS</div><div class="fv" id="fx1">x<sub>1</sub> = 0.90</div></div></figcaption></figure>
+      <figure class="prow"><div class="pic" title="Click to inspect a pixel"><img src="img/nose-live.webp" alt="Close-up of a cat's nose (illustration)" crossorigin="anonymous"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><line stroke="#fff" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg><span class="mk"></span><canvas class="mag" width="90" height="90"></canvas></div>
+        <figcaption><div class="cap">Nose · one pixel</div><div class="rgb"><span class="r">R <b>–</b></span><span class="g">G <b>–</b></span><span class="b">B <b>–</b></span></div>
+          <div class="feat"><div class="fl">SHORT MUZZLE</div><div class="fv" id="fx2">x<sub>2</sub> = 0.80</div></div></figcaption></figure>
     </div>
-    <p class="rgbnote">RGB values: 0 – 255, read from the real photos. Click the ear photo to inspect another pixel.</p>
-    <div class="feats">
-      <div class="feat"><div class="fl">POINTED EARS</div><div class="fv" id="fx1">x<sub>1</sub> = 0.90</div></div>
-      <div class="feat"><div class="fl">SHORT MUZZLE</div><div class="fv" id="fx2">x<sub>2</sub> = 0.80</div></div>
-      <p class="note">These illustrative feature scores (0 to 1) are chosen for our simplified model. They are not probabilities and are not taken from a single pixel.</p>
-    </div>
+    <p class="rgbnote">RGB values (0 – 255) are read from the pixels of these images; the nose image is an illustration. Click either image to inspect another pixel.</p>
+    <p class="note">x₁ and x₂ are illustrative feature scores (0 to 1) chosen for our simplified model. They are not probabilities and are not taken from a single pixel.</p>
     <div class="proof" id="proof" hidden role="region" aria-labelledby="hP">
       <button class="x" id="proofX" aria-label="Close the mathematics">×</button>
       <h3 id="hP">Where does the decision change?</h3>
@@ -215,13 +217,7 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
   <!-- CENTRE · the mathematics -->
   <section class="col c" aria-labelledby="hC">
     <h2 id="hC" class="sr">The mathematics behind the decision</h2>
-    <div class="win" id="win" hidden role="status" aria-live="polite">
-      <button class="x" id="winX" aria-label="Close">×</button>
-      <div class="wt1">A change of just <span class="y">0.001</span> reversed the decision.</div>
-      <div class="wt2">The prediction changed precisely where mathematics predicted it would.</div>
-      <table class="wtab"><thead><tr><th>x₁ (input)</th><th>P(Cat)</th><th>Decision</th></tr></thead><tbody id="wbody"></tbody></table>
-    </div>
-    <svg id="neuron" viewBox="0 0 1000 370" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Artificial neuron: two inputs are multiplied by two weights, added with the bias, passed through the sigmoid, giving the output"></svg>
+    <svg id="neuron" viewBox="-22 0 1036 375" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Artificial neuron: two inputs are multiplied by two weights, added with the bias, passed through the sigmoid, giving the output"></svg>
     <div class="steps" id="steps" role="tablist" aria-label="The four operations">
       <button class="st" data-s="mult" style="--sc:var(--prod)"><b>01</b>Multiplication</button>
       <button class="st" data-s="add" style="--sc:var(--blu2)"><b>02</b>Addition</button>
@@ -250,6 +246,12 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
         <p class="oe">A threshold determines the final prediction.</p>
         <div class="fm" id="m4a"></div><div class="fm" id="m4b"></div>
       </div>
+    </div>
+    <div class="win" id="win" hidden role="status" aria-live="polite">
+      <button class="x" id="winX" aria-label="Close">×</button>
+      <div class="wt1">A change of just <span class="y">0.001</span> reversed the decision.</div>
+      <div class="wt2">The prediction changed precisely where mathematics predicted it would.</div>
+      <table class="wtab"><thead><tr><th>x₁ (input)</th><th>P(Cat)</th><th>Decision</th></tr></thead><tbody id="wbody"></tbody></table>
     </div>
   </section>
 
@@ -330,8 +332,8 @@ function M(id,tex,plain){const el=document.getElementById(id);if(cache.get(id)==
   el.textContent=plain||tex.replace(/\\textcolor\{[^}]*\}/g,'').replace(/\\[a-z]+/g,' ').replace(/[{}]/g,'')}
 
 /* ===== LEFT: real pixel inspector (RGB values read from the actual image files) ===== */
-{const DEFPT=[[.43,.58],[551/1536,474/1024]];   // nose photo: the pixel inside its yellow square
- $$('.pcard').forEach((card,k)=>{const img=card.querySelector('img'),mk=card.querySelector('.mk'),mag=card.querySelector('.mag'),ln=card.querySelector('svg line'),vals=card.querySelectorAll('.rgb b');let data=null,W=0,H=0,last=DEFPT[k];
+{const DEFPT=[[.43,.58],[.578,.623]];
+ $$('.prow').forEach((card,k)=>{const img=card.querySelector('img'),mk=card.querySelector('.mk'),mag=card.querySelector('.mag'),ln=card.querySelector('svg line'),vals=card.querySelectorAll('.rgb b');let data=null,W=0,H=0,last=DEFPT[k];
   const pick=(fx,fy)=>{if(!data)return;const px=Math.min(W-1,Math.max(0,Math.floor(fx*W))),py=Math.min(H-1,Math.max(0,Math.floor(fy*H))),o=(py*W+px)*4;
    vals[0].textContent=data[o];vals[1].textContent=data[o+1];vals[2].textContent=data[o+2];
    mk.style.left=fx*100+'%';mk.style.top=fy*100+'%';
@@ -342,7 +344,7 @@ function M(id,tex,plain){const el=document.getElementById(id);if(cache.get(id)==
    ln.setAttribute('x1',fx*100);ln.setAttribute('y1',fy*100);ln.setAttribute('x2',(m.left-p.left)/p.width*100);ln.setAttribute('y2',(m.bottom-p.top)/p.height*100)};
   const load=()=>{try{const c=document.createElement('canvas');W=c.width=img.naturalWidth;H=c.height=img.naturalHeight;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);data=x.getImageData(0,0,W,H).data;pick(...last)}catch(e){}};
   if(img.complete&&img.naturalWidth)load();else img.addEventListener('load',load);
-  if(!card.dataset.static)card.querySelector('.pic').addEventListener('click',e=>{const r=img.getBoundingClientRect();last=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];pick(...last)});
+  card.querySelector('.pic').addEventListener('click',e=>{const r=img.getBoundingClientRect();last=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];pick(...last)});
   new ResizeObserver(()=>pick(...last)).observe(img)})}
 
 /* ===== CENTRE: the animated neuron ===== */
@@ -351,39 +353,39 @@ nv.innerHTML=`<defs><filter id="glow" filterUnits="userSpaceOnUse" x="-50" y="-5
 <filter id="dotg" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
 const G={mult:S('g',{class:'grp g-mult'},nv),add:S('g',{class:'grp g-add'},nv),exp:S('g',{class:'grp g-exp'},nv),ineq:S('g',{class:'grp g-ineq'},nv)};
 const gDots=S('g',{},nv);
-const P0={i1:[78,90],i2:[78,280],m1:[330,90],m2:[330,280],a:[508,185],n:[640,185],o:[905,185]},RI=42,RN=98;
+const P0={i1:[78,90],i2:[78,280],m1:[330,90],m2:[330,280],a:[508,185],n:[640,185],o:[905,185]},RI=47,RN=100;
 const T=(x,y,txt,st2,p,cls)=>{const t=S('text',{x,y,style:st2,class:cls||''},p);t.textContent=txt;return t};
 const badge=(x,y,sym,col,p)=>{S('circle',{cx:x,cy:y,r:23,fill:col,class:'lit'},p);T(x,y+1,sym,`font:800 30px Inter,system-ui,sans-serif;fill:#000;text-anchor:middle;dominant-baseline:central`,p)};
 // multiplication: inputs → × (weights)
 [['i1','m1',0],['i2','m2',1]].forEach(([a,m,i])=>{const [ax,ay]=P0[a],[mx,my]=P0[m];
   S('line',{x1:ax+RI,y1:ay,x2:mx-23,y2:my,stroke:'#58c46b','stroke-width':4,'stroke-linecap':'round',class:'lit'},G.mult);
   S('circle',{cx:ax,cy:ay,r:RI,fill:'#05080a',stroke:'#7fd88a','stroke-width':3},G.mult);
-  T(ax,ay-RI-12,i?'x₂ · short muzzle':'x₁ · pointed ears','font:600 17px Inter,system-ui,sans-serif;fill:#cfcdc6;text-anchor:middle',G.mult);
-  T((ax+mx)/2+8,ay-14,(i?'w₂ = ':'w₁ = ')+neg(i?w2s:w1s),'font:italic 25px var(--math);fill:#f2705f;text-anchor:middle',G.mult);
+  T(ax,ay-RI-12,i?'x₂ · short muzzle':'x₁ · pointed ears','font:600 21px Inter,system-ui,sans-serif;fill:#cfcdc6;text-anchor:middle',G.mult);
+  T((ax+mx)/2+8,ay-14,(i?'w₂ = ':'w₁ = ')+neg(i?w2s:w1s),'font:italic 31px var(--math);fill:#f2705f;text-anchor:middle',G.mult);
   badge(mx,my,'×','#f5a33c',G.mult)});
-const vIn=[T(P0.i1[0],P0.i1[1]+1,'0.90','font:600 22px var(--math);fill:#7fd88a;text-anchor:middle;dominant-baseline:central',G.mult),T(P0.i2[0],P0.i2[1]+1,'0.80','font:600 22px var(--math);fill:#7fd88a;text-anchor:middle;dominant-baseline:central',G.mult)];
+const vIn=[T(P0.i1[0],P0.i1[1]+1,'0.90','font:600 27px var(--math);fill:#7fd88a;text-anchor:middle;dominant-baseline:central',G.mult),T(P0.i2[0],P0.i2[1]+1,'0.80','font:600 27px var(--math);fill:#7fd88a;text-anchor:middle;dominant-baseline:central',G.mult)];
 // addition: × → + → Σ, with the bias
 [['m1',-1],['m2',1]].forEach(([m,s])=>{const [mx,my]=P0[m],[ax,ay]=P0.a;S('line',{x1:mx+20,y1:my-s*-10,x2:ax-18,y2:ay+s*14,stroke:'#f5a33c','stroke-width':5,'stroke-linecap':'round',class:'lit'},G.add)});
-const vProd=[T(478,P0.m1[1]+30,'','font:italic 24px var(--math);fill:#f5a33c;text-anchor:middle',G.add),T(478,P0.m2[1]-14,'','font:italic 24px var(--math);fill:#f5a33c;text-anchor:middle',G.add)];
+const vProd=[T(478,P0.m1[1]+30,'','font:italic 29px var(--math);fill:#f5a33c;text-anchor:middle',G.add),T(478,P0.m2[1]-14,'','font:italic 29px var(--math);fill:#f5a33c;text-anchor:middle',G.add)];
 S('line',{x1:P0.a[0]+23,y1:P0.a[1],x2:P0.n[0]-RN,y2:P0.n[1],stroke:'#9fb2ff','stroke-width':4,class:'lit'},G.add);
 S('line',{x1:P0.n[0]-30,y1:8,x2:P0.n[0]-30,y2:P0.n[1]-RN+6,stroke:'#9fb2ff','stroke-width':3,class:'lit'},G.add);
-T(P0.n[0]-18,26,'b = '+neg(bs),'font:italic 24px var(--math);fill:#9fb2ff',G.add);
+T(P0.n[0]-18,26,'b = '+neg(bs),'font:italic 29px var(--math);fill:#9fb2ff',G.add);
 badge(P0.a[0],P0.a[1],'+','#9fb2ff',G.add);
 const nBody=S('path',{d:`M ${P0.n[0]+30} ${P0.n[1]-RN*0.954} A ${RN} ${RN} 0 1 0 ${P0.n[0]+30} ${P0.n[1]+RN*0.954} Z`,fill:'#080b1c',stroke:'#4f6fe0','stroke-width':3,class:'lit'},G.add);
-T(P0.n[0]-36,P0.n[1]-34,'Σ wᵢxᵢ + b','font:italic 20px var(--math);fill:#9a9aa6;text-anchor:middle',G.add);
-const vZ=T(P0.n[0]-32,P0.n[1]+14,'','font:600 26px var(--math);fill:#9fb2ff;text-anchor:middle',G.add);
+T(P0.n[0]-36,P0.n[1]-34,'Σ wᵢxᵢ + b','font:italic 23px var(--math);fill:#9a9aa6;text-anchor:middle',G.add);
+const vZ=T(P0.n[0]-32,P0.n[1]+16,'','font:600 29px var(--math);fill:#9fb2ff;text-anchor:middle',G.add);
 // exponential function: σ half and output
 S('path',{d:`M ${P0.n[0]+30} ${P0.n[1]-RN*0.954} A ${RN} ${RN} 0 0 1 ${P0.n[0]+30} ${P0.n[1]+RN*0.954} Z`,fill:'#100c22',stroke:'#8c7cf0','stroke-width':3,class:'lit'},G.exp);
-T(P0.n[0]+62,P0.n[1]+2,'σ','font:italic 600 40px var(--math);fill:#c4b8ff;text-anchor:middle;dominant-baseline:central',G.exp);
+T(P0.n[0]+62,P0.n[1]+2,'σ','font:italic 600 48px var(--math);fill:#c4b8ff;text-anchor:middle;dominant-baseline:central',G.exp);
 S('line',{x1:P0.n[0]+RN,y1:P0.n[1],x2:P0.o[0]-10,y2:P0.o[1],stroke:'#8c7cf0','stroke-width':4,class:'lit'},G.exp);
-const vS=T((P0.n[0]+RN+P0.o[0])/2,P0.o[1]-16,'','font:italic 22px var(--math);fill:#c4b8ff;text-anchor:middle',G.exp);
+const vS=T((P0.n[0]+RN+P0.o[0])/2,P0.o[1]-16,'','font:italic 27px var(--math);fill:#c4b8ff;text-anchor:middle',G.exp);
 // inequality: output and decision
 S('circle',{cx:P0.o[0],cy:P0.o[1],r:10,fill:'#3ddc84',class:'lit'},G.ineq);
-const vOut=T(P0.o[0],P0.o[1]+44,'','font:400 34px var(--cap);fill:#3ddc84;text-anchor:middle',G.ineq);
-const vOutL=T(P0.o[0],P0.o[1]+72,'','font:700 15px Inter,system-ui,sans-serif;letter-spacing:.14em;fill:#3ddc84;text-anchor:middle',G.ineq);
+const vOut=T(P0.o[0],P0.o[1]+50,'','font:400 42px var(--cap);fill:#3ddc84;text-anchor:middle',G.ineq);
+const vOutL=T(P0.o[0],P0.o[1]+80,'','font:700 18px Inter,system-ui,sans-serif;letter-spacing:.14em;fill:#3ddc84;text-anchor:middle',G.ineq);
 // travelling signals (each one carries its number)
 const SEG={mult:[['i1','m1',0],['i2','m2',1]],add:[['m1','a',2],['m2','a',3],['a','n',4]],exp:[['n','o',5]],ineq:[['o','o2',6]]};
-const DY=[34,34,32,-16,-16,34,-16];const dots=Array.from({length:7},(_,i)=>{const g=S('g',{opacity:0},gDots);S('circle',{r:9,fill:'#ff5a6e',filter:'url(#dotg)'},g);const t=S('text',{y:DY[i],style:'font:600 17px var(--math);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:4px'},g);return{g,t}});
+const DY=[34,34,32,-16,-16,34,-16];const dots=Array.from({length:7},(_,i)=>{const g=S('g',{opacity:0},gDots);S('circle',{r:9,fill:'#ff5a6e',filter:'url(#dotg)'},g);const t=S('text',{y:DY[i],style:'font:600 21px var(--math);fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:4px'},g);return{g,t}});
 const PATH={i1m1:[[P0.i1[0]+RI,P0.i1[1]],[P0.m1[0]-23,P0.m1[1]]],i2m2:[[P0.i2[0]+RI,P0.i2[1]],[P0.m2[0]-23,P0.m2[1]]],m1a:[[P0.m1[0]+20,P0.m1[1]+10],[P0.a[0]-18,P0.a[1]-14]],m2a:[[P0.m2[0]+20,P0.m2[1]-10],[P0.a[0]-18,P0.a[1]+14]],an:[[P0.a[0]+23,P0.a[1]],[P0.n[0]-RN,P0.n[1]]],no:[[P0.n[0]+RN,P0.n[1]],[P0.o[0]-10,P0.o[1]]],oo2:[[P0.o[0],P0.o[1]],[P0.o[0],P0.o[1]]]};
 // one full pass: multiply → add → sigmoid → decide (timings as fractions of the loop)
 const TIM={0:[0,.22],1:[0,.22],2:[.26,.46],3:[.26,.46],4:[.48,.58],5:[.62,.84],6:[.86,.98]};
@@ -393,9 +395,9 @@ const FOCUS={mult:[0,1],add:[2,3,4],exp:[5],ineq:[6]};
 const gv=$('#graph');
 const GX0=58,GX1=425,GY0=212,GY1=22,ZR=8,gx=z=>GX0+(Math.max(-ZR,Math.min(ZR,z))+ZR)/(2*ZR)*(GX1-GX0),gy=p=>GY0-(GY0-GY1)*p;
 gv.innerHTML=`<defs><filter id="gg" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
-S('rect',{x:GX0,y:GY1,width:gx(0)-GX0,height:GY0-GY1,fill:'#ff5a5a',opacity:.07},gv);S('rect',{x:gx(0),y:GY1,width:GX1-gx(0),height:GY0-GY1,fill:'#3ddc84',opacity:.07},gv);
-T((GX0+gx(0))/2,gy(.74),'DOG REGION','font:700 12px Inter;letter-spacing:.14em;fill:#ff5a5a;text-anchor:middle;opacity:.9',gv);
-T((gx(0)+GX1)/2,gy(.24),'CAT REGION','font:700 12px Inter;letter-spacing:.14em;fill:#3ddc84;text-anchor:middle;opacity:.9',gv);
+const gReg=S('g',{style:'transition:opacity .4s'},gv);S('rect',{x:GX0,y:GY1,width:gx(0)-GX0,height:GY0-GY1,fill:'#ff5a5a',opacity:.07},gReg);S('rect',{x:gx(0),y:GY1,width:GX1-gx(0),height:GY0-GY1,fill:'#3ddc84',opacity:.07},gReg);
+T((GX0+gx(0))/2,gy(.74),'DOG REGION','font:700 12px Inter;letter-spacing:.14em;fill:#ff5a5a;text-anchor:middle;opacity:.9',gReg);
+T((gx(0)+GX1)/2,gy(.24),'CAT REGION','font:700 12px Inter;letter-spacing:.14em;fill:#3ddc84;text-anchor:middle;opacity:.9',gReg);
 S('line',{x1:GX0,y1:GY0,x2:GX1,y2:GY0,stroke:'#55555c'},gv);S('line',{x1:GX0,y1:GY0,x2:GX0,y2:GY1,stroke:'#55555c'},gv);
 S('line',{x1:gx(0),y1:GY0,x2:gx(0),y2:GY1,stroke:'#3a3a40','stroke-dasharray':'3 4'},gv);
 const thr=S('line',{x1:GX0,y1:gy(.5),x2:GX1,y2:gy(.5),stroke:'#f2c21a','stroke-width':2,'stroke-dasharray':'6 5'},gv);
@@ -441,7 +443,7 @@ function render(){
   $('#pct').textContent=!hasP?'?':!hasD?ss(r.P):((cat?Pt:Pdog)+'%');$('#pct').classList.toggle('dog',hasD&&!cat);$('#pct').style.color=!hasP?'#3a3a40':!hasD?'#c4b8ff':'';
   $('#dec').textContent=hasD?(cat?'CAT':'DOG'):(hasP?'Decide in step 04':'Waiting for the maths…');$('#dec').style.color=hasD?(cat?'var(--cat)':'var(--dog)'):'#55555c';$('#dec').style.fontSize=hasD?'':'1.2rem';
   $('#both').innerHTML=!hasP?'Press <b>NEXT</b> in the middle: multiply, add, sigmoid, then decide.':!hasD?`σ(z) ≈ ${ss(r.P)} &nbsp;·&nbsp; z ≈ ${neg(zt)}<br>The decision comes in step 04.`:`<b style="color:var(--cat)">P(Cat) ≈ ${Pt}%</b> &nbsp;·&nbsp; <b style="color:var(--dog)">P(Dog) ≈ ${Pdog}%</b><br>z ≈ ${neg(zt)} &nbsp;→&nbsp; ${cat?'above':'below'} the 50% threshold`;
-  [gPt,gV,gH,gLab].forEach(e=>e.style.visibility=hasP?'visible':'hidden');
+  [gPt,gV,gH,gLab].forEach(e=>e.style.visibility=hasP?'visible':'hidden');gReg.style.opacity=hasD?1:0;
   // experiment controls
   const sl=$('#x1');if(+sl.value!==st.x1)sl.value=st.x1;sl.style.setProperty('--p',st.x1*100+'%');$('#x1v').textContent=D3(st.x1);
   $('#x2b').textContent=st.exp?'x₂ = 0.50 FIXED':'x₂ = 0.80';$('#x2b').classList.toggle('on',st.exp);
