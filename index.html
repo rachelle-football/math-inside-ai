@@ -106,6 +106,9 @@ main{display:grid;grid-template-columns:24fr 48fr 28fr;min-height:0;padding:0 1.
 .photo{position:relative;aspect-ratio:1;border-radius:.7rem;overflow:hidden;border:3px solid var(--cat);transition:border-color .4s;background:#111}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
 .photo.dog{border-color:var(--dog)}
+.photo .q{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 7rem var(--cap);color:#3a3a40;background:#0a0a0c;opacity:0;transition:opacity .45s;pointer-events:none}
+.photo.wait{border-color:#2e2e34}.photo.wait .q{opacity:1}
+#neuron .grp.fut text{visibility:hidden}
 .pct{font:400 min(5rem,4.3vw)/0.95 var(--cap);color:var(--cat);transition:color .4s;white-space:nowrap}
 .pct.dog{color:var(--dog)}
 .pk{font:700 1rem var(--sans);letter-spacing:.14em;color:var(--mute);margin-bottom:.2rem}
@@ -237,7 +240,7 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
   <section class="col r" id="colR" aria-labelledby="hR">
     <h2 id="hR">From equations to a decision</h2>
     <div class="pred">
-      <div class="photo" id="photo"><img id="imCat" src="img/cat-hd.webp" alt="Predicted animal: cat"><img id="imDog" src="img/dog-hd.webp" alt="Predicted animal: dog" style="opacity:0"></div>
+      <div class="photo" id="photo"><img id="imCat" src="img/cat-hd.webp" alt="Predicted animal: cat"><img id="imDog" src="img/dog-hd.webp" alt="Predicted animal: dog" style="opacity:0"><span class="q" aria-hidden="true">?</span></div>
       <div><div class="pk" id="pk">P(CAT)</div><div class="pct" id="pct">98.87%</div><div class="dec" id="dec">CAT</div></div>
     </div>
     <p class="both" id="both"></p>
@@ -414,10 +417,13 @@ function render(){
   M('m4a',`P \\ge 50\\% \\Rightarrow \\text{CAT} \\qquad P < 50\\% \\Rightarrow \\text{DOG}`);
   M('m4b',`${TC(cat?C.cat:C.dog,Pt+'\\%')} ${cat?'\\ge':'<'} 50\\% \\;\\Rightarrow\\; ${TC(cat?C.cat:C.dog,'\\textbf{'+(cat?'CAT':'DOG')+'}')}`);
   // right
-  $('#photo').classList.toggle('dog',!cat);$('#imCat').style.opacity=cat?1:0;$('#imDog').style.opacity=cat?0:1;
-  $('#pk').textContent=cat?'P(CAT)':'P(DOG) = 1 − P(CAT)';$('#pct').textContent=(cat?Pt:Pdog)+'%';$('#pct').classList.toggle('dog',!cat);
-  $('#dec').textContent=cat?'CAT':'DOG';$('#dec').style.color=cat?'var(--cat)':'var(--dog)';
-  $('#both').innerHTML=`<b style="color:var(--cat)">P(Cat) ≈ ${Pt}%</b> &nbsp;·&nbsp; <b style="color:var(--dog)">P(Dog) ≈ ${Pdog}%</b><br>z ≈ ${neg(zt)} &nbsp;→&nbsp; ${cat?'above':'below'} the 50% threshold`;
+  const ci=ORD.indexOf(st.focus),hasP=ci>=2,hasD=ci>=3;
+  $('#photo').classList.toggle('dog',hasD&&!cat);$('#photo').classList.toggle('wait',!hasD);$('#imCat').style.opacity=hasD&&cat?1:0;$('#imDog').style.opacity=hasD&&!cat?1:0;
+  $('#pk').textContent=!hasP?'P(CAT)':(hasD&&!cat)?'P(DOG) = 1 − P(CAT)':'P(CAT)';
+  $('#pct').textContent=!hasP?'?':((hasD&&!cat?Pdog:Pt)+'%');$('#pct').classList.toggle('dog',hasP&&(hasD?!cat:!cat));$('#pct').style.color=hasP?'':'#3a3a40';
+  $('#dec').textContent=hasD?(cat?'CAT':'DOG'):(hasP?'Decide in step 04':'Waiting for the maths…');$('#dec').style.color=hasD?(cat?'var(--cat)':'var(--dog)'):'#55555c';$('#dec').style.fontSize=hasD?'':'1.2rem';
+  $('#both').innerHTML=!hasP?'Press <b>NEXT</b> in the middle: multiply, add, sigmoid, then decide.':`<b style="color:var(--cat)">P(Cat) ≈ ${Pt}%</b> &nbsp;·&nbsp; <b style="color:var(--dog)">P(Dog) ≈ ${Pdog}%</b><br>z ≈ ${neg(zt)} &nbsp;→&nbsp; ${cat?'above':'below'} the 50% threshold`;
+  [gPt,gV,gH,gLab].forEach(e=>e.style.visibility=hasP?'visible':'hidden');
   // experiment controls
   const sl=$('#x1');if(+sl.value!==st.x1)sl.value=st.x1;sl.style.setProperty('--p',st.x1*100+'%');$('#x1v').textContent=D3(st.x1);
   $('#x2b').textContent=st.exp?'x₂ = 0.50 FIXED':'x₂ = 0.80';$('#x2b').classList.toggle('on',st.exp);
@@ -438,7 +444,7 @@ function renderProof(r){if($('#proof').hidden)return;
    :`x₁ = ${D3(t)} → z ≈ ${neg(zs(r.z))} → P(Cat) ≈ ${ps(r.P)}% → <b style="color:${r.cat?'var(--cat)':'var(--dog)'}">${r.cat?'CAT':'DOG'}</b>. Maths predicted <b>${t>=X1STAR?'CAT':'DOG'}</b> ${(t>=X1STAR)===r.cat?'✓ correct':'✗'}`}
 
 /* ===== interactions ===== */
-function startExp(){if(!st.exp){st.exp=true;st.x2=X2F}}
+function startExp(){if(!st.exp){st.exp=true;st.x2=X2F}if(st.focus!=='ineq')setFocus('ineq')}
 $('#start').onclick=()=>{startExp();render()};
 $('#x1').addEventListener('input',e=>{startExp();st.x1=+(+e.target.value).toFixed(3);render()});
 $('#showM').onclick=()=>{const p=$('#proof'),open=p.hidden;p.hidden=!open;$('#showM').setAttribute('aria-expanded',open);if(open)startExp();render()};
@@ -451,9 +457,9 @@ $('#reset').onclick=reset;
 function setFocus(op){op=op||'mult';st.focus=op;const ci=ORD.indexOf(op);
   $$('.op').forEach(o=>o.classList.toggle('on',o.dataset.op===op));
   $$('#steps .st').forEach((b,i)=>{b.classList.toggle('done',i<ci);if(i===ci)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
-  ORD.forEach((k,i)=>G[k].style.opacity=i<=ci?1:.16);
+  ORD.forEach((k,i)=>{G[k].style.opacity=i<=ci?1:.16;G[k].classList.toggle('fut',i>ci)});
   $('#nextOp').textContent=ci<3?'Next →':'Start again ↺';
-  nv.setAttribute('class','f-'+op);$('#colR').classList.toggle('glow',op==='ineq');thr.setAttribute('stroke-width',op==='ineq'||op==='exp'?3.5:2);t0=performance.now()}
+  nv.setAttribute('class','f-'+op);if(window.__r)render();$('#colR').classList.toggle('glow',op==='ineq');thr.setAttribute('stroke-width',op==='ineq'||op==='exp'?3.5:2);t0=performance.now()}
 const stepBy=d=>{closePops();setFocus(ORD[(ORD.indexOf(st.focus)+d+4)%4])};
 $('#nextOp').onclick=()=>stepBy(1);
 $('#steps').addEventListener('click',e=>{const b=e.target.closest('.st');if(b){closePops();setFocus(b.dataset.s)}});
