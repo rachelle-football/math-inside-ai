@@ -73,17 +73,24 @@ main{display:grid;grid-template-columns:24fr 48fr 28fr;min-height:0;padding:0 1.
 #neuron{flex:1 1 auto;min-height:6rem;width:100%;display:block}
 #neuron text{font-family:var(--math)}
 .grp{transition:opacity .35s}
-#neuron.focus .grp{opacity:.22}
-#neuron.f-mult .g-mult,#neuron.f-add .g-add,#neuron.f-exp .g-exp,#neuron.f-ineq .g-ineq{opacity:1}
 #neuron.f-mult .g-mult .lit,#neuron.f-add .g-add .lit,#neuron.f-exp .g-exp .lit,#neuron.f-ineq .g-ineq .lit{filter:url(#glow)}
-.ops{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:.6rem;margin-top:.4rem}
-.op{position:relative;text-align:left;border-radius:.7rem;padding:.65rem .9rem .7rem;background:#08080a;border-top:3px solid var(--oc);transition:background .25s,box-shadow .25s}
+.steps{display:flex;align-items:center;gap:.45rem;margin:.5rem 0 .55rem}
+.steps .st{font:700 .9rem var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:.55em .9em;border-radius:999px;border:1px solid #2e2e34;color:var(--mute);transition:all .25s}
+.steps .st b{color:inherit;opacity:.6;margin-right:.35em}
+.steps .st:hover{color:var(--ink);border-color:#4a4a52}
+.steps .st.done{color:#cfcdc6;border-color:#3a3a40}
+.steps .st[aria-current="step"]{color:#000;background:var(--sc);border-color:var(--sc)}
+.steps .sp{flex:1}
+.ops{position:relative}
+.ops .op{display:none}.ops .op.on{display:block}
+.op{position:relative;text-align:left;border-radius:.7rem;padding:.75rem 1.2rem .9rem;background:#08080a;border-top:3px solid var(--oc);transition:background .25s,box-shadow .25s}
 .op:hover{background:#0e0e11}
-.op.on{background:#141208;box-shadow:inset 0 0 0 2px var(--yel),0 0 2rem rgba(242,194,26,.18)}
-.op .ot{display:flex;align-items:center;gap:.5rem;font:700 1rem var(--sans);letter-spacing:.1em;color:var(--oc);white-space:nowrap}
+.op.on{background:#0b0b0e;box-shadow:inset 0 0 0 1px #24242a;animation:opin .45s ease}
+@keyframes opin{from{opacity:0;transform:translateY(.6rem)}to{opacity:1;transform:none}}
+.op .ot{display:flex;align-items:center;gap:.5rem;font:700 1.15rem var(--sans);letter-spacing:.1em;color:var(--oc);white-space:nowrap}
 .op .ot .n{color:var(--mute)}
-.op .oe{font-size:.95rem;line-height:1.3;color:#cfcdc6;margin:.25rem 0 .35rem}
-.op .fm{font-size:1.75rem;line-height:1.25;color:#fff;min-height:1.3em;white-space:nowrap}
+.op .oe{font-size:1.1rem;line-height:1.3;color:#cfcdc6;margin:.25rem 0 .35rem}
+.op .fm{font-size:2.35rem;line-height:1.3;color:#fff;min-height:1.3em;white-space:nowrap}
 .op .fm+.fm{margin-top:.15rem}
 .op .katex{font-size:1em}
 .sci{margin-left:auto;display:flex;gap:.25rem}
@@ -149,7 +156,7 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
   .hero h1{white-space:normal;font-size:2.4rem}
   main{grid-template-columns:1fr;padding:0 .6rem}.col+.col{border-left:0;border-top:1px solid var(--line)}
   #neuron{height:16rem;flex:none}#graph{height:14rem;flex:none}
-  .ops{grid-template-columns:minmax(0,1fr)}.op{min-width:0}.op .fm{font-size:1.25rem;overflow-x:auto;overflow-y:hidden}.pct{font-size:3.4rem}.ctl .sl{flex-basis:100%}
+  .steps{flex-wrap:wrap}.op{min-width:0}.op .fm{font-size:1.25rem;overflow-x:auto;overflow-y:hidden}.pct{font-size:3.4rem}.ctl .sl{flex-basis:100%}
   .exp{grid-template-columns:minmax(0,1fr);margin:0 .6rem}main{grid-template-columns:minmax(0,1fr)!important}.ctl{flex-wrap:wrap}.ctl{flex-wrap:wrap}.row2{flex-wrap:wrap}.exp h2{white-space:normal}
   .proof{position:fixed;left:1rem;right:1rem;top:4rem}
 }
@@ -195,23 +202,30 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
   <section class="col c" aria-labelledby="hC">
     <h2 id="hC">The mathematics behind the decision</h2>
     <svg id="neuron" viewBox="0 0 1000 370" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Artificial neuron: two inputs are multiplied by two weights, added with the bias, passed through the sigmoid, giving the output"></svg>
+    <div class="steps" id="steps" role="tablist" aria-label="The four operations">
+      <button class="st" data-s="mult" style="--sc:var(--prod)"><b>01</b>Multiplication</button>
+      <button class="st" data-s="add" style="--sc:var(--blu2)"><b>02</b>Addition</button>
+      <button class="st" data-s="exp" style="--sc:var(--sig)"><b>03</b>Exponential</button>
+      <button class="st" data-s="ineq" style="--sc:var(--cat)"><b>04</b>Inequality</button>
+      <span class="sp"></span><button class="btn pri" id="nextOp">Next →</button>
+    </div>
     <div class="ops" id="ops">
-      <div class="op" data-op="mult" style="--oc:var(--prod)" role="button" tabindex="0" aria-pressed="false">
+      <div class="op" data-op="mult" role="tabpanel" style="--oc:var(--prod)">
         <div class="ot"><span class="n">01</span>— MULTIPLICATION<span class="sci"><button data-sci="cauchy" aria-label="Augustin-Louis Cauchy" aria-expanded="false"><img src="img/p-cauchy.webp" alt=""></button></span></div>
         <p class="oe">A weight controls how strongly each input contributes.</p>
         <div class="fm" id="m1a"></div><div class="fm" id="m1b"></div>
       </div>
-      <div class="op" data-op="add" style="--oc:var(--blu2)" role="button" tabindex="0" aria-pressed="false">
+      <div class="op" data-op="add" role="tabpanel" style="--oc:var(--blu2)">
         <div class="ot"><span class="n">02</span>— ADDITION<span class="sci"><button data-sci="mp" aria-label="Warren McCulloch and Walter Pitts" aria-expanded="false"><img src="img/p-mcculloch.webp" alt=""></button><button data-sci="mp" aria-label="Walter Pitts" aria-expanded="false"><img src="img/p-pitts.webp" alt=""></button></span></div>
         <p class="oe">The neuron combines the weighted inputs and the bias.</p>
         <div class="fm" id="m2a"></div><div class="fm" id="m2b"></div>
       </div>
-      <div class="op" data-op="exp" style="--oc:var(--sig)" role="button" tabindex="0" aria-pressed="false">
+      <div class="op" data-op="exp" role="tabpanel" style="--oc:var(--sig)">
         <div class="ot"><span class="n">03</span>— EXPONENTIAL FUNCTION<span class="sci"><button data-sci="verhulst" aria-label="Pierre-François Verhulst" aria-expanded="false"><img src="img/p-verhulst.webp" alt=""></button></span></div>
         <p class="oe">The sigmoid converts the score into an estimated probability.</p>
         <div class="fm" id="m3a"></div><div class="fm" id="m3b"></div>
       </div>
-      <div class="op" data-op="ineq" style="--oc:var(--cat)" role="button" tabindex="0" aria-pressed="false">
+      <div class="op" data-op="ineq" role="tabpanel" style="--oc:var(--cat)">
         <div class="ot"><span class="n">04</span>— INEQUALITY<span class="sci"><button data-sci="rosenblatt" aria-label="Frank Rosenblatt" aria-expanded="false"><img src="img/p-rosenblatt.webp" alt=""></button></span></div>
         <p class="oe">A threshold determines the final prediction.</p>
         <div class="fm" id="m4a"></div><div class="fm" id="m4b"></div>
@@ -275,7 +289,8 @@ const DEF={x1:.9,x2:.8},X2F=.5;
 const X1STAR=-(W2*X2F+B)/W1;                       // decision boundary at x₂ = 0.50 (z = 0 ⇔ P = 50%)
 const TL=Math.floor(X1STAR*1000)/1000,TH=Math.round((TL+.001)*1000)/1000;   // first values below / above it (slider step 0.001)
 const calc=(x1,x2)=>{const p1=x1*W1,p2=x2*W2,z=p1+p2+B,P=sig(z);return{x1,x2,p1,p2,z,P,cat:P>=.5}};
-const st={x1:DEF.x1,x2:DEF.x2,exp:false,focus:null};
+const ORD=['mult','add','exp','ineq'];
+const st={x1:DEF.x1,x2:DEF.x2,exp:false,focus:'mult'};
 
 /* ===== number display (full precision inside, rounded only on screen) ===== */
 const D3=v=>(+v).toFixed(3),D2=v=>(+v).toFixed(2),R=Number;
@@ -429,14 +444,20 @@ $('#x1').addEventListener('input',e=>{startExp();st.x1=+(+e.target.value).toFixe
 $('#showM').onclick=()=>{const p=$('#proof'),open=p.hidden;p.hidden=!open;$('#showM').setAttribute('aria-expanded',open);if(open)startExp();render()};
 $('#proofX').onclick=()=>{$('#proof').hidden=true;$('#showM').setAttribute('aria-expanded',false)};
 $('#tests').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;startExp();st.x1=+b.dataset.t;render()});
-function reset(){st.x1=DEF.x1;st.x2=DEF.x2;st.exp=false;setFocus(null);$('#proof').hidden=true;$('#showM').setAttribute('aria-expanded',false);closePops();render()}
+function reset(){st.x1=DEF.x1;st.x2=DEF.x2;st.exp=false;setFocus('mult');$('#proof').hidden=true;$('#showM').setAttribute('aria-expanded',false);closePops();render()}
 $('#reset').onclick=reset;
 // presenter: click any operation (any order) — highlight formula + neuron part + signal; nothing else changes
-function setFocus(op){st.focus=op;$$('.op').forEach(o=>{const on=o.dataset.op===op;o.classList.toggle('on',on);o.setAttribute('aria-pressed',on)});
-  nv.setAttribute('class',op?'focus f-'+op:'');$('#colR').classList.toggle('glow',op==='ineq');thr.setAttribute('stroke-width',op==='ineq'||op==='exp'?3.5:2);t0=performance.now()}
-$('#ops').addEventListener('click',e=>{if(e.target.closest('.sci')||e.target.closest('.pop'))return;const o=e.target.closest('.op');if(o)setFocus(st.focus===o.dataset.op?null:o.dataset.op)});
-$('#ops').addEventListener('keydown',e=>{const o=e.target.closest('.op');if(o&&(e.key==='Enter'||e.key===' ')&&e.target===o){e.preventDefault();setFocus(st.focus===o.dataset.op?null:o.dataset.op)}});
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;const k={1:'mult',2:'add',3:'exp',4:'ineq'}[e.key];if(k){setFocus(st.focus===k?null:k)}else if(e.key==='Escape'){if(!$('#ovl').hidden)closeNet();else{setFocus(null);closePops();$('#proof').hidden=true}}});
+/* centre only: one operation at a time — the neuron builds up (done = full, current = glowing, next = dim) */
+function setFocus(op){op=op||'mult';st.focus=op;const ci=ORD.indexOf(op);
+  $$('.op').forEach(o=>o.classList.toggle('on',o.dataset.op===op));
+  $$('#steps .st').forEach((b,i)=>{b.classList.toggle('done',i<ci);if(i===ci)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  ORD.forEach((k,i)=>G[k].style.opacity=i<=ci?1:.16);
+  $('#nextOp').textContent=ci<3?'Next →':'Start again ↺';
+  nv.setAttribute('class','f-'+op);$('#colR').classList.toggle('glow',op==='ineq');thr.setAttribute('stroke-width',op==='ineq'||op==='exp'?3.5:2);t0=performance.now()}
+const stepBy=d=>{closePops();setFocus(ORD[(ORD.indexOf(st.focus)+d+4)%4])};
+$('#nextOp').onclick=()=>stepBy(1);
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('.st');if(b){closePops();setFocus(b.dataset.s)}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(!$('#ovl').hidden){if(e.key==='Escape')closeNet();return}const k={1:'mult',2:'add',3:'exp',4:'ineq'}[e.key];if(k)setFocus(k);else if(e.key==='PageDown'||(e.key==='ArrowRight'&&e.target.type!=='range')){e.preventDefault();stepBy(1)}else if(e.key==='PageUp'||(e.key==='ArrowLeft'&&e.target.type!=='range')){e.preventDefault();stepBy(-1)}else if(e.key==='Escape'){closePops();$('#proof').hidden=true}});
 // scientists: small portraits reveal name + contribution
 const SCI={cauchy:['Augustin-Louis Cauchy · 1847','Proposed stepping “downhill” to solve equations: the idea of gradient descent. Our weights w₁ and w₂ were found this way, from 46 labelled animals.'],
   mp:['Warren McCulloch & Walter Pitts · 1943','First mathematical model of a neuron that combines its inputs.'],
@@ -495,7 +516,7 @@ function frame(now){
     if(netOn&&netParts){netValues();const v=RM?.999:((now-netT0)/1000/3.2)%1;netParts.E.forEach(e=>{const [a,b]=e.L==1?[.05,.45]:[.55,.95],on=v>=a&&v<=b;if(!on){e.dot.setAttribute('opacity',0);return}const k=(v-a)/(b-a);e.dot.setAttribute('transform',`translate(${lerp(e.x1,e.x2,k)},${lerp(e.y1,e.y2,k)})`);e.dot.setAttribute('opacity',Math.min(1,Math.min(k,1-k)*8))})}
   }
   requestAnimationFrame(frame)}
-function boot(){render();requestAnimationFrame(frame)}
+function boot(){render();setFocus('mult');requestAnimationFrame(frame)}
 if(document.readyState==='complete')boot();else addEventListener('load',boot);
 // re-typeset once KaTeX arrives (it is loaded with defer)
 addEventListener('DOMContentLoaded',()=>{cache.clear();render()});
