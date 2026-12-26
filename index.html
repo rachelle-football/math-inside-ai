@@ -120,6 +120,12 @@ svg#story{z-index:1;pointer-events:none}
 .exp .btn.sm{font-size:12px;min-height:36px;color:#c4c4ca}
 .btn.sm{font-size:10.5px;min-height:32px;padding:6px 11px;color:var(--mute)}
 .svgbox{transition:none}
+/* in-page NEXT for the four stages of the Calculate page */
+.stepnx{position:absolute;top:5%;right:2.5%;z-index:5;font:700 clamp(13px,1.05vw,19px) var(--sans,Inter,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#000;background:#f2c21a;border:0;border-radius:999px;padding:.85em 1.5em;cursor:pointer;box-shadow:0 0 0 0 rgba(242,194,26,.6)}
+.stepnx[hidden]{display:none}.stepnx:hover{background:#ffd84a}
+.stepnx.ready{animation:snx 1.6s ease-out infinite}
+@keyframes snx{0%{box-shadow:0 0 0 0 rgba(242,194,26,.65)}100%{box-shadow:0 0 0 18px rgba(242,194,26,0)}}
+@media (prefers-reduced-motion:reduce){.stepnx.ready{animation:none}}
 .foot{padding:4px max(2.5vw,16px) 16px;color:var(--dim);font:400 11px/1.6 var(--mono);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--yel);text-decoration:none}
 /* svg */
@@ -175,7 +181,7 @@ svg#story{z-index:1;pointer-events:none}
     <figure class="card" data-k="1"><div class="pic" title="Click to inspect any pixel"><img class="fade" src="img/muzzle-hd.webp" alt="Close-up of a cat's short muzzle" width="540" height="360"><svg class="ov" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line/></svg><div class="mk"></div><canvas class="mag tl2" width="90" height="90" aria-label="Magnified pixels"></canvas></div>
      <div class="rgb" aria-live="polite"><span class="r">R <b>–</b></span><span class="g">G <b>–</b></span><span class="bl">B <b>–</b></span></div>
      <div class="ftb rv"><span class="ft">Short muzzle</span><span class="x">x<sub>2</sub> = 0.80</span><span class="sc">0 Long <span class="tr"><span class="dt" style="left:80%"></span></span> 1 Very short</span></div></figure></div></div>
-  </div><div class="mpanel" id="mpanel"></div><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
+  </div><div class="mpanel" id="mpanel"></div><button class="stepnx" id="stepnx" type="button" hidden></button><svg id="story" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cinematic story: one neuron calculating, step by step"></svg><svg id="net" viewBox="0 -20 1200 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated neural network: 2 inputs, 3 hidden neurons, 1 output, calculating live"></svg></div>
   <div class="outro" id="outro"><div class="seq"><div>A <b>picture</b> became <b>numbers</b>.</div><div><b>Numbers</b> became a <b>score</b>.</div><div>A <b>score</b> became a <b>probability</b>.</div><div>A <b>probability</b> became a <b>decision</b>.</div></div><div class="concl"><div>A <b>tiny change</b> in the input can reverse a prediction when it crosses a <b>mathematical boundary</b>.</div></div><div class="concl c2"><div>We didn’t need to ask the AI when its decision would change.<br><b>We solved an equation and found out.</b></div></div><div class="fin"><div class="i1">AI gets the credit.</div><div class="i2">Math does the work.</div><div class="i3">Artificial intelligence is not magic. It is mathematics in action.</div></div></div>
   <div class="intro" id="intro" aria-live="polite"><div class="i1">AI gets the credit.</div><div class="i2">Math does the work.</div><div class="iq">Can we <b>predict</b> an AI’s decision <b>before</b> it calculates it?</div><div class="i3">How mathematical equations turn inputs into intelligent decisions.</div></div>
   <div id="exp" class="exp"><span class="sl">x₁ pointed ears <input type="range" id="sx1" min="0" max="1" step="0.001" aria-label="x1 pointed ears"><output id="ox1"></output></span><span class="tests" id="tests"><button class="btn sm tb" data-t="lo"></button><button class="btn sm tb" data-t="hi"></button></span><span class="fix">x₂ = 0.50 · fixed</span><button class="btn sm" id="showmath" aria-pressed="false">Show the mathematics</button></div>
@@ -636,9 +642,12 @@ function syncUI(){$('#next').textContent=!autoPlay&&cur>=LAST?'↺ RESTART':'NEX
 function frame(now){const dt=last==null?0:Math.min(.1,(now-last)/1000);last=now;
   if(autoPlay){sT+=dt;if(sT>=STORY_LEN){sT=0;net7=false;lastCat=null}const[s]=stepFromT(sT);if(s!==cur){cur=s;syncUI()}}
   else{lt+=dt*(cur==8?1:.8);if(cur==CALC)lt=Math.min(lt,STG[sub+1]-.001);sT=mapT(cur,lt)}   // presenter mode: 25 % slower
-  storyRender(sT);requestAnimationFrame(frame)}
+  storyRender(sT);stepBtn();requestAnimationFrame(frame)}
+const SNX=['Next: ② Add →','Next: ③ Sigmoid →','Next: ④ Decide →'];let snxKey='';
+function stepBtn(){const b=$('#stepnx'),on=!autoPlay&&cur==CALC&&sub<3,key=on?sub+(lt>=STG[sub+1]-.01?'r':''):'';if(key===snxKey)return;snxKey=key;b.hidden=!on;if(on){b.textContent=SNX[sub];b.classList.toggle('ready',key.endsWith('r'))}}
 const tap=(el,f)=>el.addEventListener('click',()=>{f();el.blur()});
 tap($('#next'),()=>{if(autoPlay)setAuto(false);next()});
+tap($('#stepnx'),()=>{if(autoPlay)setAuto(false);next()});
 tap($('#prev'),()=>{if(autoPlay)setAuto(false);prev()});
 tap($('#replay'),()=>{if(autoPlay)setAuto(false);replay()});
 $$('#scenes span').forEach(b=>{b.onclick=()=>{if(autoPlay)setAuto(false);go(+b.dataset.sc+1);b.blur()};b.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();e.stopPropagation();b.click()}}});
