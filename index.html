@@ -120,6 +120,7 @@ svg#story{z-index:1;pointer-events:none}
 .exp .btn.sm{font-size:12px;min-height:36px;color:#c4c4ca}
 .btn.sm{font-size:10.5px;min-height:32px;padding:6px 11px;color:var(--mute)}
 .svgbox{transition:none}
+#tests,#exp .fix,#showmath{display:none!important}   /* experiment: slider only */
 /* in-page NEXT for the four stages of the Calculate page */
 .stepnx{position:absolute;top:5%;right:2.5%;z-index:5;font:700 clamp(13px,1.05vw,19px) var(--sans,Inter,system-ui,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#000;background:#f2c21a;border:0;border-radius:999px;padding:.85em 1.5em;cursor:pointer;box-shadow:0 0 0 0 rgba(242,194,26,.6)}
 .stepnx[hidden]{display:none}.stepnx:hover{background:#ffd84a}
@@ -467,7 +468,7 @@ S('text',{x:sgx0,y:sgy1-14,class:'nsub',style:'font-size:17px;text-anchor:start'
 const sgV2=S('line',{stroke:'#f5a33c','stroke-dasharray':'3 4'},gSg),sgH2=S('line',{stroke:'#f5a33c','stroke-dasharray':'3 4'},gSg),sgP2=S('circle',{r:8,fill:'#f5a33c',filter:'url(#sglow)'},gSg);
 const sgL2=S('text',{class:'wt',style:'font-size:18px;text-anchor:start',fill:'#f5a33c'},gSg,'');
 const bnd=S('g',{opacity:0},gSg);S('line',{x1:zx2(0),y1:sgy0+4,x2:zx2(0),y2:sgy1-6,stroke:'#f2c21a','stroke-width':2.5},bnd);S('line',{x1:sgx0,y1:sy2(.5),x2:sgx1,y2:sy2(.5),stroke:'#f2c21a','stroke-width':1.5,'stroke-dasharray':'6 5'},bnd);
-S('text',{x:zx2(0)-10,y:sgy1-12,style:'font:600 13px Inter,system-ui,sans-serif;fill:#f2c21a;text-anchor:end'},bnd,'decision boundary · z = 0 · P = 50%');
+const bndL=S('text',{x:zx2(0)-10,y:sgy1-12,style:'font:600 13px Inter,system-ui,sans-serif;fill:#f2c21a;text-anchor:end'},bnd,'decision boundary · z = 0 · P = 50%');
 
 const along=(pts,k)=>{const seg=[];let L=0;for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L+=l}let d=k*L;for(let i=0;i<seg.length;i++){if(d<=seg[i]){const f=d/seg[i];return[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f]}d-=seg[i]}return pts[pts.length-1]};
 /* draw the neuron. o = {x,w,b,y, inp(0..1), dots:[k1,k2], prod:[bool,bool], bias, z, sig(0..1 travel), out, glowW} */
@@ -540,7 +541,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   $$('#scenes span').forEach(b=>b.classList.toggle('on',+b.dataset.sc==k));
   $('#outro').style.opacity=fin?1:0;if(fin){const v=u-NET_END_T,out=1-cl01((v-4.6)/.5);$$('#outro .seq div').forEach((d,i)=>{const a=cl01((v-.3-.9*i)/.5);d.style.opacity=a*out;d.style.transform=`translateY(${(1-ease(a))*14}px)`});$('#outro .concl').style.opacity=cl01((v-5)/.6)*(1-cl01((v-8.4)/.5));$('#outro .c2').style.opacity=cl01((v-8.9)/.6)*(1-cl01((v-12.4)/.5));$('#outro .fin').style.opacity=cl01((v-12.9)/.6)}head(fin?-1:k);if(k!=5)fb('');if(fin){$('.svgbox').style.opacity=1-cl01((u-NET_END_T)/.4);setEq('&nbsp;');$('#exp').style.display='none';return}
   if(k!=5)lastCat=null;
-  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';if(k!=1){vis(g2m,0);g2m.querySelectorAll('.bdg').forEach(e=>e.classList.remove('on'))}{const ar=sv.clientWidth/sv.clientHeight,side=k==1&&ar>=2.4,gs=ar>=4?.9:.62,f=k==1?ease(cl01((u-7.3)/.9)):0,Z=[40,150,950,420],F=side?[5,150,Math.round(975+840*gs+105),420]:[60,150,1000,605],D=side?[F[0],100,F[2],475]:[0,100,1200,655],g=k==1?ease(cl01((u-11)/.9)):0,vb=k==1?Z.map((v,i)=>{const a=v+(F[i]-v)*f;return (a+(D[i]-a)*g).toFixed(1)}).join(' '):'0 100 1200 655';if(sv.getAttribute('viewBox')!==vb)sv.setAttribute('viewBox',vb)}inp.forEach((I,i)=>{I.pr.style.fontSize=k==1?'31px':'27px';I.pr.setAttribute('transform',k==1?`translate(0,${i?-14:16})`:'');I.wt.setAttribute('transform',k==1?`translate(0,${i?14:-16})`:'')});$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
+  vis(g1,0);vis(g2,k>=1&&k<=5?1:0);$('#s1').style.display=k==0?'flex':'none';if(k!=1){vis(g2m,0);g2m.querySelectorAll('.bdg').forEach(e=>e.classList.remove('on'))}{const ar=sv.clientWidth/sv.clientHeight,side=k==1&&ar>=2.4,gs=ar>=4?.9:.62,f=k==1?ease(cl01((u-7.3)/.9)):0,Z=[40,150,950,420],F=side?[5,150,Math.round(975+840*gs+105),420]:[60,150,1000,605],D=side?[F[0],100,F[2],475]:[0,100,1200,655],g=k==1?ease(cl01((u-11)/.9)):0,ex=k==5&&ar>=2.7,vb=k==1?Z.map((v,i)=>{const a=v+(F[i]-v)*f;return (a+(D[i]-a)*g).toFixed(1)}).join(' '):ex?`0 105 ${Math.round(1190+840*gs+60)} 465`:'0 100 1200 655';if(sv.getAttribute('viewBox')!==vb)sv.setAttribute('viewBox',vb)}inp.forEach((I,i)=>{I.pr.style.fontSize=k==1?'31px':'27px';I.pr.setAttribute('transform',k==1?`translate(0,${i?-14:16})`:'');I.wt.setAttribute('transform',k==1?`translate(0,${i?14:-16})`:'')});$('#eq').style.display=k==0?'none':'';   // scene 1 = one static screen (HTML)
   const fade=Math.min(1,(Tt-OPEN)/.5,(STORY_LEN-Tt)/.5);$('.svgbox').style.opacity=Math.max(0,fade);
   if(k!=2){biasT.setAttribute('fill','#9fb2ff');biasT.style.fontSize='27px'}
   if(k!=5){panel('');viewAt=null;viewKind=''}
@@ -549,7 +550,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
   inp.forEach((I,i)=>{I.c.setAttribute('stroke',k==5&&i==0?'#f2c21a':'#7fd88a');I.c.setAttribute('stroke-width',k==5&&i==0?4:2);I.c.setAttribute('opacity',k==5&&i==1?.55:1);
     I.lab.textContent=k==5?['x₁ ears · CHANGING','x₂ muzzle · fixed'][i]:['x₁ · pointed ears','x₂ · short muzzle'][i];I.lab.setAttribute('fill',k==5&&i==0?'#f2c21a':'#c4c4ca')});
   vis(bnd,k==5);
-  {const ar=sv.clientWidth/sv.clientHeight,side=k==1&&ar>=2.4,gs=ar>=4?.9:.62,tf=side?`translate(${(975-170*gs).toFixed(1)},${(NE.y-672*gs).toFixed(1)}) scale(${gs})`:'';if((gSg.getAttribute('transform')||'')!==tf)gSg.setAttribute('transform',tf);sgL2.style.fontSize=side?'30px':'18px'}
+  {const ar=sv.clientWidth/sv.clientHeight,side=k==1&&ar>=2.4||k==5&&ar>=2.7,gs=ar>=4?.9:.62,x0=k==5?1190:975,tf=side?`translate(${(x0-170*gs).toFixed(1)},${(NE.y-672*gs).toFixed(1)}) scale(${gs})`:'';if((gSg.getAttribute('transform')||'')!==tf)gSg.setAttribute('transform',tf);sgL2.style.fontSize=side?'30px':'18px';bndL.style.fontSize=side?'22px':'13px';bndL.setAttribute('y',side?sgy0+44:sgy1-12)}
   const W=ONE.w,B=ONE.b,base={x:CAT,w:W,b:B,y:1,inp:1,dots:[0,0],prod:[1,1],bias:1,z:1,sig:1,out:1};
   if(k==0){
     setEq('&nbsp;')
@@ -593,7 +594,7 @@ function storyRender(Tt){if(Tt<OPEN){introRender(Tt);return}
     fb(flash&&!pend&&!view?'THE DECISION JUST CHANGED.':'',1);
     const zs=R(W[0],wd)*x1+R(W[1],wd)*x2+R(B,wd);
     const eqLine=`<div>z = ${T(fx(W[0],wd),'w')}×${NOW(T(x1.toFixed(3),'i'),true)} + ${T(fx(W[1],wd),'w')}×${T(x2.toFixed(2),'i')} + ${T(fx(B,wd),'z')} ${EQ(zs,r.z,zd)} ${T(fz(r.z,zd),'z')} &nbsp;⇒&nbsp; P(cat) ${Math.abs(r.p*100-R(r.p*100,pd))>1e-9?'≈':'='} ${T((r.p*100).toFixed(pd)+'%',r.cat?'c':'d')}${r.cat?' ⇒ CAT':` ⇒ P(dog) ≈ ${T(((1-r.p)*100).toFixed(pd)+'%','d')} ⇒ DOG`}</div>`;
-    const top={A:`<b>Research question: can mathematics predict exactly where the AI’s decision will change?</b> Before moving the slider, let’s predict where the decision will change (x<sub>2</sub> = 0.50 fixed, only x<sub>1</sub> moves).`,
+    const top={A:`<b>Research question: can mathematics predict exactly where the AI’s decision will change?</b>`,
       B:`<b>WILL A CHANGE OF 0.001 BE ENOUGH?</b> Math predicts DOG below x<sub>1</sub> ≈ ${X1STAR.toFixed(5)} and CAT from there on. Test ${TL.toFixed(3)} and ${TH.toFixed(3)}.`,
       C:`Both tests done. Move the slider to explore again.`,
       auto:`Now, let’s fix one input and change the other (x<sub>2</sub> = 0.50, only x<sub>1</sub> moves). <b>Research question: can mathematics predict exactly where the AI’s decision will change?</b>`}[stage];
