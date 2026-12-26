@@ -19,6 +19,7 @@ body{background:#000;color:var(--ink);font-family:var(--sans);-webkit-font-smoot
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
 .y{color:var(--yel)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 
 /* ---------- header ---------- */
@@ -203,7 +204,7 @@ input[type=range]::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%
 
   <!-- CENTRE · the mathematics -->
   <section class="col c" aria-labelledby="hC">
-    <h2 id="hC">The mathematics behind the decision</h2>
+    <h2 id="hC" class="sr">The mathematics behind the decision</h2>
     <svg id="neuron" viewBox="0 0 1000 370" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Artificial neuron: two inputs are multiplied by two weights, added with the bias, passed through the sigmoid, giving the output"></svg>
     <div class="steps" id="steps" role="tablist" aria-label="The four operations">
       <button class="st" data-s="mult" style="--sc:var(--prod)"><b>01</b>Multiplication</button>
