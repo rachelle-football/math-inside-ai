@@ -299,7 +299,7 @@ const HEADS=[   // [small label, hero title, medium line, explanation]
  ['03 — Combine','One <b>score.</b>','Multiply. Add. Produce a score.','The neuron adds the weighted inputs and a bias to calculate one score.'],
  ['04 — Sigmoid','How <b>sure</b> is it?','An equation turns the score into a probability.','The sigmoid function converts the score into a number between 0% and 100%.'],
  ['03 — Decision','Where is the <b>line?</b>','A mathematical threshold determines the answer.','At least 50% cat → CAT. Otherwise → DOG.'],
- ['03 — Experiment','Can one <b>number</b> change the decision?','Mathematics predicts exactly where it changes.','Change one input. Watch the score, probability and prediction change.'],
+ ['03 — Experiment','<b>Maths</b> will change AI decision','Mathematics predicts exactly where it changes.','Change one input. Watch the score, probability and prediction change.'],
  ['04 — Network','Many neurons. <b>One answer.</b>','One neuron calculates. Many neurons work together.','Each neuron repeats the same operations and passes its result on.']];
 let headK=-1;function head(k){if(k===headK)return;headK=k;const c=$('#cap');if(k<0){c.style.visibility='hidden';return}c.style.visibility='visible';
   c.querySelector('.lab').innerHTML=HEADS[k][0];c.querySelector('.hd').innerHTML=HEADS[k][1];c.querySelector('.md').textContent=HEADS[k][2];c.querySelector('.s').textContent=HEADS[k][3]}
